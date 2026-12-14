@@ -1,0 +1,13 @@
+export function showModalFromUts(showCancel: boolean, onResult: (message: string) => void): void {
+  uni.showModal({
+    title: 'UTS 插件弹窗',
+    content: '此弹窗由 UTS 插件调用 uni.showModal 打开。',
+    showCancel: showCancel,
+    success: (res) => {
+      onResult(`success: confirm=${res.confirm}, cancel=${res.cancel}`)
+    },
+    fail: (err) => {
+      onResult(`fail: ${err.errMsg}`)
+    }
+  })
+}

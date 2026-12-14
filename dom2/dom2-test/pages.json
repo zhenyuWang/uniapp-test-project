@@ -25,6 +25,12 @@
 				// "navigationStyle": "custom"
 			}
 		},
+		{
+			"path": "pages/index/uts-show-modal-test",
+			"style": {
+				"navigationBarTitleText": "UTS 插件 showModal 测试"
+			}
+		},
 		// {
 		// 	"path": "pages/index/text-dot-error",
 		// 	"style": {

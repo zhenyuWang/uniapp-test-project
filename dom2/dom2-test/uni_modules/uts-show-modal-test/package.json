@@ -1,0 +1,9 @@
+{
+  "id": "uts-show-modal-test",
+  "displayName": "UTS 插件 showModal 测试",
+  "version": "1.0.0",
+  "description": "在 UTS 插件中调用 uni.showModal 的测试插件",
+  "dcloudext": {
+    "type": "uts"
+  }
+}

@@ -1,0 +1,34 @@
+<template>
+  <view class="page">
+    <button class="test-button" @click="openModal(true)">弹窗（确定和取消）</button>
+    <button class="test-button" @click="openModal(false)">弹窗（仅确定）</button>
+    <text>回调结果：{{ result }}</text>
+  </view>
+</template>
+
+<script setup lang="ts">
+  import { showModalFromUts } from '@/uni_modules/uts-show-modal-test'
+
+  const result = ref('尚未调用')
+
+  const openModal = (showCancel: boolean) => {
+    result.value = '等待弹窗关闭'
+    try {
+      showModalFromUts(showCancel, (message: string) => {
+        result.value = message
+      })
+    } catch (error) {
+      result.value = `调用异常：${String(error)}`
+    }
+  }
+</script>
+
+<style>
+  .page {
+    padding: 16px;
+  }
+
+  .test-button {
+    margin-bottom: 12px;
+  }
+</style>

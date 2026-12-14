@@ -32,10 +32,15 @@
 		<!-- <textarea value="测试" class="input" :style="`caret-color:${isCarteColorRed ? 'red' : 'auto'}`" /> -->
 		<!-- <textarea value="" placeholder="请输入" class="input" id="my-textarea" style="border: 1px solid #ccc;" /> -->
 		<button class="btn" @click="test">test</button>
+		<text class="test-page-link" @click="openUtsShowModalTest">UTS 插件 uni.showModal 测试</text>
 	</view>
 </template>
 
 <script setup lang="ts">
+	const openUtsShowModalTest = () => {
+		uni.navigateTo({ url: '/pages/index/uts-show-modal-test' })
+	}
+
 	// const isCarteColorRed = ref(true)
 	// const theme = ref('light')
 	// const placeholderStyle = ref('')
@@ -146,6 +151,12 @@
 </script>
 
 <style>
+	.test-page-link {
+		padding: 12px;
+		color: #007aff;
+		text-decoration-line: underline;
+	}
+
 /* 	@media (prefers-color-scheme: dark) {
 		page {
 			background-color: #050505;
