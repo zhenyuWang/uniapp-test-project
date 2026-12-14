@@ -1,0 +1,82 @@
+<template>
+	<view class="page">
+		<button @click="test">test</button>
+		<button @click="showActionSheet">showActionSheet</button>
+		<button @click="test1">test1</button>
+		<button @click="test2">test2</button>
+		<button @click="test3">test3</button>
+		<button @click="test4">test4</button>
+		<button @click="test5">test5</button>
+		<button @click="test6">test6</button>
+		<button @click="test7">test7</button>
+	</view>
+</template>
+
+<script setup lang="uts">
+	const test = () => {
+		uni.navigateTo({
+			url: '/pages/index/about'
+		})
+	}
+	
+	const showActionSheet = () => {
+		uni.showActionSheet({
+			itemList: ['a','b','c','d','e','f']
+		})
+	}
+	
+	const test1 = () => {
+		uni.showModal({
+			title: 'my titlemy titlemy titlemy titlemy titlemy titlemy titlemy titlemy titlemy titlemy titlemy titlemy titlemy titlemy titlemy titlemy titlemy title',
+			editable: true,
+			content: 'my content',
+			cancelText: '自定义'
+			// cancelText: '自定义取消文案文本自定义取消文案文本'
+		})
+	}
+	const test2 = () => {
+		uni.showModal({
+			title: 'my title',
+			content: 'my content',
+			cancelText: '自定义取消文案'
+		})
+	}
+	const test3 = () => {
+		uni.showModal({
+			title: 'my title',
+			content: 'my content',
+			cancelText: '取消',
+			confirmText: '确认'
+		})
+	}
+	const test4 = () => {
+		uni.showModal({
+			title: 'my title',
+			content: 'my content',
+			cancelText: '自定义取消文案文本',
+			confirmText: '自定义确定文案文本'
+		})
+	}
+	const test5 = () => {
+		uni.showModal({
+			title: 'my title',
+			content: 'my content',
+			cancelText: '自定义取消文案',
+			confirmText: '自定义确定文案'
+		})
+	}
+	const test6 = () => {
+		uni.showModal({
+			title: 'my title',
+			content: 'my content',
+			confirmText: '自定义确定文案文本自定义确定文案文本'
+		})
+	}
+	const test7 = () => {
+		uni.showModal({
+			title: 'my title',
+			content: 'my content',
+			showCancel: false,
+		})
+	}
+</script>

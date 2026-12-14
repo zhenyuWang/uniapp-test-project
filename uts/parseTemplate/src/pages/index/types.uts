@@ -1,0 +1,5 @@
+export type FooProps = {
+	str: string
+	num: number
+	arr: string[]
+}

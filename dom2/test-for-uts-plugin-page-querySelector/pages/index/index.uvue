@@ -1,0 +1,16 @@
+<template>
+	<view class="page">
+		<button @click="test">test</button>
+	</view>
+</template>
+
+<script setup lang="uts">
+	function test(){
+		const pages = getCurrentPages()
+		const page = pages[pages.length -1]
+		const pageEl = page.querySelector('.page')
+		console.log('pageEl in index page', pageEl === null, pageEl?.tagName)
+		
+		uni.startPullDownRefresh()
+	}
+</script>

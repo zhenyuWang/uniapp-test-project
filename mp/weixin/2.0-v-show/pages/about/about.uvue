@@ -1,0 +1,15 @@
+<template>
+	<view>
+    <view>
+      <text>this is about</text>
+    </view>
+    <Foo />
+	</view>
+</template>
+
+<script>
+  import Foo from './Foo.uvue'
+	export default {
+    components: {Foo},
+	}
+</script>

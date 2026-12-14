@@ -1,0 +1,255 @@
+<template>
+  <!-- #ifdef WEB -->
+  <view id="auto-focus-page" class="page">
+    <text class="title">textarea auto-focus 独立测试</text>
+    <text class="description">测试首次挂载的自动聚焦行为。自动检查读取实际 DOM 焦点和 focus 事件，不会调用被测输入框的 focus()。移动端还需手动观察软键盘。</text>
+
+    <view class="card">
+      <text class="section-title">1. 首次进入页面</text>
+      <textarea id="entry-auto-focus" class="test-textarea" auto-focus value="首次进入页面自动聚焦" @focus="entryEvents.focus++" @input="entryEvents.input++" />
+      <text class="value">进入页面后的快照：{{ entryDescription }}</text>
+      <text class="hint">本输入框使用静态 auto-focus；下方动态用例使用 :auto-focus。返回综合测试页后重新进入，可再次验证首次聚焦。</text>
+    </view>
+
+    <view class="card">
+      <text class="section-title">2. 对照输入框与动态挂载</text>
+      <textarea id="focus-anchor" class="test-textarea" :auto-focus="false" value="对照输入框：不会自动聚焦" />
+      <view id="fixture-host">
+        <textarea v-if="fixtureVisible" id="auto-focus-fixture" class="test-textarea" v-model="fixtureValue" :auto-focus="fixtureAutoFocus" :disabled="fixtureDisabled" :placeholder="fixturePlaceholder" @focus="fixtureEvents.focus++" @blur="fixtureEvents.blur++" @input="fixtureEvents.input++" />
+        <text v-else class="hint">被测输入框尚未创建</text>
+      </view>
+      <text class="value">auto-focus={{ fixtureAutoFocus }}；disabled={{ fixtureDisabled }}；focus={{ fixtureEvents.focus }} 次；blur={{ fixtureEvents.blur }} 次</text>
+      <view class="actions">
+        <button size="mini" :disabled="running" @click="mountFixture(true)">创建 auto-focus=true</button>
+        <button size="mini" :disabled="running" @click="mountFixture(false)">创建 auto-focus=false</button>
+        <button size="mini" :disabled="running" @click="mountFixture(true, true)">创建禁用输入框</button>
+        <button size="mini" :disabled="running" @click="destroyFixture">销毁输入框</button>
+        <button size="mini" :disabled="running" @click="focusAnchor">聚焦对照框</button>
+        <button size="mini" @click="readActiveElement">读取当前焦点</button>
+      </view>
+      <text id="active-element" class="value">当前焦点：{{ activeDescription }}</text>
+    </view>
+
+    <view class="card">
+      <view class="actions">
+        <button id="run-auto-focus-checks" size="mini" type="primary" :disabled="running || !entrySnapshot.ready" @click="runChecks">{{ running ? '检查中…' : '运行 auto-focus 检查' }}</button>
+        <button size="mini" :disabled="running" @click="results = []">清空结果</button>
+      </view>
+      <text id="auto-focus-summary" :data-status="status" class="summary">{{ summary }}</text>
+      <text class="hint">自动检查会创建、销毁输入框并切换焦点。支持 URL 参数 auto=1 自动运行。</text>
+      <view v-for="item in results" :key="item.name" class="result" :class="item.passed ? 'passed' : 'failed'">
+        <text>{{ item.passed ? '通过' : '失败' }} · {{ item.name }}</text>
+        <text v-if="item.message != ''" class="hint">{{ item.message }}</text>
+      </view>
+    </view>
+  </view>
+  <!-- #endif -->
+  <!-- #ifndef WEB -->
+  <view><text>本页面用于 Web 单节点 textarea 的 auto-focus 测试，请运行到浏览器。</text></view>
+  <!-- #endif -->
+</template>
+
+<script setup lang="ts">
+  // #ifdef WEB
+  import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
+
+  type Result = { name: string, passed: boolean, message: string }
+  const initialValue = '自动聚焦输入框的初始内容'
+  const entryEvents = reactive({ focus: 0, input: 0 })
+  const entrySnapshot = reactive({ ready: false, activeId: '', focus: 0, input: 0, value: '' })
+  const entryDescription = computed(() => entrySnapshot.ready
+    ? '焦点 #' + entrySnapshot.activeId + '，focus ' + entrySnapshot.focus + ' 次，input ' + entrySnapshot.input + ' 次'
+    : '等待首次挂载完成')
+  const fixtureVisible = ref(false)
+  const fixtureAutoFocus = ref(false)
+  const fixtureDisabled = ref(false)
+  const fixtureValue = ref(initialValue)
+  const fixturePlaceholder = ref('动态挂载输入框')
+  const fixtureEvents = reactive({ focus: 0, blur: 0, input: 0 })
+  const activeDescription = ref('点击按钮读取')
+  const running = ref(false)
+  const results = ref<Result[]>([])
+  let active = true
+
+  const status = computed(() => running.value ? 'running' : results.value.length == 0 ? 'idle' : results.value.some(item => !item.passed) ? 'failed' : 'passed')
+  const summary = computed(() => {
+    const passed = results.value.filter(item => item.passed).length
+    return running.value ? '检查中，已完成 ' + results.value.length + ' 项'
+      : results.value.length == 0 ? '尚未运行检查'
+      : '共 ' + results.value.length + ' 项：通过 ' + passed + '，失败 ' + (results.value.length - passed)
+  })
+
+  async function settle() {
+    await nextTick()
+    await new Promise<void>(resolve => setTimeout(resolve, 180))
+    await nextTick()
+  }
+
+  function nativeTextarea(id: string): HTMLTextAreaElement {
+    const node = document.getElementById(id)
+    if (!(node instanceof HTMLTextAreaElement)) throw new Error('#' + id + ' 未渲染为原生 textarea')
+    return node
+  }
+
+  function readActiveElement() {
+    const node = document.activeElement
+    activeDescription.value = node == null ? '无' : node.tagName + (node.id ? ' #' + node.id : '')
+  }
+
+  function focusAnchor() {
+    nativeTextarea('focus-anchor').focus()
+    readActiveElement()
+  }
+
+  async function destroyFixture() {
+    fixtureVisible.value = false
+    await settle()
+    if (active) readActiveElement()
+  }
+
+  async function mountFixture(autoFocus: boolean, disabled = false) {
+    await destroyFixture()
+    if (!active) return
+    fixtureAutoFocus.value = autoFocus
+    fixtureDisabled.value = disabled
+    fixtureValue.value = initialValue
+    fixturePlaceholder.value = '动态挂载输入框'
+    Object.assign(fixtureEvents, { focus: 0, blur: 0, input: 0 })
+    fixtureVisible.value = true
+    await settle()
+    if (active) readActiveElement()
+  }
+
+  function equal(actual: unknown, expected: unknown) {
+    if (actual !== expected) throw new Error('预期 ' + JSON.stringify(expected) + '，实际 ' + JSON.stringify(actual))
+  }
+
+  async function check(name: string, run: () => void | Promise<void>) {
+    if (!active) return
+    try {
+      await destroyFixture()
+      if (!active) return
+      focusAnchor()
+      await run()
+      if (active) results.value.push({ name, passed: true, message: '' })
+    } catch (error) {
+      if (active) results.value.push({ name, passed: false, message: error instanceof Error ? error.message : String(error) })
+    }
+  }
+
+  async function runChecks() {
+    if (running.value || !entrySnapshot.ready || !active) return
+    const scrollPosition = { left: window.scrollX, top: window.scrollY }
+    running.value = true
+    results.value = []
+    try {
+      await check('首次进入：静态 auto-focus 自动聚焦且仅发出一次 focus', () => {
+        equal(entrySnapshot.activeId, 'entry-auto-focus')
+        equal(entrySnapshot.focus, 1)
+        equal(entrySnapshot.input, 0)
+        equal(entrySnapshot.value, '首次进入页面自动聚焦')
+        equal(nativeTextarea('entry-auto-focus').childElementCount, 0)
+      })
+      await check('首次挂载 auto-focus=false 不抢占已有焦点', async () => {
+        await mountFixture(false)
+        equal(document.activeElement, nativeTextarea('focus-anchor'))
+        equal(fixtureEvents.focus, 0)
+      })
+      await check('首次挂载 auto-focus=true 自动聚焦并保留初始内容', async () => {
+        await mountFixture(true)
+        const node = nativeTextarea('auto-focus-fixture')
+        equal(document.activeElement, node)
+        equal(node.value, initialValue)
+        equal(fixtureEvents.focus, 1)
+        equal(fixtureEvents.input, 0)
+        equal(node.childElementCount, 0)
+      })
+      await check('disabled=true 时 auto-focus 不聚焦且不发送 focus', async () => {
+        await mountFixture(true, true)
+        equal(document.activeElement === nativeTextarea('auto-focus-fixture'), false)
+        equal(fixtureEvents.focus, 0)
+      })
+      await check('挂载后将 auto-focus 从 false 改为 true 不主动聚焦', async () => {
+        await mountFixture(false)
+        fixtureAutoFocus.value = true
+        await settle()
+        equal(document.activeElement, nativeTextarea('focus-anchor'))
+        equal(fixtureEvents.focus, 0)
+      })
+      await check('挂载后将 auto-focus 从 true 改为 false 不主动失焦', async () => {
+        await mountFixture(true)
+        fixtureAutoFocus.value = false
+        await settle()
+        equal(document.activeElement, nativeTextarea('auto-focus-fixture'))
+        equal(fixtureEvents.focus, 1)
+        equal(fixtureEvents.blur, 0)
+      })
+      await check('焦点转移后，更新内容和 placeholder 不会再次自动聚焦', async () => {
+        await mountFixture(true)
+        focusAnchor()
+        fixtureValue.value = '内容已更新'
+        fixturePlaceholder.value = '占位符已更新'
+        await settle()
+        equal(document.activeElement, nativeTextarea('focus-anchor'))
+        equal(nativeTextarea('auto-focus-fixture').value, '内容已更新')
+        equal(fixtureEvents.focus, 1)
+        equal(fixtureEvents.blur, 1)
+      })
+      await check('销毁后不再抢焦点，重新创建实例时再次自动聚焦', async () => {
+        await mountFixture(true)
+        const previous = nativeTextarea('auto-focus-fixture')
+        await destroyFixture()
+        focusAnchor()
+        await settle()
+        equal(previous.isConnected, false)
+        equal(document.activeElement, nativeTextarea('focus-anchor'))
+        equal(document.getElementById('auto-focus-fixture'), null)
+        await mountFixture(true)
+        const current = nativeTextarea('auto-focus-fixture')
+        equal(current === previous, false)
+        equal(document.activeElement, current)
+        equal(fixtureEvents.focus, 1)
+      })
+    } finally {
+      running.value = false
+      if (active) {
+        readActiveElement()
+        await nextTick()
+        window.scrollTo({ ...scrollPosition, behavior: 'instant' })
+      }
+    }
+  }
+
+  onMounted(async () => {
+    await settle()
+    if (!active) return
+    const node = document.getElementById('entry-auto-focus')
+    Object.assign(entrySnapshot, {
+      ready: true, activeId: document.activeElement?.id || '',
+      focus: entryEvents.focus, input: entryEvents.input, value: node instanceof HTMLTextAreaElement ? node.value : ''
+    })
+    readActiveElement()
+    if (new URLSearchParams(window.location.search).get('auto') == '1') await runChecks()
+  })
+
+  onBeforeUnmount(() => { active = false })
+  defineExpose({ runChecks, results, status, entrySnapshot })
+  // #endif
+</script>
+
+<style>
+  .page { padding: 16px; max-width: 960px; margin: 0 auto; box-sizing: border-box; background-color: #f5f7fa; }
+  .title { font-size: 24px; font-weight: bold; color: #172b4d; margin-bottom: 8px; }
+  .description { font-size: 14px; line-height: 22px; color: #526174; margin-bottom: 16px; }
+  .card { padding: 16px; margin-bottom: 16px; border: 1px solid #dce3ed; border-radius: 8px; background-color: #fff; }
+  .section-title { font-size: 17px; font-weight: bold; margin-bottom: 12px; color: #172b4d; }
+  .test-textarea { width: 100%; height: 96px; padding: 8px 12px; margin-bottom: 10px; border: 1px solid #aab8ca; border-radius: 6px; box-sizing: border-box; font-size: 16px; background-color: #fff; }
+  .value { margin: 8px 0; font-size: 13px; color: #526174; }
+  .hint { font-size: 12px; line-height: 20px; color: #64748b; }
+  .actions { flex-direction: row; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+  .actions button { margin: 0; }
+  .summary { font-size: 16px; font-weight: bold; margin: 8px 0; }
+  .result { padding: 8px 0; border-bottom: 1px solid #edf0f5; font-size: 13px; }
+  .passed { color: #15803d; }
+  .failed { color: #b91c1c; }
+</style>

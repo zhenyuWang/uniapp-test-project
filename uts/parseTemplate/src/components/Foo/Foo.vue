@@ -1,5 +1,5 @@
 <template>
-  <view ref="foo-view"><text>this is Foo component</text> </view>
+  <view class="foo-container" ref="foo-view"><text>this is Foo component</text> </view>
 </template>
 
 <script>

@@ -1,0 +1,112 @@
+{
+	"name": "test",
+	"appid": "__UNI__3256060",
+	"description": "",
+	"versionName": "1.0.0",
+	"versionCode": "100",
+	"uni-app-x": {
+		"styleIsolationVersion": "2",
+		"vapor-default-script-lang": "uts",
+		"vapor": true,
+		"vapor-render-target": "bytecode"
+	},
+	/* 快应用特有相关 */
+	"quickapp": {},
+	/* 小程序特有相关 */
+	"mp-weixin": {
+		"appid": "",
+		"setting": {
+			"urlCheck": false
+		},
+		"usingComponents": true
+	},
+	"mp-alipay": {
+		"usingComponents": true
+	},
+	"mp-baidu": {
+		"usingComponents": true
+	},
+	"mp-toutiao": {
+		"usingComponents": true
+	},
+	"uniStatistics": {
+		"enable": false
+	},
+	"vueVersion": "3",
+	"app": {
+		"defaultAppTheme": "auto",
+		"distribute": {
+			"icons": {
+				"android": {
+					"hdpi": "",
+					"xhdpi": "",
+					"xxhdpi": "",
+					"xxxhdpi": ""
+				}
+			}
+		}
+	},
+	"app-android": {
+		"distribute": {
+			"modules": {},
+			"icons": {
+				"hdpi": "",
+				"xhdpi": "",
+				"xxhdpi": "",
+				"xxxhdpi": ""
+			},
+			"splashScreens": {
+				"default": {}
+			}
+		}
+	},
+	/* app-harmony平台配置 */
+	"app-harmony": {
+		"distribute": {
+			"bundleName": "io.dcloud.uniappx",
+			"modules": {
+				"uni-payment": {
+					"alipay": {},
+					"wxpay": {}
+				},
+				"uni-location": {
+					"system": {}
+				},
+				"uni-oauth": {
+					"huawei": {
+						"client_id": "6917567445824957002"
+					},
+					"weixin": {
+						"appid": "wxd1b990d3136e369c"
+					}
+				},
+				"uni-share": {
+					"weixin": {
+						"appid": "wxd1b990d3136e369c"
+					}
+				}
+			},
+			"icons": {
+				"foreground": "package/D-1024.png",
+				"background": "package/background-white.png"
+			},
+			"splashScreens": {
+				"startWindowIcon": "package/icon256.png"
+			},
+			"deviceTypes": [
+				"phone"
+			],
+			"deviceArchs": [
+				"arm64-v8a"
+			],
+			"no-debug": true
+		}
+	},
+	"app-ios": {
+		"distribute": {
+			"modules": {},
+			"icons": {},
+			"splashScreens": {}
+		}
+	}
+}

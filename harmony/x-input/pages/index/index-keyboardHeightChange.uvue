@@ -1,0 +1,56 @@
+<template>
+  <!-- #ifdef APP -->
+  <scroll-view style="flex: 1">
+  <!-- #endif -->
+    <view>
+      <text>keyboardHeight: {{keyboardHeight}}</text>
+			<input class="input" :focus="defaultInputFocus" />
+			<input class="input" @keyboardheightchange="onKeyborardHeightChange" :focus="keyboardInputFocus" />
+			<button @click="test">test</button>
+    </view>
+  <!-- #ifdef APP -->
+  </scroll-view>
+  <!-- #endif -->
+</template>
+
+<script lang="uts">
+  export default {
+    data() {
+      return {
+				defaultInputFocus: true,
+        keyboardInputFocus: false,
+				keyboardHeight:0
+      }
+    },
+		onReady(){
+			setTimeout(() => {
+				this.test()
+			}, 2000)
+		},
+    methods: {
+      onKeyborardHeightChange: function (event : UniInputKeyboardHeightChangeEvent) {
+        console.log("wzf 键盘高度发生变化", JSON.stringify(event.detail));
+        this.keyboardHeight = event.detail.height;
+      },
+			test(){
+				uni.navigateTo({
+					url: '/pages/index/next'
+				})
+				setTimeout(() => {
+					uni.navigateBack()
+				}, 2000)
+				setTimeout(() => {
+					this.keyboardInputFocus = true
+				}, 4000)
+			}
+    }
+  }
+</script>
+
+<style>
+	.input{
+		margin: 10px;
+		height: 40px;
+		border: 1px solid #f00;
+	}
+</style>

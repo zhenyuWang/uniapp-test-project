@@ -1,0 +1,16 @@
+{
+	"pages": [
+		{
+			"path": "pages/index/index",
+			"style": {
+				"navigationBarTitleText": "index"
+			}
+		},
+		{
+			"path": "pages/index/tmui-ref",
+			"style": {
+				"navigationBarTitleText": "list-item-ref"
+			}
+		}
+	]
+}

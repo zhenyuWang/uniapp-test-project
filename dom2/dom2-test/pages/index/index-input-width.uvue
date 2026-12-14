@@ -1,0 +1,380 @@
+<template>
+    <view class="uni-common-mt uni-padding-wrap uni-theme-root" style="padding-bottom: 30px;">
+      <view>
+        <view class="uni-title">
+          <text class="uni-title-text">font-size:30px</text>
+        </view>
+        <view class="input-wrapper">
+          <input style="border: 1px solid #ccc;border-radius: 4px;font-size:30px" placeholder="请输入..." value="font-size 超出默认高度" />
+        </view>
+      </view>
+
+      <view>
+        <view class="uni-title">
+          <text class="uni-title-text">color: green</text>
+        </view>
+        <view class="input-wrapper">
+          <input style="border: 1px solid #ccc;border-radius: 4px;color: green;" placeholder="请输入..." value="字体颜色为绿色" />
+        </view>
+      </view>
+    </view>
+</template>
+<script setup lang="uts">
+  type DataType = {
+    title: string;
+    firstInputFocus: boolean;
+    showClearIcon: boolean;
+    inputClearValue: string;
+    showPassword: boolean;
+    cursor: number;
+    cursorInputFocus: boolean;
+    cursor_color: string;
+    cursorColorInputFocus: boolean;
+    selectionStart: number;
+    selectionEnd: number;
+    selectionInputFocus: boolean;
+    inputEventDetail: string;
+    focusAndBlurEventDetail: string;
+    confirmEventDetail: string;
+    changeEventDetail: string;
+    keyboardHeightChangeEventDetail: string;
+    focus: boolean;
+    inputPassword: boolean;
+    inputTypeTel: string;
+    inputPlaceHolderStyle: string;
+    placeholderStyle: string;
+    inputPlaceHolderClass: string.ClassString;
+    inputMaxLengthValue: string;
+    onMaxLengthInputValue: string;
+    inputMaxLengthFocus: boolean;
+    inputPasswordValue: string;
+    holdKeyboard: boolean;
+    keyboardHeight: number;
+    keyboardHeightChangeCount: number;
+    focusedForKeyboardHeightChangeTest: boolean;
+    keyboardAdjustDefaultFocusCount: number;
+    keyboardAdjustDefaultFocused: boolean;
+    keyboardAdjustTargetFocus: boolean;
+    keyboardAdjustTargetFocusCount: number;
+    keyboardAdjustTargetFocused: boolean;
+    showKeyboardAdjustTargetInput: boolean;
+    demoValue: string;
+    demoValue2: string;
+    adjustPosition: boolean;
+    syncDisplayValue: string;
+    triggerFocus: boolean;
+    triggerBlur: boolean;
+    showTypeNoneAndFocusCase: boolean;
+    typeNoneFocus: boolean;
+    numberPasswordFalseFocus: boolean;
+  }
+
+  // 使用reactive避免ref数据在自动化测试中无法访问
+  const data = reactive({
+    title: 'input',
+    firstInputFocus: false,
+    showClearIcon: false,
+    inputClearValue: '',
+    showPassword: true,
+    cursor: -1,
+    cursorInputFocus: false,
+    cursor_color: "#3393E2",
+    cursorColorInputFocus: false,
+    selectionStart: -1,
+    selectionEnd: -1,
+    selectionInputFocus: false,
+    inputEventDetail: '',
+    focusAndBlurEventDetail: '',
+    confirmEventDetail: '',
+    changeEventDetail: '',
+    keyboardHeightChangeEventDetail: '',
+    focus: true,
+    inputPassword: true,
+    inputTypeTel: "tel",
+    inputPlaceHolderStyle: "color:red",
+    placeholderStyle: "font-family: AlimamaDaoLiTiOTF;font-weight: bold;text-align: right",
+    inputPlaceHolderClass: "uni-input-placeholder-class",
+    inputMaxLengthValue: "",
+    onMaxLengthInputValue: "",
+    inputMaxLengthFocus: false,
+    inputPasswordValue: "cipher",
+    holdKeyboard: false,
+    keyboardHeight: 0,
+    keyboardHeightChangeCount: 0,
+    focusedForKeyboardHeightChangeTest: false,
+    keyboardAdjustDefaultFocusCount: 0,
+    keyboardAdjustDefaultFocused: false,
+    keyboardAdjustTargetFocus: false,
+    keyboardAdjustTargetFocusCount: 0,
+    keyboardAdjustTargetFocused: false,
+    showKeyboardAdjustTargetInput: false,
+    demoValue: '123',
+    demoValue2: '123',
+    adjustPosition: false,
+    syncDisplayValue: '',
+    triggerFocus: false,
+    triggerBlur: false,
+    showTypeNoneAndFocusCase: false,
+    typeNoneFocus: false,
+    numberPasswordFalseFocus: false
+  } as DataType)
+
+  const togglePlaceholderClass = () => {
+    data.inputPlaceHolderClass = data.inputPlaceHolderClass == "uni-input-placeholder-class" ? "" : "uni-input-placeholder-class"
+  }
+
+  const inputFocusKeyBoardChange = (e : UniInputKeyboardHeightChangeEvent) => {
+    data.keyboardHeight = e.detail.height
+    data.keyboardHeightChangeCount++
+  }
+
+  const onMaxLengthInput = (event : UniInputEvent) => {
+    data.onMaxLengthInputValue = event.detail.value
+  }
+
+  const setCursor = (cursor : number) => {
+    data.cursorInputFocus = true
+    data.cursor = cursor;
+  }
+
+  const onCursorBlurChange = () => {
+    data.cursor = 0
+    data.cursorInputFocus = false
+  }
+
+  const setSelection = (selectionStart : number, selectionEnd : number) => {
+    data.selectionInputFocus = true
+    data.selectionStart = selectionStart;
+    data.selectionEnd = selectionEnd;
+  }
+
+  const onSelectionBlurChange = () => {
+    data.selectionEnd = 0;
+    data.selectionInputFocus = false
+  }
+
+  const clearInput = (event : UniInputEvent) => {
+    data.inputClearValue = event.detail.value
+    if (event.detail.value.length > 0) {
+      data.showClearIcon = true
+    } else {
+      data.showClearIcon = false
+    }
+  }
+
+  const clearIcon = () => {
+    data.inputClearValue = ''
+    data.showClearIcon = false
+  }
+
+  const changePassword = () => {
+    data.showPassword = !data.showPassword
+  }
+
+  const onInput = (event : UniInputEvent) => {
+    console.log("键盘输入", JSON.stringify(event.detail));
+    data.inputEventDetail = JSON.stringify(event.detail)
+  }
+
+  const onFocus = (event : UniInputFocusEvent) => {
+    data.triggerFocus = true
+    console.log("输入框聚焦", JSON.stringify(event.detail));
+    data.focusAndBlurEventDetail = JSON.stringify(event.detail);
+  }
+
+  const onBlur = (event : UniInputBlurEvent) => {
+    data.triggerBlur = true
+    console.log("输入框失去焦点", JSON.stringify(event.detail));
+    data.focusAndBlurEventDetail = JSON.stringify(event.detail);
+  }
+
+  const onConfirm = (event : UniInputConfirmEvent) => {
+    console.log("点击完成按钮", JSON.stringify(event.detail));
+    data.confirmEventDetail = JSON.stringify(event.detail);
+  }
+
+  const onChange = (event : UniInputChangeEvent) => {
+    console.log("输入内容变化", JSON.stringify(event.detail));
+    data.changeEventDetail = JSON.stringify(event.detail);
+  }
+
+  const onKeyboardHeightChange = (event : UniInputKeyboardHeightChangeEvent) => {
+    console.log("键盘高度发生变化", JSON.stringify(event.detail));
+    data.keyboardHeightChangeEventDetail = JSON.stringify(event.detail);
+    data.keyboardHeight = event.detail.height;
+    data.keyboardHeightChangeCount++
+  }
+
+  const onKeyboardAdjustDefaultFocus = () => {
+    data.keyboardAdjustDefaultFocusCount++
+    data.keyboardAdjustDefaultFocused = true
+  }
+
+  const onKeyboardAdjustDefaultBlur = () => {
+    data.keyboardAdjustDefaultFocused = false
+    data.focusedForKeyboardHeightChangeTest = false
+  }
+
+  const onKeyboardAdjustTargetFocus = () => {
+    data.keyboardAdjustTargetFocusCount++
+    data.keyboardAdjustTargetFocused = true
+  }
+
+  const onKeyboardAdjustTargetBlur = () => {
+    data.keyboardAdjustTargetFocused = false
+    data.keyboardAdjustTargetFocus = false
+  }
+
+  const test_check_input_value = () : number => {
+    return data.onMaxLengthInputValue.length
+  }
+
+  const changeCursorColor = (event : UniSwitchChangeEvent) => {
+    const checked = event.detail.value;
+    if (checked) {
+      data.cursor_color = "#FF0000"
+    } else {
+      data.cursor_color = "#3393E2"
+    }
+    data.cursorColorInputFocus = true
+  }
+
+  const cursorColorInputBlur = (event : UniInputBlurEvent) => {
+    data.cursorColorInputFocus = false
+  }
+
+  const changeHoldKeyboard = (event : UniSwitchChangeEvent) => {
+    const checked = event.detail.value;
+    data.holdKeyboard = checked
+  }
+
+  const changeAdjustPosition = (event : UniSwitchChangeEvent) => {
+    const checked = event.detail.value;
+    data.adjustPosition = checked
+  }
+
+  const triggerFocusOrBlur = () => {
+    const input = uni.getElementById("trigger-focus-blur-input")!
+    if(data.triggerFocus){
+      data.triggerFocus = false
+      input.blur()
+    } else {
+      data.triggerBlur = false
+      input.focus()
+    }
+  }
+
+  const getKeyboardAdjustInputRect = () : DOMRect | null => {
+    return uni.getElementById('keyboard-adjust-default-input')?.getBoundingClientRect() ?? null
+  }
+
+  const getKeyboardAdjustTargetInputRect = () : DOMRect | null => {
+    return uni.getElementById('keyboard-adjust-target-input')?.getBoundingClientRect() ?? null
+  }
+
+  const blurKeyboardAdjustInputsForTest = () => {
+    uni.getElementById('uni-input-focus')?.blur()
+    uni.getElementById('keyboard-adjust-default-input')?.blur()
+    uni.getElementById('keyboard-adjust-target-input')?.blur()
+  }
+
+  const hideKeyboardForTest = () => {
+    uni.hideKeyboard()
+  }
+
+
+  const changeCheckedTypeNoneAndFocusCase = (checked : boolean) => {
+    data.showTypeNoneAndFocusCase = checked
+  }
+
+  defineExpose({
+    data,
+    triggerFocusOrBlur,
+    getKeyboardAdjustInputRect,
+    getKeyboardAdjustTargetInputRect,
+    blurKeyboardAdjustInputsForTest,
+    hideKeyboardForTest
+  })
+</script>
+
+<style scoped>
+  .input-wrapper {
+    display: flex;
+    flex-direction: row;
+    padding: 8px 13px;
+    margin: 5px 0;
+    background-color: var(--list-background-color, #ffffff);
+  }
+
+  .uni-input {
+    height: 28px;
+    font-size: 15px;
+    padding: 0px;
+    flex: 1;
+    color: #333333;
+    background-color: #ffffff;
+  }
+
+  .uni-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .uni-input-placeholder-class {
+    font-size: 10px;
+  }
+
+  .placeholder-class{
+    font-size: 30px;
+  }
+  
+  .input-vertical-center-wrapper {
+    position: relative;
+    height: 32px;
+    margin: 5px 0;
+    background-color: #ededed;
+  }
+
+  .input-vertical-center {
+    width: 100%;
+    height: 32px;
+    padding: 0 5px;
+    font-size: 16px;
+    color: #333333;
+    background-color: #ffffff;
+  }
+
+  .input-vertical-center-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    z-index: 2;
+    height: 1px;
+    background-color: #ff0000;
+  }
+
+  .input-wrap {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .input-all-styles {
+    color: #0008a7;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    text-align: left;
+    width: 90%;
+    height: 40px;
+    min-width: 200px;
+    margin: 10px;
+    padding: 10px;
+    border-radius: 8px;
+    background-color: #e3f2fd;
+    background-image: linear-gradient(to right, #e3f2fd, #a9d5fa);
+    border: 1px solid #007aff;
+    opacity: 0.7;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+</style>

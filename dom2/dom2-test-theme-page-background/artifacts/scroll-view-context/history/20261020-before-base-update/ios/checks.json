@@ -1,0 +1,1296 @@
+{
+  "platform": "IOS_SIMULATOR iOS 17.0",
+  "date": "2026-10-20T10:42:51.363Z",
+  "results": [
+    {
+      "ready": true,
+      "running": false,
+      "container": "scroll-view",
+      "summary": "FAIL 20/58",
+      "count": 58,
+      "gestureReady": false,
+      "checks": [
+        {
+          "id": "context.exec",
+          "passed": false,
+          "expected": "node().exec 获得四个属性及六个方法",
+          "actual": "Error: 期望 全部方法可调用；实际 scrollTo,scrollIntoView,triggerRefresh,closeRefresh,triggerTwoLevel,closeTwoLevel"
+        },
+        {
+          "id": "properties.defaults",
+          "passed": false,
+          "expected": "bounces/showScrollbar/scrollEnabled=true,pagingEnabled=false",
+          "actual": "Error: 期望 true,true,true,false；实际 true,true,,"
+        },
+        {
+          "id": "properties.bounces.false",
+          "passed": true,
+          "expected": "立即读取和重新获取均为 false",
+          "actual": "false,false,false"
+        },
+        {
+          "id": "properties.bounces.true",
+          "passed": true,
+          "expected": "立即读取和重新获取均为 true",
+          "actual": "true,true,true"
+        },
+        {
+          "id": "properties.showScrollbar.false",
+          "passed": true,
+          "expected": "立即读取和重新获取均为 false",
+          "actual": "false,false,false"
+        },
+        {
+          "id": "properties.showScrollbar.true",
+          "passed": true,
+          "expected": "立即读取和重新获取均为 true",
+          "actual": "true,true,true"
+        },
+        {
+          "id": "properties.scrollEnabled.false",
+          "passed": false,
+          "expected": "立即读取和重新获取均为 false",
+          "actual": "Error: 期望 原生上下文声明布尔属性；实际 scrollEnabled 缺失"
+        },
+        {
+          "id": "properties.scrollEnabled.true",
+          "passed": false,
+          "expected": "立即读取和重新获取均为 true",
+          "actual": "Error: 期望 原生上下文声明布尔属性；实际 scrollEnabled 缺失"
+        },
+        {
+          "id": "properties.pagingEnabled.false",
+          "passed": false,
+          "expected": "立即读取和重新获取均为 false",
+          "actual": "Error: 期望 原生上下文声明布尔属性；实际 pagingEnabled 缺失"
+        },
+        {
+          "id": "properties.pagingEnabled.true",
+          "passed": false,
+          "expected": "立即读取和重新获取均为 true",
+          "actual": "Error: 期望 原生上下文声明布尔属性；实际 pagingEnabled 缺失"
+        },
+        {
+          "id": "scrollTo.top",
+          "passed": true,
+          "expected": "top=300",
+          "actual": "left=0,top=300"
+        },
+        {
+          "id": "scrollTo.empty",
+          "passed": true,
+          "expected": "空对象保持位置",
+          "actual": "300"
+        },
+        {
+          "id": "scrollTo.left",
+          "passed": true,
+          "expected": "省略 top 时保留 300",
+          "actual": "left=120,top=300"
+        },
+        {
+          "id": "scrollTo.both",
+          "passed": true,
+          "expected": "left=80,top=360",
+          "actual": "left=80,top=360"
+        },
+        {
+          "id": "scrollTo.omitLeft",
+          "passed": true,
+          "expected": "省略 left 时保留 80",
+          "actual": "left=80,top=420"
+        },
+        {
+          "id": "scrollTo.negative",
+          "passed": true,
+          "expected": "负坐标钳制到 0",
+          "actual": "left=0,top=0"
+        },
+        {
+          "id": "scrollTo.disabled",
+          "passed": false,
+          "expected": "禁用手势仍可程序化滚动",
+          "actual": "Error: 期望 支持手势及分页属性；实际 bounces,showScrollbar"
+        },
+        {
+          "id": "scrollTo.duration.0",
+          "passed": true,
+          "expected": "零/负时长立即到 420",
+          "actual": "left=0,top=420"
+        },
+        {
+          "id": "scrollTo.duration.-50",
+          "passed": true,
+          "expected": "零/负时长立即到 420",
+          "actual": "left=0,top=420"
+        },
+        {
+          "id": "scrollTo.animatedFalse",
+          "passed": true,
+          "expected": "animated=false 覆盖 duration/velocity",
+          "actual": "left=0,top=180"
+        },
+        {
+          "id": "scrollTo.duration",
+          "passed": false,
+          "expected": "600ms 动画有中间帧且到达 600",
+          "actual": "Error: 期望 0<中间坐标<600；实际 600"
+        },
+        {
+          "id": "scrollTo.velocity.0",
+          "passed": false,
+          "expected": "带初速度的动画到达 600",
+          "actual": "Error: 期望 有中间帧；实际 600"
+        },
+        {
+          "id": "scrollTo.velocity.1200",
+          "passed": false,
+          "expected": "带初速度的动画到达 600",
+          "actual": "Error: 期望 有中间帧；实际 600"
+        },
+        {
+          "id": "scrollTo.velocity.-100",
+          "passed": false,
+          "expected": "带初速度的动画到达 600",
+          "actual": "Error: 期望 有中间帧；实际 600"
+        },
+        {
+          "id": "scrollTo.defaultAnimation",
+          "passed": true,
+          "expected": "省略 animated 使用组件动画",
+          "actual": "60ms=44.33333206176758,end=600"
+        },
+        {
+          "id": "scrollTo.interrupt",
+          "passed": true,
+          "expected": "新调用取消旧动画并保持 180",
+          "actual": "180"
+        },
+        {
+          "id": "scrollIntoView.start.0",
+          "passed": true,
+          "expected": "已渲染条目按 start 偏移 0",
+          "actual": "expected=900,actual=900"
+        },
+        {
+          "id": "scrollIntoView.start.12",
+          "passed": false,
+          "expected": "已渲染条目按 start 偏移 12",
+          "actual": "Error: 期望 top=912；实际 top=900"
+        },
+        {
+          "id": "scrollIntoView.start.-12",
+          "passed": false,
+          "expected": "已渲染条目按 start 偏移 -12",
+          "actual": "Error: 期望 top=888；实际 top=900"
+        },
+        {
+          "id": "scrollIntoView.center.0",
+          "passed": false,
+          "expected": "已渲染条目按 center 偏移 0",
+          "actual": "Error: 期望 top=840；实际 top=900"
+        },
+        {
+          "id": "scrollIntoView.center.12",
+          "passed": false,
+          "expected": "已渲染条目按 center 偏移 12",
+          "actual": "Error: 期望 top=852；实际 top=900"
+        },
+        {
+          "id": "scrollIntoView.center.-12",
+          "passed": false,
+          "expected": "已渲染条目按 center 偏移 -12",
+          "actual": "Error: 期望 top=828；实际 top=900"
+        },
+        {
+          "id": "scrollIntoView.end.0",
+          "passed": false,
+          "expected": "已渲染条目按 end 偏移 0",
+          "actual": "Error: 期望 top=780；实际 top=900"
+        },
+        {
+          "id": "scrollIntoView.end.12",
+          "passed": false,
+          "expected": "已渲染条目按 end 偏移 12",
+          "actual": "Error: 期望 top=792；实际 top=900"
+        },
+        {
+          "id": "scrollIntoView.end.-12",
+          "passed": false,
+          "expected": "已渲染条目按 end 偏移 -12",
+          "actual": "Error: 期望 top=768；实际 top=900"
+        },
+        {
+          "id": "scrollIntoView.nearest.0",
+          "passed": false,
+          "expected": "已渲染条目按 nearest 偏移 0",
+          "actual": "Error: 期望 top=800；实际 top=900"
+        },
+        {
+          "id": "scrollIntoView.nearest.12",
+          "passed": false,
+          "expected": "已渲染条目按 nearest 偏移 12",
+          "actual": "Error: 期望 top=800；实际 top=900"
+        },
+        {
+          "id": "scrollIntoView.nearest.-12",
+          "passed": false,
+          "expected": "已渲染条目按 nearest 偏移 -12",
+          "actual": "Error: 期望 top=800；实际 top=900"
+        },
+        {
+          "id": "scrollIntoView.legacy",
+          "passed": true,
+          "expected": "无 options 定位首项",
+          "actual": "0"
+        },
+        {
+          "id": "scrollIntoView.scope.#missing-scroll-target",
+          "passed": true,
+          "expected": "容器外/未命中目标保持位置",
+          "actual": "180"
+        },
+        {
+          "id": "scrollIntoView.scope.#outside-target",
+          "passed": true,
+          "expected": "容器外/未命中目标保持位置",
+          "actual": "180"
+        },
+        {
+          "id": "scrollTo.overflowAndEvent",
+          "passed": true,
+          "expected": "越界钳制且 scroll 事件与实际坐标一致",
+          "actual": "native=351,2780;event=351,2780"
+        },
+        {
+          "id": "refresh.none",
+          "passed": false,
+          "expected": "刷新事件一次、重复调用不重发、关闭恢复一次",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 0, easingFunction: \"linear\" }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "id": "twoLevel.none",
+          "passed": false,
+          "expected": "二级开关、重复调用不触发普通刷新",
+          "actual": "TypeError: ctx.triggerTwoLevel is not a function. (In 'ctx.triggerTwoLevel(new UTSJSONObject({ duration: 0 }))', 'ctx.triggerTwoLevel' is undefined)"
+        },
+        {
+          "id": "refresh.black",
+          "passed": false,
+          "expected": "刷新事件一次、重复调用不重发、关闭恢复一次",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 0, easingFunction: \"linear\" }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "id": "twoLevel.black",
+          "passed": false,
+          "expected": "二级开关、重复调用不触发普通刷新",
+          "actual": "TypeError: ctx.triggerTwoLevel is not a function. (In 'ctx.triggerTwoLevel(new UTSJSONObject({ duration: 0 }))', 'ctx.triggerTwoLevel' is undefined)"
+        },
+        {
+          "id": "refresh.white",
+          "passed": false,
+          "expected": "刷新事件一次、重复调用不重发、关闭恢复一次",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 0, easingFunction: \"linear\" }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "id": "twoLevel.white",
+          "passed": false,
+          "expected": "二级开关、重复调用不触发普通刷新",
+          "actual": "TypeError: ctx.triggerTwoLevel is not a function. (In 'ctx.triggerTwoLevel(new UTSJSONObject({ duration: 0 }))', 'ctx.triggerTwoLevel' is undefined)"
+        },
+        {
+          "id": "refresh.easing.linear",
+          "passed": false,
+          "expected": "指定曲线的刷新与二级开关均完成",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 80, easingFunction }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "id": "refresh.easing.ease",
+          "passed": false,
+          "expected": "指定曲线的刷新与二级开关均完成",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 80, easingFunction }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "id": "refresh.easing.ease-in",
+          "passed": false,
+          "expected": "指定曲线的刷新与二级开关均完成",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 80, easingFunction }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "id": "refresh.easing.ease-out",
+          "passed": false,
+          "expected": "指定曲线的刷新与二级开关均完成",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 80, easingFunction }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "id": "refresh.easing.ease-in-out",
+          "passed": false,
+          "expected": "指定曲线的刷新与二级开关均完成",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 80, easingFunction }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "id": "refresh.defaults",
+          "passed": false,
+          "expected": "不传 options 的刷新及二级开关",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh()', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "id": "refresh.cancel",
+          "passed": false,
+          "expected": "立刻关闭可取消刷新动画且不发 refresh",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 500 }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "id": "twoLevel.cancel",
+          "passed": false,
+          "expected": "立刻关闭可取消二级动画",
+          "actual": "TypeError: ctx.triggerTwoLevel is not a function. (In 'ctx.triggerTwoLevel(new UTSJSONObject({ duration: 500 }))', 'ctx.triggerTwoLevel' is undefined)"
+        },
+        {
+          "id": "refresh.disabledScroll",
+          "passed": false,
+          "expected": "禁用滚动仍可程序化刷新及二级开关",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 0 }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "id": "refresh.requireEnabled",
+          "passed": false,
+          "expected": "未开启 refresher-enabled 时不触发",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 0 }))', 'ctx.triggerRefresh' is undefined)"
+        }
+      ],
+      "viewport": {
+        "x": 12,
+        "y": 214,
+        "top": 214,
+        "left": 12,
+        "right": 381,
+        "bottom": 434,
+        "width": 369,
+        "height": 220
+      },
+      "controls": {
+        "x": 0,
+        "y": 489,
+        "top": 489,
+        "left": 0,
+        "right": 393,
+        "bottom": 749,
+        "width": 393,
+        "height": 260
+      },
+      "refresher": {
+        "x": 12,
+        "y": -6,
+        "top": -6,
+        "left": 12,
+        "right": 381,
+        "bottom": 214,
+        "width": 369,
+        "height": 220
+      },
+      "left": 0,
+      "top": 0,
+      "refresh": 0,
+      "restore": 0,
+      "twoLevel": false
+    },
+    {
+      "container": "scroll-view",
+      "kind": "gestures",
+      "screenTop": 0,
+      "checks": [
+        {
+          "id": "gesture.disabled",
+          "passed": false,
+          "blocked": true,
+          "actual": "当前基座缺少手势验收所需的 scrollEnabled/pagingEnabled/刷新接口"
+        },
+        {
+          "id": "gesture.enabled",
+          "passed": false,
+          "blocked": true,
+          "actual": "当前基座缺少手势验收所需的 scrollEnabled/pagingEnabled/刷新接口"
+        },
+        {
+          "id": "gesture.paging",
+          "passed": false,
+          "blocked": true,
+          "actual": "当前基座缺少手势验收所需的 scrollEnabled/pagingEnabled/刷新接口"
+        },
+        {
+          "id": "gesture.controlsIsolation",
+          "passed": false,
+          "blocked": true,
+          "actual": "当前基座缺少手势验收所需的 scrollEnabled/pagingEnabled/刷新接口"
+        },
+        {
+          "id": "gesture.refreshDisabled",
+          "passed": false,
+          "blocked": true,
+          "actual": "当前基座缺少手势验收所需的 scrollEnabled/pagingEnabled/刷新接口"
+        },
+        {
+          "id": "gesture.refreshRestored",
+          "passed": false,
+          "blocked": true,
+          "actual": "当前基座缺少手势验收所需的 scrollEnabled/pagingEnabled/刷新接口"
+        },
+        {
+          "id": "gesture.twoLevelVisible",
+          "passed": false,
+          "blocked": true,
+          "actual": "当前基座缺少手势验收所需的 scrollEnabled/pagingEnabled/刷新接口"
+        }
+      ]
+    },
+    {
+      "ready": true,
+      "running": false,
+      "container": "list-view",
+      "summary": "FAIL 15/55",
+      "count": 55,
+      "gestureReady": false,
+      "checks": [
+        {
+          "id": "context.exec",
+          "passed": false,
+          "expected": "node().exec 获得四个属性及六个方法",
+          "actual": "Error: 期望 全部方法可调用；实际 scrollTo,scrollIntoView,triggerRefresh,closeRefresh,triggerTwoLevel,closeTwoLevel"
+        },
+        {
+          "id": "properties.defaults",
+          "passed": false,
+          "expected": "bounces/showScrollbar/scrollEnabled=true,pagingEnabled=false",
+          "actual": "Error: 期望 true,true,true,false；实际 true,true,,"
+        },
+        {
+          "id": "properties.bounces.false",
+          "passed": false,
+          "expected": "立即读取和重新获取均为 false",
+          "actual": "Error: 期望 false；实际 true,true,true"
+        },
+        {
+          "id": "properties.bounces.true",
+          "passed": true,
+          "expected": "立即读取和重新获取均为 true",
+          "actual": "true,true,true"
+        },
+        {
+          "id": "properties.showScrollbar.false",
+          "passed": false,
+          "expected": "立即读取和重新获取均为 false",
+          "actual": "Error: 期望 false；实际 true,true,true"
+        },
+        {
+          "id": "properties.showScrollbar.true",
+          "passed": true,
+          "expected": "立即读取和重新获取均为 true",
+          "actual": "true,true,true"
+        },
+        {
+          "id": "properties.scrollEnabled.false",
+          "passed": false,
+          "expected": "立即读取和重新获取均为 false",
+          "actual": "Error: 期望 原生上下文声明布尔属性；实际 scrollEnabled 缺失"
+        },
+        {
+          "id": "properties.scrollEnabled.true",
+          "passed": false,
+          "expected": "立即读取和重新获取均为 true",
+          "actual": "Error: 期望 原生上下文声明布尔属性；实际 scrollEnabled 缺失"
+        },
+        {
+          "id": "properties.pagingEnabled.false",
+          "passed": false,
+          "expected": "立即读取和重新获取均为 false",
+          "actual": "Error: 期望 原生上下文声明布尔属性；实际 pagingEnabled 缺失"
+        },
+        {
+          "id": "properties.pagingEnabled.true",
+          "passed": false,
+          "expected": "立即读取和重新获取均为 true",
+          "actual": "Error: 期望 原生上下文声明布尔属性；实际 pagingEnabled 缺失"
+        },
+        {
+          "id": "scrollTo.top",
+          "passed": true,
+          "expected": "top=300",
+          "actual": "left=0,top=300"
+        },
+        {
+          "id": "scrollTo.empty",
+          "passed": true,
+          "expected": "空对象保持位置",
+          "actual": "300"
+        },
+        {
+          "id": "scrollTo.negative",
+          "passed": true,
+          "expected": "负坐标钳制到 0",
+          "actual": "left=0,top=0"
+        },
+        {
+          "id": "scrollTo.disabled",
+          "passed": false,
+          "expected": "禁用手势仍可程序化滚动",
+          "actual": "Error: 期望 支持手势及分页属性；实际 bounces,showScrollbar"
+        },
+        {
+          "id": "scrollTo.duration.0",
+          "passed": true,
+          "expected": "零/负时长立即到 420",
+          "actual": "left=0,top=420"
+        },
+        {
+          "id": "scrollTo.duration.-50",
+          "passed": true,
+          "expected": "零/负时长立即到 420",
+          "actual": "left=0,top=420"
+        },
+        {
+          "id": "scrollTo.animatedFalse",
+          "passed": true,
+          "expected": "animated=false 覆盖 duration/velocity",
+          "actual": "left=0,top=180"
+        },
+        {
+          "id": "scrollTo.duration",
+          "passed": false,
+          "expected": "600ms 动画有中间帧且到达 600",
+          "actual": "Error: 期望 0<中间坐标<600；实际 600"
+        },
+        {
+          "id": "scrollTo.velocity.0",
+          "passed": false,
+          "expected": "带初速度的动画到达 600",
+          "actual": "Error: 期望 有中间帧；实际 600"
+        },
+        {
+          "id": "scrollTo.velocity.1200",
+          "passed": false,
+          "expected": "带初速度的动画到达 600",
+          "actual": "Error: 期望 有中间帧；实际 600"
+        },
+        {
+          "id": "scrollTo.velocity.-100",
+          "passed": false,
+          "expected": "带初速度的动画到达 600",
+          "actual": "Error: 期望 有中间帧；实际 600"
+        },
+        {
+          "id": "scrollTo.defaultAnimation",
+          "passed": true,
+          "expected": "省略 animated 使用组件动画",
+          "actual": "60ms=43,end=600"
+        },
+        {
+          "id": "scrollTo.interrupt",
+          "passed": true,
+          "expected": "新调用取消旧动画并保持 180",
+          "actual": "180"
+        },
+        {
+          "id": "scrollIntoView.start.0",
+          "passed": true,
+          "expected": "已渲染条目按 start 偏移 0",
+          "actual": "expected=900,actual=900"
+        },
+        {
+          "id": "scrollIntoView.start.12",
+          "passed": false,
+          "expected": "已渲染条目按 start 偏移 12",
+          "actual": "Error: 期望 top=912；实际 top=900"
+        },
+        {
+          "id": "scrollIntoView.start.-12",
+          "passed": false,
+          "expected": "已渲染条目按 start 偏移 -12",
+          "actual": "Error: 期望 top=888；实际 top=900"
+        },
+        {
+          "id": "scrollIntoView.center.0",
+          "passed": false,
+          "expected": "已渲染条目按 center 偏移 0",
+          "actual": "Error: 期望 top=840；实际 top=900"
+        },
+        {
+          "id": "scrollIntoView.center.12",
+          "passed": false,
+          "expected": "已渲染条目按 center 偏移 12",
+          "actual": "Error: 期望 top=852；实际 top=900"
+        },
+        {
+          "id": "scrollIntoView.center.-12",
+          "passed": false,
+          "expected": "已渲染条目按 center 偏移 -12",
+          "actual": "Error: 期望 top=828；实际 top=900"
+        },
+        {
+          "id": "scrollIntoView.end.0",
+          "passed": false,
+          "expected": "已渲染条目按 end 偏移 0",
+          "actual": "Error: 期望 top=780；实际 top=900"
+        },
+        {
+          "id": "scrollIntoView.end.12",
+          "passed": false,
+          "expected": "已渲染条目按 end 偏移 12",
+          "actual": "Error: 期望 top=792；实际 top=900"
+        },
+        {
+          "id": "scrollIntoView.end.-12",
+          "passed": false,
+          "expected": "已渲染条目按 end 偏移 -12",
+          "actual": "Error: 期望 top=768；实际 top=900"
+        },
+        {
+          "id": "scrollIntoView.nearest.0",
+          "passed": false,
+          "expected": "已渲染条目按 nearest 偏移 0",
+          "actual": "Error: 期望 top=800；实际 top=900"
+        },
+        {
+          "id": "scrollIntoView.nearest.12",
+          "passed": false,
+          "expected": "已渲染条目按 nearest 偏移 12",
+          "actual": "Error: 期望 top=800；实际 top=900"
+        },
+        {
+          "id": "scrollIntoView.nearest.-12",
+          "passed": false,
+          "expected": "已渲染条目按 nearest 偏移 -12",
+          "actual": "Error: 期望 top=800；实际 top=900"
+        },
+        {
+          "id": "scrollIntoView.legacy",
+          "passed": true,
+          "expected": "无 options 定位首项",
+          "actual": "0"
+        },
+        {
+          "id": "scrollIntoView.scope.#missing-scroll-target",
+          "passed": true,
+          "expected": "容器外/未命中目标保持位置",
+          "actual": "180"
+        },
+        {
+          "id": "scrollIntoView.scope.#outside-target",
+          "passed": true,
+          "expected": "容器外/未命中目标保持位置",
+          "actual": "180"
+        },
+        {
+          "id": "scrollTo.overflowAndEvent",
+          "passed": true,
+          "expected": "越界钳制且 scroll 事件与实际坐标一致",
+          "actual": "native=0,3330;event=0,3330"
+        },
+        {
+          "id": "refresh.none",
+          "passed": false,
+          "expected": "刷新事件一次、重复调用不重发、关闭恢复一次",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 0, easingFunction: \"linear\" }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "id": "twoLevel.none",
+          "passed": false,
+          "expected": "二级开关、重复调用不触发普通刷新",
+          "actual": "TypeError: ctx.triggerTwoLevel is not a function. (In 'ctx.triggerTwoLevel(new UTSJSONObject({ duration: 0 }))', 'ctx.triggerTwoLevel' is undefined)"
+        },
+        {
+          "id": "refresh.black",
+          "passed": false,
+          "expected": "刷新事件一次、重复调用不重发、关闭恢复一次",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 0, easingFunction: \"linear\" }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "id": "twoLevel.black",
+          "passed": false,
+          "expected": "二级开关、重复调用不触发普通刷新",
+          "actual": "TypeError: ctx.triggerTwoLevel is not a function. (In 'ctx.triggerTwoLevel(new UTSJSONObject({ duration: 0 }))', 'ctx.triggerTwoLevel' is undefined)"
+        },
+        {
+          "id": "refresh.white",
+          "passed": false,
+          "expected": "刷新事件一次、重复调用不重发、关闭恢复一次",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 0, easingFunction: \"linear\" }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "id": "twoLevel.white",
+          "passed": false,
+          "expected": "二级开关、重复调用不触发普通刷新",
+          "actual": "TypeError: ctx.triggerTwoLevel is not a function. (In 'ctx.triggerTwoLevel(new UTSJSONObject({ duration: 0 }))', 'ctx.triggerTwoLevel' is undefined)"
+        },
+        {
+          "id": "refresh.easing.linear",
+          "passed": false,
+          "expected": "指定曲线的刷新与二级开关均完成",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 80, easingFunction }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "id": "refresh.easing.ease",
+          "passed": false,
+          "expected": "指定曲线的刷新与二级开关均完成",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 80, easingFunction }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "id": "refresh.easing.ease-in",
+          "passed": false,
+          "expected": "指定曲线的刷新与二级开关均完成",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 80, easingFunction }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "id": "refresh.easing.ease-out",
+          "passed": false,
+          "expected": "指定曲线的刷新与二级开关均完成",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 80, easingFunction }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "id": "refresh.easing.ease-in-out",
+          "passed": false,
+          "expected": "指定曲线的刷新与二级开关均完成",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 80, easingFunction }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "id": "refresh.defaults",
+          "passed": false,
+          "expected": "不传 options 的刷新及二级开关",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh()', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "id": "refresh.cancel",
+          "passed": false,
+          "expected": "立刻关闭可取消刷新动画且不发 refresh",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 500 }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "id": "twoLevel.cancel",
+          "passed": false,
+          "expected": "立刻关闭可取消二级动画",
+          "actual": "TypeError: ctx.triggerTwoLevel is not a function. (In 'ctx.triggerTwoLevel(new UTSJSONObject({ duration: 500 }))', 'ctx.triggerTwoLevel' is undefined)"
+        },
+        {
+          "id": "refresh.disabledScroll",
+          "passed": false,
+          "expected": "禁用滚动仍可程序化刷新及二级开关",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 0 }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "id": "refresh.requireEnabled",
+          "passed": false,
+          "expected": "未开启 refresher-enabled 时不触发",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 0 }))', 'ctx.triggerRefresh' is undefined)"
+        }
+      ],
+      "viewport": {
+        "x": 12,
+        "y": 214,
+        "top": 214,
+        "left": 12,
+        "right": 381,
+        "bottom": 434,
+        "width": 369,
+        "height": 220
+      },
+      "controls": {
+        "x": 0,
+        "y": 489,
+        "top": 489,
+        "left": 0,
+        "right": 393,
+        "bottom": 749,
+        "width": 393,
+        "height": 260
+      },
+      "refresher": {
+        "x": 12,
+        "y": -6,
+        "top": -6,
+        "left": 12,
+        "right": 381,
+        "bottom": 214,
+        "width": 369,
+        "height": 220
+      },
+      "left": 0,
+      "top": 0,
+      "refresh": 0,
+      "restore": 0,
+      "twoLevel": false
+    },
+    {
+      "container": "list-view",
+      "kind": "gestures",
+      "screenTop": 0,
+      "checks": [
+        {
+          "id": "gesture.disabled",
+          "passed": false,
+          "blocked": true,
+          "actual": "当前基座缺少手势验收所需的 scrollEnabled/pagingEnabled/刷新接口"
+        },
+        {
+          "id": "gesture.enabled",
+          "passed": false,
+          "blocked": true,
+          "actual": "当前基座缺少手势验收所需的 scrollEnabled/pagingEnabled/刷新接口"
+        },
+        {
+          "id": "gesture.paging",
+          "passed": false,
+          "blocked": true,
+          "actual": "当前基座缺少手势验收所需的 scrollEnabled/pagingEnabled/刷新接口"
+        },
+        {
+          "id": "gesture.controlsIsolation",
+          "passed": false,
+          "blocked": true,
+          "actual": "当前基座缺少手势验收所需的 scrollEnabled/pagingEnabled/刷新接口"
+        },
+        {
+          "id": "gesture.refreshDisabled",
+          "passed": false,
+          "blocked": true,
+          "actual": "当前基座缺少手势验收所需的 scrollEnabled/pagingEnabled/刷新接口"
+        },
+        {
+          "id": "gesture.refreshRestored",
+          "passed": false,
+          "blocked": true,
+          "actual": "当前基座缺少手势验收所需的 scrollEnabled/pagingEnabled/刷新接口"
+        },
+        {
+          "id": "gesture.twoLevelVisible",
+          "passed": false,
+          "blocked": true,
+          "actual": "当前基座缺少手势验收所需的 scrollEnabled/pagingEnabled/刷新接口"
+        }
+      ]
+    },
+    {
+      "ready": true,
+      "running": false,
+      "container": "waterflow",
+      "summary": "FAIL 15/55",
+      "count": 55,
+      "gestureReady": false,
+      "checks": [
+        {
+          "id": "context.exec",
+          "passed": false,
+          "expected": "node().exec 获得四个属性及六个方法",
+          "actual": "Error: 期望 全部方法可调用；实际 scrollTo,scrollIntoView,triggerRefresh,closeRefresh,triggerTwoLevel,closeTwoLevel"
+        },
+        {
+          "id": "properties.defaults",
+          "passed": false,
+          "expected": "bounces/showScrollbar/scrollEnabled=true,pagingEnabled=false",
+          "actual": "Error: 期望 true,true,true,false；实际 true,true,,"
+        },
+        {
+          "id": "properties.bounces.false",
+          "passed": false,
+          "expected": "立即读取和重新获取均为 false",
+          "actual": "Error: 期望 false；实际 true,true,true"
+        },
+        {
+          "id": "properties.bounces.true",
+          "passed": true,
+          "expected": "立即读取和重新获取均为 true",
+          "actual": "true,true,true"
+        },
+        {
+          "id": "properties.showScrollbar.false",
+          "passed": false,
+          "expected": "立即读取和重新获取均为 false",
+          "actual": "Error: 期望 false；实际 true,true,true"
+        },
+        {
+          "id": "properties.showScrollbar.true",
+          "passed": true,
+          "expected": "立即读取和重新获取均为 true",
+          "actual": "true,true,true"
+        },
+        {
+          "id": "properties.scrollEnabled.false",
+          "passed": false,
+          "expected": "立即读取和重新获取均为 false",
+          "actual": "Error: 期望 原生上下文声明布尔属性；实际 scrollEnabled 缺失"
+        },
+        {
+          "id": "properties.scrollEnabled.true",
+          "passed": false,
+          "expected": "立即读取和重新获取均为 true",
+          "actual": "Error: 期望 原生上下文声明布尔属性；实际 scrollEnabled 缺失"
+        },
+        {
+          "id": "properties.pagingEnabled.false",
+          "passed": false,
+          "expected": "立即读取和重新获取均为 false",
+          "actual": "Error: 期望 原生上下文声明布尔属性；实际 pagingEnabled 缺失"
+        },
+        {
+          "id": "properties.pagingEnabled.true",
+          "passed": false,
+          "expected": "立即读取和重新获取均为 true",
+          "actual": "Error: 期望 原生上下文声明布尔属性；实际 pagingEnabled 缺失"
+        },
+        {
+          "id": "scrollTo.top",
+          "passed": true,
+          "expected": "top=300",
+          "actual": "left=0,top=300"
+        },
+        {
+          "id": "scrollTo.empty",
+          "passed": true,
+          "expected": "空对象保持位置",
+          "actual": "300"
+        },
+        {
+          "id": "scrollTo.negative",
+          "passed": true,
+          "expected": "负坐标钳制到 0",
+          "actual": "left=0,top=0"
+        },
+        {
+          "id": "scrollTo.disabled",
+          "passed": false,
+          "expected": "禁用手势仍可程序化滚动",
+          "actual": "Error: 期望 支持手势及分页属性；实际 bounces,showScrollbar"
+        },
+        {
+          "id": "scrollTo.duration.0",
+          "passed": true,
+          "expected": "零/负时长立即到 420",
+          "actual": "left=0,top=420"
+        },
+        {
+          "id": "scrollTo.duration.-50",
+          "passed": true,
+          "expected": "零/负时长立即到 420",
+          "actual": "left=0,top=420"
+        },
+        {
+          "id": "scrollTo.animatedFalse",
+          "passed": true,
+          "expected": "animated=false 覆盖 duration/velocity",
+          "actual": "left=0,top=180"
+        },
+        {
+          "id": "scrollTo.duration",
+          "passed": false,
+          "expected": "600ms 动画有中间帧且到达 600",
+          "actual": "Error: 期望 0<中间坐标<600；实际 600"
+        },
+        {
+          "id": "scrollTo.velocity.0",
+          "passed": false,
+          "expected": "带初速度的动画到达 600",
+          "actual": "Error: 期望 有中间帧；实际 600"
+        },
+        {
+          "id": "scrollTo.velocity.1200",
+          "passed": false,
+          "expected": "带初速度的动画到达 600",
+          "actual": "Error: 期望 有中间帧；实际 600"
+        },
+        {
+          "id": "scrollTo.velocity.-100",
+          "passed": false,
+          "expected": "带初速度的动画到达 600",
+          "actual": "Error: 期望 有中间帧；实际 600"
+        },
+        {
+          "id": "scrollTo.defaultAnimation",
+          "passed": true,
+          "expected": "省略 animated 使用组件动画",
+          "actual": "60ms=47.33333206176758,end=600"
+        },
+        {
+          "id": "scrollTo.interrupt",
+          "passed": true,
+          "expected": "新调用取消旧动画并保持 180",
+          "actual": "180"
+        },
+        {
+          "id": "scrollIntoView.start.0",
+          "passed": true,
+          "expected": "已渲染条目按 start 偏移 0",
+          "actual": "expected=662,actual=662"
+        },
+        {
+          "id": "scrollIntoView.start.12",
+          "passed": false,
+          "expected": "已渲染条目按 start 偏移 12",
+          "actual": "Error: 期望 top=674；实际 top=662"
+        },
+        {
+          "id": "scrollIntoView.start.-12",
+          "passed": false,
+          "expected": "已渲染条目按 start 偏移 -12",
+          "actual": "Error: 期望 top=650；实际 top=662"
+        },
+        {
+          "id": "scrollIntoView.center.0",
+          "passed": false,
+          "expected": "已渲染条目按 center 偏移 0",
+          "actual": "Error: 期望 top=627；实际 top=662"
+        },
+        {
+          "id": "scrollIntoView.center.12",
+          "passed": false,
+          "expected": "已渲染条目按 center 偏移 12",
+          "actual": "Error: 期望 top=639；实际 top=662"
+        },
+        {
+          "id": "scrollIntoView.center.-12",
+          "passed": false,
+          "expected": "已渲染条目按 center 偏移 -12",
+          "actual": "Error: 期望 top=615；实际 top=662"
+        },
+        {
+          "id": "scrollIntoView.end.0",
+          "passed": false,
+          "expected": "已渲染条目按 end 偏移 0",
+          "actual": "Error: 期望 top=592；实际 top=662"
+        },
+        {
+          "id": "scrollIntoView.end.12",
+          "passed": false,
+          "expected": "已渲染条目按 end 偏移 12",
+          "actual": "Error: 期望 top=604；实际 top=662"
+        },
+        {
+          "id": "scrollIntoView.end.-12",
+          "passed": false,
+          "expected": "已渲染条目按 end 偏移 -12",
+          "actual": "Error: 期望 top=580；实际 top=662"
+        },
+        {
+          "id": "scrollIntoView.nearest.0",
+          "passed": false,
+          "expected": "已渲染条目按 nearest 偏移 0",
+          "actual": "Error: 期望 top=592；实际 top=662"
+        },
+        {
+          "id": "scrollIntoView.nearest.12",
+          "passed": false,
+          "expected": "已渲染条目按 nearest 偏移 12",
+          "actual": "Error: 期望 top=604；实际 top=662"
+        },
+        {
+          "id": "scrollIntoView.nearest.-12",
+          "passed": false,
+          "expected": "已渲染条目按 nearest 偏移 -12",
+          "actual": "Error: 期望 top=580；实际 top=662"
+        },
+        {
+          "id": "scrollIntoView.legacy",
+          "passed": true,
+          "expected": "无 options 定位首项",
+          "actual": "0"
+        },
+        {
+          "id": "scrollIntoView.scope.#missing-scroll-target",
+          "passed": true,
+          "expected": "容器外/未命中目标保持位置",
+          "actual": "180"
+        },
+        {
+          "id": "scrollIntoView.scope.#outside-target",
+          "passed": true,
+          "expected": "容器外/未命中目标保持位置",
+          "actual": "180"
+        },
+        {
+          "id": "scrollTo.overflowAndEvent",
+          "passed": true,
+          "expected": "越界钳制且 scroll 事件与实际坐标一致",
+          "actual": "native=0,2142;event=0,2142"
+        },
+        {
+          "id": "refresh.none",
+          "passed": false,
+          "expected": "刷新事件一次、重复调用不重发、关闭恢复一次",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 0, easingFunction: \"linear\" }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "id": "twoLevel.none",
+          "passed": false,
+          "expected": "二级开关、重复调用不触发普通刷新",
+          "actual": "TypeError: ctx.triggerTwoLevel is not a function. (In 'ctx.triggerTwoLevel(new UTSJSONObject({ duration: 0 }))', 'ctx.triggerTwoLevel' is undefined)"
+        },
+        {
+          "id": "refresh.black",
+          "passed": false,
+          "expected": "刷新事件一次、重复调用不重发、关闭恢复一次",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 0, easingFunction: \"linear\" }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "id": "twoLevel.black",
+          "passed": false,
+          "expected": "二级开关、重复调用不触发普通刷新",
+          "actual": "TypeError: ctx.triggerTwoLevel is not a function. (In 'ctx.triggerTwoLevel(new UTSJSONObject({ duration: 0 }))', 'ctx.triggerTwoLevel' is undefined)"
+        },
+        {
+          "id": "refresh.white",
+          "passed": false,
+          "expected": "刷新事件一次、重复调用不重发、关闭恢复一次",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 0, easingFunction: \"linear\" }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "id": "twoLevel.white",
+          "passed": false,
+          "expected": "二级开关、重复调用不触发普通刷新",
+          "actual": "TypeError: ctx.triggerTwoLevel is not a function. (In 'ctx.triggerTwoLevel(new UTSJSONObject({ duration: 0 }))', 'ctx.triggerTwoLevel' is undefined)"
+        },
+        {
+          "id": "refresh.easing.linear",
+          "passed": false,
+          "expected": "指定曲线的刷新与二级开关均完成",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 80, easingFunction }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "id": "refresh.easing.ease",
+          "passed": false,
+          "expected": "指定曲线的刷新与二级开关均完成",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 80, easingFunction }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "id": "refresh.easing.ease-in",
+          "passed": false,
+          "expected": "指定曲线的刷新与二级开关均完成",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 80, easingFunction }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "id": "refresh.easing.ease-out",
+          "passed": false,
+          "expected": "指定曲线的刷新与二级开关均完成",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 80, easingFunction }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "id": "refresh.easing.ease-in-out",
+          "passed": false,
+          "expected": "指定曲线的刷新与二级开关均完成",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 80, easingFunction }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "id": "refresh.defaults",
+          "passed": false,
+          "expected": "不传 options 的刷新及二级开关",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh()', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "id": "refresh.cancel",
+          "passed": false,
+          "expected": "立刻关闭可取消刷新动画且不发 refresh",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 500 }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "id": "twoLevel.cancel",
+          "passed": false,
+          "expected": "立刻关闭可取消二级动画",
+          "actual": "TypeError: ctx.triggerTwoLevel is not a function. (In 'ctx.triggerTwoLevel(new UTSJSONObject({ duration: 500 }))', 'ctx.triggerTwoLevel' is undefined)"
+        },
+        {
+          "id": "refresh.disabledScroll",
+          "passed": false,
+          "expected": "禁用滚动仍可程序化刷新及二级开关",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 0 }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "id": "refresh.requireEnabled",
+          "passed": false,
+          "expected": "未开启 refresher-enabled 时不触发",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 0 }))', 'ctx.triggerRefresh' is undefined)"
+        }
+      ],
+      "viewport": {
+        "x": 12,
+        "y": 214,
+        "top": 214,
+        "left": 12,
+        "right": 381,
+        "bottom": 434,
+        "width": 369,
+        "height": 220
+      },
+      "controls": {
+        "x": 0,
+        "y": 489,
+        "top": 489,
+        "left": 0,
+        "right": 393,
+        "bottom": 749,
+        "width": 393,
+        "height": 260
+      },
+      "refresher": {
+        "x": 12,
+        "y": -6,
+        "top": -6,
+        "left": 12,
+        "right": 381,
+        "bottom": 214,
+        "width": 369,
+        "height": 220
+      },
+      "left": 0,
+      "top": 0,
+      "refresh": 0,
+      "restore": 0,
+      "twoLevel": false
+    },
+    {
+      "container": "waterflow",
+      "kind": "gestures",
+      "screenTop": 0,
+      "checks": [
+        {
+          "id": "gesture.disabled",
+          "passed": false,
+          "blocked": true,
+          "actual": "当前基座缺少手势验收所需的 scrollEnabled/pagingEnabled/刷新接口"
+        },
+        {
+          "id": "gesture.enabled",
+          "passed": false,
+          "blocked": true,
+          "actual": "当前基座缺少手势验收所需的 scrollEnabled/pagingEnabled/刷新接口"
+        },
+        {
+          "id": "gesture.paging",
+          "passed": false,
+          "blocked": true,
+          "actual": "当前基座缺少手势验收所需的 scrollEnabled/pagingEnabled/刷新接口"
+        },
+        {
+          "id": "gesture.controlsIsolation",
+          "passed": false,
+          "blocked": true,
+          "actual": "当前基座缺少手势验收所需的 scrollEnabled/pagingEnabled/刷新接口"
+        },
+        {
+          "id": "gesture.refreshDisabled",
+          "passed": false,
+          "blocked": true,
+          "actual": "当前基座缺少手势验收所需的 scrollEnabled/pagingEnabled/刷新接口"
+        },
+        {
+          "id": "gesture.refreshRestored",
+          "passed": false,
+          "blocked": true,
+          "actual": "当前基座缺少手势验收所需的 scrollEnabled/pagingEnabled/刷新接口"
+        },
+        {
+          "id": "gesture.twoLevelVisible",
+          "passed": false,
+          "blocked": true,
+          "actual": "当前基座缺少手势验收所需的 scrollEnabled/pagingEnabled/刷新接口"
+        }
+      ]
+    }
+  ]
+}

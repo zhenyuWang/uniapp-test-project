@@ -1,0 +1,62 @@
+<template>
+  <view class="dialog-container">
+    <view class="dialog-content">
+      <text>title: {{ title }} {{test}}</text>
+      <button @click="closeThisDialog">closeThisDialog</button>
+      <button @click="closeDialog">closeDialog</button>
+      <button @click="openDialog2">openDialog2</button>
+    </view>
+  </view>
+</template>
+
+<script lang="uts">
+export default {
+  data() {
+    return {
+      title: 'this is dialog',
+      test: ''
+    }
+  },
+  onLoad(options: OnLoadOptions){
+    this.test = options['test'] as string
+  },
+  onShow(){
+    console.log('wzf--------dialog onShow')
+  },
+  onHide(){
+    console.log('wzf--------dialog onHide')
+  },
+  onUnload(){
+    console.log('wzf--------dialog onUnload')
+  },
+  methods: {
+    openDialog2(){
+      uni.openDialogPage({url: '/pages/index/dialog2'})
+    },
+    closeThisDialog(){
+      uni.closeDialogPage({dialogPage: this.$page, animationType: 'zoom-fade-in'})
+    },
+    closeDialog(){
+      // uni.closeDialogPage({ animationType: 'zoom-fade-in'})
+      uni.closeDialogPage()
+    },
+  }
+}
+</script>
+
+<style>
+.dialog-container {
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.dialog-content {
+  width: 80%;
+  height: 300px;
+  background-color: #fff;
+  border-radius: 6px;
+}
+</style>

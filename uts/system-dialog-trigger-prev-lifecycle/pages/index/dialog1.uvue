@@ -1,0 +1,65 @@
+<template>
+	<view class="wrapper">
+		<view class="mask"></view>
+		<view class="content">
+			<text>{{title}}</text>
+			<button @click="closeThis">close this</button>
+		</view>
+	</view>
+</template>
+
+<script>
+	export default {
+		data() {
+			return {
+				title: 'dialog 1'
+			}
+		},
+		onLoad(){
+			console.log('dialog 1 onLoad');
+		},
+		onShow(){
+			console.log('dialog 1 onShow');
+		},
+		onHide(){
+			console.log('dialog 1 onHide');
+		},
+		onUnload(){
+			console.log('dialog 1 onUnload');
+		},
+		methods: {
+			closeThis(){
+				uni.closeDialogPage({
+					dialogPage: this.$page
+				})
+			}
+		}
+	}
+</script>
+
+<style>
+	.wrapper{
+		display: flex;
+		flex: 1;
+		align-items: center;
+		justify-content: center;
+		position: relative;
+	}
+	.mask{
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		background-color: rgba(0, 0, 0, 0.5);
+		z-index: 1;
+	}
+	.content{
+		width: 80%;
+		padding: 20px;
+		position: relative;
+		z-index: 2;
+		background-color: white;
+		border-radius: 6px;
+	}
+</style>

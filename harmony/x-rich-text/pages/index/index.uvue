@@ -1,0 +1,42 @@
+<template>
+  <view class="page">
+    <rich-text :nodes="stringNodes"></rich-text>
+    <rich-text :nodes="arrayNodes"></rich-text>
+  </view>
+</template>
+
+<script>
+  export default {
+    data() {
+      return {
+        stringNodes: "<p>hello uni-app x!</p><br/><p>uni-app x，终极跨平台方案</p>",
+        arrayNodes: [{
+          name: 'div',
+          attrs: {
+            class: 'div-class',
+            style: 'color: red; text-align:center;'
+          },
+          children: [{
+            type: 'text',
+            text: 'Hello&nbsp;uni-app!'
+          }]
+        }],
+      }
+    },
+    methods: {
+
+    }
+  }
+</script>
+
+<style>
+  .page {
+    height: 600px;
+    background-color: antiquewhite;
+  }
+
+  .div-class {
+    font-size: 30px;
+    background-color: skyblue;
+  }
+</style>

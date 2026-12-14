@@ -1,0 +1,26 @@
+<template>
+  <view>
+    <text>Foo component</text>
+    <text>fooStr: {{fooStr}}</text>
+    <text>fooNum: {{fooNum}}</text>
+  </view>
+</template>
+
+<script>
+  export default {
+    data() {
+      return {
+        fooStr: 'foo str',
+        fooNum: 100
+      }
+    },
+    // options: {
+    //   virtualHost: false
+    // },
+    methods: {
+      test(){
+        console.log('foo component test----------')
+      }
+    }
+  }
+</script>

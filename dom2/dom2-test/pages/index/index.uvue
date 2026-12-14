@@ -1,0 +1,185 @@
+<template>
+	<view class="my-page-view">
+		<text style="color: black;">home page</text>
+	<!-- 	<scroll-view style="height: 100px;" id="my-scroll-view">
+			<text v-for="item in 100">{{item}}</text>
+		</scroll-view> -->
+		<!-- <text>测试背景颜色应该透明</text>
+		<text>value 颜色 light 000 dark d1d1d1</text>
+		<text>placeholder 颜色 light 808080 dark 5f5f5f</text> -->
+		<!-- <input type="text" value="测试" class="input" :focus="true" :style="`caret-color:${isCarteColorRed ? 'red' : 'auto'}`" /> -->
+		<!-- <input type="text" value="测试" class="input" :selection-start="0" :selection-end="2" :focus="true" /> -->
+		<!-- <input type="text" value="" placeholder="请输入" class="input" style="height: 50px;line-height: 14px;" /> -->
+		<!-- <input type="text" value="" placeholder="请输入" :placeholder-style="placeholderStyle" @focus="handleFocus" @blur="handleBlur" style="background-color: green;" @keyboardheightchange="handleKeyboardHeightChange" /> -->
+		<!-- <input type="text" value="" placeholder="请输入" style="padding: 10px 20px 15px 30px;border: 1px solid red;" placeholder-class="placeholderClass" /> -->
+	<!-- 	<input type="text" :value="testValue" placeholder="请输入" :confirm-hold="true" />
+		<input type="text" :value="testValue" placeholder="请输入" :confirm-hold="false" />
+		<textarea :value="testValue" placeholder="请输入" />
+		<my-input value="custom input" input-class="custom-input" /> -->
+		<!-- <input type="text" value="测试value" /> -->
+		<!-- <input type="text" value="测试value" style="line-height: 16px;" /> -->
+		<!-- <textarea value="测试value" /> -->
+		<!-- <textarea value="测试value" style="line-height: 16px;" /> -->
+		<!-- <input type="text" value="" placeholder="请输入" class="input" :disabled="true" /> -->
+		<!-- <input type="text" value="一二" placeholder="请输入" class="input" /> -->
+		<!-- <input type="text" value="一二" placeholder="请输入" class="input" :disabled="true" /> -->
+		<!-- <text class="input" style="color: rgba(60, 60, 67, 0.3)">一二 light</text> -->
+		<!-- <text class="input" style="color: rgba(255, 255, 255, 0.40)">一二 dark</text> -->
+		<!-- <textarea value="一二" placeholder="请输入" class="input" 3> -->
+	<!-- 	<textarea value="一二" placeholder="请输入" class="input" :disabled="true" /> -->
+		<!-- <input type="text" value="一二" placeholder="请输入" class="input" style="color: red;" />
+		<input type="text" value="一二" placeholder="请输入" class="input" :disabled="true" style="color: red;" /> -->
+		<!-- <textarea value="测试" class="input" :style="`caret-color:${isCarteColorRed ? 'red' : 'auto'}`" /> -->
+		<!-- <textarea value="" placeholder="请输入" class="input" id="my-textarea" style="border: 1px solid #ccc;" /> -->
+		<button class="btn" @click="test">test</button>
+	</view>
+</template>
+
+<script setup lang="ts">
+	// const isCarteColorRed = ref(true)
+	// const theme = ref('light')
+	// const placeholderStyle = ref('')
+	// const testValue = ref('')
+	// const testValue = ref('default value')
+	// const handleFocus = () => {console.log('focus')}
+	// const handleBlur = () => {console.log('blur')}
+	// const handleKeyboardHeightChange = (res) => {console.log('handleKeyboardHeightChange', res)}
+	// onLoad(() => {
+	// 	setTimeout(() => {
+	// 		testValue.value = 'new value'
+	// 	}, 50)
+	// })
+	// onReady(() => {
+	// 	setTimeout(() => {
+	// 		togglePlaceholderStyle()
+	// 		setTimeout(() => {
+	// 			togglePlaceholderStyle()
+	// 			setTimeout(() => {
+	// 				togglePlaceholderStyle()
+	// 				setTimeout(() => {
+	// 					togglePlaceholderStyle()
+	// 				}, 1000)
+	// 			}, 1000)
+	// 		}, 1000)
+	// 		console.log('已经触发切换')
+	// 	}, 6000)
+	// })
+	// function togglePlaceholderStyle(){
+		// placeholderStyle.value = placeholderStyle.value == 'color: red' ? 'color: blue' : 'color: red'
+	// }
+	const test = () => {
+		// const myScrollView = uni.getElementById('my-scroll-view')!
+		// myScrollView.scrollTo(0, 200)
+		
+		// togglePlaceholderStyle()
+		// const app = getApp()
+		// console.log('wzf app', app);
+		// app.logFromApp()
+		// uni.openDialogPage({
+		// 	url: '/pages/index/dialog1',
+			// success(){
+			// 	setTimeout(() => {
+			// 		const pages = getCurrentPages()
+			// 		const page = pages[pages.length-1]
+			// 		page.takeSnapshot({
+			// 			success(res: TakeSnapshotSuccess){
+			// 				console.log('takeSnapshot success', res)
+			// 			}
+			// 		})
+			// 	}, 1000)
+			// }
+		// })
+		// uni.navigateTo({
+		// 	url: '/pages/index/text-dot-error'
+		// })
+		// uni.showLoading({ title: '正在连接中', mask: true })
+		// uni.showLoading({ title: '正在连接', mask: true })
+		// setTimeout(() => uni.hideLoading(), 5000)
+		// isCarteColorRed.value = !isCarteColorRed.value
+		// uni.navigateTo({
+		// 	url: '/pages/index/about'
+		// })
+		// uni.showToast({
+		// 	title: '超长文本超长文本超长文本超长文本超长文本超长文本超长文本超长文本超长文本超长文本超长文本超长文本超长文本超长文本超长文本超长文本超长文本超长文本超长文本超长文本超长文本超长文本超长文本超长文本'
+		// })
+		// uni.openDialogPage({
+		// 	url: '/pages/index/dialog1'
+		// })
+		uni.showActionSheet({
+			itemList: ['a', 'b', 'c'],
+			complete(res){
+				console.log('res',res)
+			}
+			// popover: {
+			// 	top: 100,
+			// 	left: 200,
+			// 	width: 10,
+			// 	height: 10
+			// }
+		})
+		// uni.showModal({
+		// 	title: 'test',
+		// 	content: 'test',
+		// 	success: (res) => {
+		// 		console.log('res', res)
+		// 	}
+		// })
+		// uni.showToast({
+		// 	title: '123'
+		// })
+		// theme.value = theme.value == 'light' ? 'dark' : 'light'
+		// uni.setAppTheme({
+		// 	theme: theme.value,
+		// 	complete(res){
+		// 		console.log('res',res)
+		// 	}
+		// })
+		// const myTextarea = uni.getElementById('my-textarea')!
+		// console.log('myTextarea', myTextarea)
+		// const width = myTextarea.style.getPropertyValue('width')
+		// console.log('width', width)
+		// const fontSize = myTextarea.style.getPropertyValue('fontSize')
+		// console.log('fontSize', fontSize)
+		// const lineHeight = myTextarea.style.getPropertyValue('lineHeight')
+		// console.log('lineHeight', lineHeight)
+	}
+</script>
+
+<style>
+/* 	@media (prefers-color-scheme: dark) {
+		page {
+			background-color: #050505;
+		}
+	} */
+
+	.input {
+		/* color: black; */
+		font-size: 50px;
+		height: 60px;
+		/* caret-color: red; */
+		/* caret-color: auto; */
+	}
+/* 	::placeholder {
+		color: red;
+	} */
+	::selection {
+		color: green;
+		background-color: yellow;
+	}
+	/* .input::selection{
+		background-color: green;
+		color: red;
+	} */
+/* 	::selection{
+		background-color: yellow;
+		color: red;
+	} */
+	.placeholderClass{
+		color: red;
+		background-color: yellow;
+	}
+	.custom-input{
+		background-color: red;
+		color: green;
+	}
+</style>

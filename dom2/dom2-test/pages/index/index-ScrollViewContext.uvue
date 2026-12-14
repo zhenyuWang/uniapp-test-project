@@ -1,0 +1,136 @@
+<template>
+  <view class="page">
+    <view class="hero">
+      <text class="eyebrow">APP VAPOR · API LAB</text>
+      <text class="title">ScrollViewContext</text>
+      <text class="subtitle">选择滚动容器，逐项检查属性、定位和刷新行为。</text>
+    </view>
+
+    <text class="section-title">选择容器</text>
+    <view class="entry-card">
+      <view class="entry-copy">
+        <text class="entry-number">01</text>
+        <text class="entry-title">scroll-view</text>
+        <text class="entry-hint">双轴滚动 · 横向坐标 · 下拉刷新</text>
+      </view>
+      <button id="open-scroll-view" class="entry-button" size="mini" @click="openScrollViewContextDemo('scroll-view')">开始验证</button>
+    </view>
+    <view class="entry-card">
+      <view class="entry-copy">
+        <text class="entry-number">02</text>
+        <text class="entry-title">list-view</text>
+        <text class="entry-hint">虚拟列表 · 已渲染条目定位</text>
+      </view>
+      <button id="open-list-view" class="entry-button" size="mini" @click="openScrollViewContextDemo('list-view')">开始验证</button>
+    </view>
+    <view class="entry-card">
+      <view class="entry-copy">
+        <text class="entry-number">03</text>
+        <text class="entry-title">waterflow</text>
+        <text class="entry-hint">瀑布流 · 二级面板绘制</text>
+      </view>
+      <button id="open-waterflow" class="entry-button" size="mini" @click="openScrollViewContextDemo('waterflow')">开始验证</button>
+    </view>
+    <view class="tip-card">
+      <text class="tip-title">人工验收建议</text>
+      <text class="tip-text">进入后先运行自动验收，再按“属性 / 定位 / 刷新”分别操作。顶部始终显示真实滚动坐标和事件计数。</text>
+    </view>
+  </view>
+</template>
+
+<script setup lang="uts">
+  const openScrollViewContextDemo = (container: string) => {
+    uni.navigateTo({ url: '/pages/scroll-view-context/' + container })
+  }
+</script>
+
+<style>
+  .page {
+    flex: 1;
+    padding: 16px;
+    background-color: #f2f6fb;
+  }
+  .hero {
+    padding: 22px 18px;
+    border-radius: 18px;
+    background-color: #173a65;
+  }
+  .eyebrow {
+    font-size: 11px;
+    color: #a8c8ef;
+    letter-spacing: 1px;
+  }
+  .title {
+    margin-top: 8px;
+    font-size: 26px;
+    font-weight: bold;
+    color: #ffffff;
+  }
+  .subtitle {
+    margin-top: 9px;
+    font-size: 12px;
+    line-height: 18px;
+    color: #d8e9ff;
+  }
+  .section-title {
+    margin-top: 24px;
+    margin-bottom: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #173a65;
+  }
+  .entry-card {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 10px;
+    padding: 15px 13px;
+    border-radius: 14px;
+    background-color: #ffffff;
+  }
+  .entry-copy {
+    flex: 1;
+  }
+  .entry-number {
+    font-size: 11px;
+    color: #6b91bf;
+  }
+  .entry-title {
+    margin-top: 2px;
+    font-size: 17px;
+    font-weight: bold;
+    color: #1d436e;
+  }
+  .entry-hint {
+    margin-top: 4px;
+    font-size: 11px;
+    color: #70849c;
+  }
+  .entry-button {
+    width: 80px;
+    height: 32px;
+    line-height: 32px;
+    margin: 0;
+    padding: 0;
+    border-radius: 8px;
+    background-color: #2368c4;
+    color: #ffffff;
+    font-size: 11px;
+  }
+  .tip-card {
+    margin-top: 12px;
+    padding: 14px;
+    border-radius: 12px;
+    background-color: #e3efff;
+  }
+  .tip-title {
+    font-size: 12px;
+    font-weight: bold;
+    color: #285887;
+  }
+  .tip-text {
+    margin-top: 5px;
+    font-size: 11px;
+    line-height: 17px;
+    color: #507293;
+  }
+</style>

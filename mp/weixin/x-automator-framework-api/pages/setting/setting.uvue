@@ -12,11 +12,15 @@
       <text>{{num}}</text>
     </view>
     <button id="plus-num" class="mt-10" @click="plusNum" @longpress="handlePlusNumLongPress">increase num</button>
+    <Foo class="foo" />
   </view>
 </template>
 
 <script>
+  import Foo from './Foo.uvue'
+
   export default {
+    components: { Foo },
     data() {
       return {
         title: 'setting page',
@@ -24,8 +28,8 @@
       }
     },
     methods: {
-      handleInputInput(e: any){
-        if(e.detail.value == 'new title'){
+      handleInputInput(e : any) {
+        if (e.detail.value == 'new title') {
           this.num++
         }
       },

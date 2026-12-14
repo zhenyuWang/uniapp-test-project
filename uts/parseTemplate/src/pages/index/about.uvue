@@ -1,0 +1,41 @@
+<template>
+	<view class="padding-10">
+		<text>about page</text>
+		<!-- <text>测试 script setup 中获取当前页面 uniPage 实例</text> -->
+		<!-- <text class="mt-10">res: {{ res }}</text> -->
+		<!-- <button @click="goBack">返回</button> -->
+		<!-- <button @click="openDialogPage">打开dialog-page</button> -->
+		<button @click="goIndex">go index</button>
+		<button @click="test">test</button>
+	</view>
+</template>
+
+<script>
+export default {
+	// onLoad() {
+	// 	console.log('wzf--------about onLoad')
+	// },
+	methods: {
+		goIndex() {
+			uni.redirectTo({
+				url: '/pages/index/index'
+			})
+		},
+		test() {
+			const pages = getCurrentPages()
+			uni.openDialogPage({
+				parentPage: pages[0],
+				url: '/pages/index/dialog1',
+			})
+		}
+		// goBack() {
+		// 	uni.navigateBack()
+		// },
+		// openDialogPage() {
+		// 	uni.openDialogPage({
+		// 		url: '/pages/index/dialog1',
+		// 	})
+		// },
+	},
+}
+</script>

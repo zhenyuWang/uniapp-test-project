@@ -3,7 +3,11 @@
   export default {
     onLaunch: function () {
       console.log('App Launch')
-      // const dialogPage = uni.openDialogPage({ url: '/pages/dialog-for-launch/index?name=launch' })
+      // const dialogPage = uni.openDialogPage({
+      //   url: '/pages/dialog-for-launch/index?name=launch',
+      //   animationDuration: 5000,
+      //   animationType: 'slide-in-bottom'
+      // })
       // console.log('dialogPage in App', dialogPage)
       // setTimeout(() => {
       //   const parentPage = dialogPage!.$getParentPage()!

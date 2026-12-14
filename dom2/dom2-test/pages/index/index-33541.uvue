@@ -1,0 +1,21 @@
+<template>
+	<view class="page">
+		<button @click="test">test</button>
+	</view>
+</template>
+
+<script setup lang="uts">
+	const test = () => {
+		const app = getApp()
+		app.logFromApp()
+	}
+</script>
+
+<style>
+	.page {
+		display: flex;
+		flex-direction: column;
+		padding: 16px;
+		background-color: #f5f7fb;
+	}
+</style>

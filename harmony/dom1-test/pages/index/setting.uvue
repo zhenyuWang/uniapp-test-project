@@ -1,0 +1,6 @@
+<template>
+	<view>
+		<text>this is setting</text>
+	</view>
+</template>
+

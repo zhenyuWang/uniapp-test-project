@@ -1,0 +1,32 @@
+<template>
+	<view class="flex-1">
+<!-- 		<list-view :scroll-y="true" bounces="true" show-scrollbar="true" class="flex-1">
+			<Child />
+		</list-view> -->
+		<text>this is about page</text>
+		<navigator class="navigator" url="/pages/index/aaa">go aaa</navigator>
+		<navigator class="navigator" open-type="reLaunch" url="/pages/index/aaa">go aaa</navigator>
+		<navigator class="navigator" open-type="redirect" url="/pages/index/aaa">go aaa</navigator>
+		<navigator class="navigator" open-type="switchTab" url="/pages/index/aaa">go aaa</navigator>
+	</view>
+</template>
+
+<script setup lang='uts'>
+	// import Child from './Comp.uvue'
+	onPullDownRefresh(() => {
+		console.log('onPullDownRefresh')
+		// setTimeout(() => {
+		// 	uni.stopPullDownRefresh()
+		// }, 2000)
+	})
+</script>
+
+<style>
+	.flex-1{
+		flex: 1;
+	}
+	.navigator {
+		margin-bottom: 20px;
+		font-size: 18px;
+	}
+</style>

@@ -1,0 +1,57 @@
+<template>
+  <view class="page">
+		<swiper class="swiper" indicator-dots @change="handleChange" @animationfinish="handleAnimationFinish" :current-item-id="currentItemId">
+			<swiper-item item-id="A">
+				<view class="item item1" ><text>item1</text></view>
+			</swiper-item>
+			<swiper-item item-id="B">
+				<view class="item item2" ><text>item2</text></view>
+			</swiper-item>
+			<swiper-item item-id="C">
+				<view class="item item3" ><text>item3</text></view>
+			</swiper-item>
+		</swiper>
+		<button @click="test">test</button>
+  </view>
+</template>
+
+<script setup lang="uts">
+	const currentItemId = ref('C')
+	
+	const handleChange = (e: UniSwiperChangeEvent) => {
+		console.log('handleChange e',e.detail)
+	}
+	const handleAnimationFinish = (e: UniSwiperAnimationFinishEvent) => {
+		console.log('handleAnimationFinish e',e.detail)
+	}
+	const test = () => {
+		if(currentItemId.value == "C"){
+			currentItemId.value = "A"
+		}else if(currentItemId.value == "A"){
+			currentItemId.value = "B"
+		}else{
+			currentItemId.value = "C"
+		}
+		// uni.navigateTo({
+		// 	url:'/pages/index/about'
+		// })
+	}
+</script>
+
+<style>
+	.swiper{
+		height: 150px;
+	}
+	.item{
+		height: 100%;
+	}
+	.item1{
+		background-color: red;
+	}
+	.item2{
+		background-color: green;
+	}
+	.item3{
+		background-color: blue;
+	}
+</style>

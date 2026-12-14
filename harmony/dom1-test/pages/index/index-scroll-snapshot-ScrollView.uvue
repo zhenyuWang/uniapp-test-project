@@ -1,0 +1,46 @@
+<template>
+  <scroll-view @click="test" id="my-scroll" style="flex: 1;">
+    <view class="view" v-for="item in listNum" :key="item">
+      <text>item {{item}}</text>
+    </view>
+    <image style="height: 600px;" :src="src"></image>
+  </scroll-view>
+</template>
+
+<script>
+  export default {
+    data(){
+      return {
+        listNum: 20,
+        src:'/static/logo.png'
+      }
+    },
+    methods: {
+      test(){
+        const self = this
+        this.$viewToTempFilePath({
+          id: 'my-scroll',
+          offsetX: "0",
+          offsetY: "0",
+          wholeContent: true,
+          success: (res: any) => {
+           console.log('wzf success:', res)
+           self.src = res.tempFilePath
+          },
+          fail: (err: any) => {
+           console.log('wzf fail:', err)
+          }
+        })
+      }
+    }
+  }
+</script>
+
+<style>
+  .view{
+    height: 100px;
+    background-color: aquamarine;
+    border-radius: 6px;
+    margin:  10px;
+  }
+</style>

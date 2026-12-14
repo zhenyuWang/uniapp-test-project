@@ -1,0 +1,65 @@
+<template>
+	<!-- #ifdef APP -->
+	<scroll-view style="flex: 1">
+	<!-- #endif -->
+		<view>
+			<input class="input" type="text" placeholder="text" :value="inputValue" @change="handleInputChange" />
+			<button @click="changeValue">changeValue</button>
+			<input class="input" type="number" placeholder="number" />
+			<input class="input" type="digit" placeholder="digit" />
+			<input class="input" type="tel" placeholder="tel" />
+			<input class="input" type="text" :password="true" placeholder="password" />
+			<input class="input" type="none" placeholder="none" />
+			<input class="input" type="decimal" placeholder="decimal" />
+			<input class="input" type="numeric" placeholder="numeric" />
+			<input class="input" type="search" placeholder="search" />
+			<input class="input" type="email" placeholder="email" />
+			<input class="input" type="url" placeholder="url" />
+
+			<text>--------------------------</text>
+
+			<textarea class="input" type="text" placeholder="text" @change="handleTextareaChange" />
+			<textarea class="input" type="number" placeholder="number" />
+			<textarea class="input" type="digit" placeholder="digit" />
+			<textarea class="input" type="tel" placeholder="tel" />
+			<textarea class="input" type="text" placeholder="password" />
+			<textarea class="input" type="none" placeholder="none" />
+			<textarea class="input" type="decimal" placeholder="decimal" />
+			<textarea class="input" type="numeric" placeholder="numeric" />
+			<textarea class="input" type="search" placeholder="search" />
+			<textarea class="input" type="email" placeholder="email" />
+			<textarea class="input" type="url" placeholder="url" />
+		</view>
+	<!-- #ifdef APP -->
+	</scroll-view>
+	<!-- #endif -->
+</template>
+
+<script lang="uts">
+	export default {
+		data() {
+			return {
+				inputValue: ''
+			}
+		},
+		methods: {
+			changeValue(){
+				this.inputValue = '1234567890'
+			},
+			handleInputChange(e) {
+				console.log('handleInputChange', e)
+			},
+			handleTextareaChange(e) {
+				console.log('handleTextareaChange', e)
+			},
+		},
+  }
+</script>
+
+<style>
+	.input {
+		margin: 10px;
+		height: 40px;
+		border: 1px solid #f00;
+	}
+</style>

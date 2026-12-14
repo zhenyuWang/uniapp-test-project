@@ -1,0 +1,176 @@
+<template>
+  <view class="box">
+    <swiper class="swiper" :circular="true">
+      <swiper-item class="swiper-item uni-bg-red" item-id="A">
+        <view class="swiper-item-text"></view>
+      </swiper-item>
+      <swiper-item class="swiper-item uni-bg-green" item-id="B">
+				<view class="swiper-item-text"></view>
+      </swiper-item>
+      <swiper-item class="swiper-item uni-bg-blue" item-id="C">
+        <view class="swiper-item-text"></view>
+      </swiper-item>
+    </swiper>
+		<view style="height: 100px;margin-top:10px;background-color: aqua;">100</view>
+		<view style="height: 140px;margin-top:10px;background-color: aqua;">140</view>
+		<view style="height: 200px;margin-top:10px;background-color: aqua;">200</view>
+  </view>
+</template>
+
+<script>
+  export default {
+    data() {
+      return {
+      }
+    },
+    methods: {
+			
+    }
+  }
+</script>
+
+<style>
+  .box{
+    flex: 1;
+		background-color: antiquewhite;
+  }
+	/* swiper 设置高度,swiper-item 设置高度, swiper-item 子元素设置高度 */
+/* 	.swiper {
+	  border: 4px solid yellow;
+		height: 100px;
+	}
+	
+	.swiper-item{
+		height: 140px;
+		justify-content: center;
+		align-items: center;
+	}
+	
+	.swiper-item-text{
+		height: 200px;
+		line-height: 200px;
+	} */
+	
+	/* swiper 设置高度,swiper-item 设置高度, swiper-item 子元素不设置高度 */
+/* 	.swiper {
+	  border: 4px solid yellow;
+		height: 100px;
+	}
+	
+	.swiper-item{
+		height: 140px;
+		justify-content: center;
+		align-items: center;
+	}
+	
+	.swiper-item-text{
+		
+	} */
+	
+	/* swiper 设置高度,swiper-item 不设置高度, swiper-item 子元素设置高度 */
+	/* 此种情况下内部的 text harmony 未上下居中，因为 swiper-item height:auto 时，子元素排版父级没有高度 */
+/* 	.swiper {
+	  border: 4px solid yellow;
+		height: 100px;
+	}
+	
+	.swiper-item{
+		justify-content: center;
+		align-items: center;
+	}
+	
+	.swiper-item-text{
+		height: 200px;
+		line-height: 200px;
+	} */
+	
+	/* swiper 设置高度,swiper-item 不设置高度, swiper-item 子元素不设置高度 */
+	/* 此种情况下内部的 text harmony 未上下居中，因为 swiper-item height:auto 时，子元素排版父级没有高度 */
+	.swiper {
+	  border: 4px solid yellow;
+		height: 100px;
+	}
+	
+	.swiper-item{
+		justify-content: center;
+		align-items: center;
+		flex-grow: 1;
+	}
+	
+	.swiper-item-text{
+		width: 40px;
+		height: 40px;
+		background-color: yellow;
+	}
+	
+	/* swiper 不设置高度,swiper-item 设置高度, swiper-item 子元素设置高度 */
+/* 	.swiper {
+	  border: 4px solid yellow;
+	}
+	
+	.swiper-item{
+		height: 140px;
+		justify-content: center;
+		align-items: center;
+	}
+	
+	.swiper-item-text{
+		height: 200px;
+		line-height: 200px;
+	} */
+	
+	/* swiper 不设置高度,swiper-item 设置高度, swiper-item 子元素不设置高度 */
+/* 	.swiper {
+	  border: 4px solid yellow;
+	}
+	
+	.swiper-item{
+		height: 140px;
+		justify-content: center;
+		align-items: center;
+	}
+	
+	.swiper-item-text{
+	} */
+	
+	/* swiper 不设置高度,swiper-item 不设置高度, swiper-item 子元素设置高度 */
+/* 	.swiper {
+	  border: 4px solid yellow;
+	}
+	
+	.swiper-item{
+		justify-content: center;
+		align-items: center;
+	}
+	
+	.swiper-item-text{
+		height: 200px;
+		line-height: 200px;
+	} */
+	
+	
+	/* - swiper 不设置高度,swiper-item 不设置高度, swiper-item 子元素不设置高度 */
+/* .swiper {
+    border: 4px solid yellow;
+  }
+	
+	.swiper-item{
+		justify-content: center;
+		align-items: center;
+	}
+	
+	.swiper-item-text{
+	} */
+	
+  .uni-bg-red {
+    background-color: red;
+  }
+
+  .uni-bg-green {
+    background-color: green;
+  }
+
+  .uni-bg-blue {
+    background-color: blue;
+  }
+</style>

@@ -1,4 +1,3 @@
-// 参考文档: https://uniapp.dcloud.net.cn/worktile/auto/hbuilderx-extension/#envjs
 module.exports = {
     "is-custom-runtime": false,
     "UNI_TEST_CUSTOM_ENV": {},
@@ -17,7 +16,7 @@ module.exports = {
         "launch": true,
         "teardown": "disconnect",
         "remote": false,
-        "executablePath": ""
+        "executablePath": "/Applications/wechatwebdevtools.app/Contents/MacOS/cli"
     },
     "app-plus": {
         "android": {
@@ -28,6 +27,13 @@ module.exports = {
         "ios": {
             "id": "",
             "executablePath": ""
+        },
+        "uni-app-x": {
+            "version": "/Applications/HBuilderX-Dev.app/Contents/HBuilderX/plugins/uniappx-launcher/base/version.txt",
+            "ios": {
+                "id": "F01B89BE-6BA8-43FA-AC54-442BC6BD4937",
+                "executablePath": "/Applications/HBuilderX-Dev.app/Contents/HBuilderX/plugins/uniappx-launcher/base/Pandora_simulator.app"
+            }
         }
     }
 }

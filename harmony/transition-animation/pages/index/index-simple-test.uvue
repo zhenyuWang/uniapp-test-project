@@ -1,0 +1,165 @@
+<template>
+  <view>
+    <view :class="class">box 1</view>
+<!--    <view class="box box2"></view>
+    <view class="box box3"></view>
+    <view class="box box4"></view>
+    <view class="box box5"></view> -->
+    <input style="margin-top: 120px;" type="text" class="my-input" />
+    <button @click="start">start</button>
+    <button @click="reset">reset</button>
+  </view>
+</template>
+
+<script>
+  export default {
+    data() {
+      return {
+        class: 'box box1',
+      }
+    },
+    methods: {
+      start() {
+        this.class = 'box box1 ani'
+      },
+      reset() {
+        this.class = 'box box1'
+      }
+    }
+  }
+</script>
+
+<style>
+  /* transition CSS 属性是 transition-property、transition-duration、transition-timing-function 和 transition-delay 的一个简写属性。 */
+  /* transition-timing-function: ease;
+  transition-timing-function: ease-in;
+  transition-timing-function: ease-out;
+  transition-timing-function: ease-in-out;
+  transition-timing-function: linear;
+  transition-timing-function: step-start;
+  transition-timing-function: step-end; */
+  .box{
+    position: absolute;
+  }
+  .box2{
+    width: 90px;
+    height: 90px;
+    background-color: black;
+    z-index: 2;
+  }
+  .box3{
+    width: 80px;
+    height: 80px;
+    background-color: pink;
+    z-index: 3;
+  }
+  .box4{
+    width: 70px;
+    height: 70px;
+    background-color: green;
+    z-index: 4;
+  }
+  .box5{
+    width: 60px;
+    height: 60px;
+    background-color: blue;
+    z-index: 5;
+  }
+  .box1 {
+    /* min-width: 200px; */
+    width: 100px;
+    height: 100px;
+    margin: 2px;
+    color: #ffffff;
+    background-color: red;
+    /* transform: translateY(0); */
+    /* opacity: 0.8; */
+    /* border-radius: 0; */
+/*    text-decoration-line: underline;
+    text-decoration-color: blue; */
+    /* transform: rotate(45deg); */
+    transition-duration: 2s;
+    /*
+    
+    none all
+    background-color
+    color
+    opacity
+    border-color
+    border-radius
+    border-width
+    box-shadow
+    text-decoration-color
+    text-shadow
+    height
+    width
+    padding-top
+    padding-right
+    padding-bottom
+    padding-left
+    margin-top
+    margin-right
+    margin-bottom
+    margin-left
+    min-height
+    min-width
+    max-height
+    max-width
+    top
+    right
+    bottom
+    left
+    transform
+    transform-origin
+    perspective
+    font-size
+    letter-spacing
+    word-spacing
+    text-indent
+   */
+    /* transition-property: height; */
+    /* transition-property: background-color; */
+    /* transition-property: color; */
+    /* transition-property: transform; */
+    /* transition-property: opacity; */
+    /* transition-property: margin; */
+    /* transition-property: border-radius; */
+    /* transition-property: box-shadow; */
+    /* transition-property: text-decoration-color; */
+    /* transition-property: text-shadow; */
+    /* transition-property: min-width; */
+    /* transition-property: transform-origin; */
+    /* transition-property: font-size; */
+    /* transition-property: letter-spacing; */
+    /* transition-property: word-spacing; */
+    /* transition-property: text-indent; */
+    /* transition-property: width; */
+    transition-timing-function: ease;
+    /* transition-delay: 1000ms; */
+    /* transition: all 1s; */
+  }
+
+  .ani {
+    /* transform-origin: top left; */
+    /* font-size: 20px; */
+    /* letter-spacing: 5px; */
+    /* word-spacing: 5px; */
+    /* text-indent: 15px; */
+/*    width: 200px;
+    height: 200px; */
+    /* min-width: 100px; */
+    /* text-shadow: 5px 5px 5px red; */
+    /* text-decoration-color: green; */
+    /* color: green; */
+    /* border-radius: 10px; */
+    /* box-shadow: 10px 10px 10px red; */
+    background-color: green;
+    /* margin: 20px; */
+    /* opacity: 0.1; */
+  /*  transform: translateY(200px); */
+  }
+  .my-input{
+    border: 2px solid red;
+    height: 40px;
+  }
+</style>

@@ -1,0 +1,37 @@
+<template>
+  <view>
+    <list-view class="list-view" :refresher-enabled="true" @refresherrefresh="handleRefresherrefresh">
+      <list-item v-for="i in 10" class="list-item">
+        <text class="text">item-{{i}}</text>
+      </list-item>
+    </list-view>
+
+    <!-- <button @click="toggleShowIndicator">toggleShowIndicator</button> -->
+  </view>
+</template>
+
+<script>
+  export default {
+    data() {
+      return {
+        title: 'Hello',
+        showIndicator: false
+      }
+    },
+    methods: {
+      handleRefresherrefresh(e){
+        console.log('wzf handleRefresherrefresh', e, e.detail.dy)
+      }
+    }
+  }
+</script>
+
+<style>
+  .list-view {
+    height: 400px;
+  }
+  .list-item{
+    height: 100px;
+    background-color: #09c;
+  }
+</style>

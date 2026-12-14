@@ -1,0 +1,32 @@
+<template>
+  <view class="p-10">
+    <text>title: {{title}}</text>
+    <text>msg: {{msg}}</text>
+    <keep-alive>
+      <component :is="aliveComponent" :msg='msg' @emitChangeMsg='handleFooChangeMsg' />
+    </keep-alive>
+    <button id="toggle-alive-component-btn" class="mt-10" @click="toggleAliveComponent">toggle alive component</button>
+  </view>
+</template>
+
+<script>
+  import Foo from './Foo.uvue'
+  export default {
+    components: { Foo },
+    data() {
+      return {
+        title: 'page index',
+        msg: 'msg for component',
+        aliveComponent: Foo as any | null,
+      }
+    },
+    methods: {
+      handleFooChangeMsg(value: string){
+        this.msg = value
+      },
+      toggleAliveComponent(){
+        this.aliveComponent = this.aliveComponent == null ? Foo : null
+      }
+    }
+  }
+</script>

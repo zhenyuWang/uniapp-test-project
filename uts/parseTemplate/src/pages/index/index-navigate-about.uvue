@@ -1,0 +1,19 @@
+<template>
+	<view>
+		<text>home page</text>
+		<button @click="test">test</button>
+	</view>
+</template>
+<script setup>
+const test = () => {
+	uni.navigateTo({
+		url: '/pages/index/about',
+		success(res) {
+			console.log('wzf--------navigateTo success', res)
+		},
+		fail(err) {
+			console.log('wzf--------navigateTo fail', err)
+		}
+	})
+}
+</script>

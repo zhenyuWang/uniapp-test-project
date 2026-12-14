@@ -1,0 +1,27 @@
+<template>
+	<!-- #ifdef APP -->
+	<scroll-view style="flex: 1">
+	<!-- #endif -->
+		<view>
+			<textarea style="height: 200px;background-color: green;" :auto-height="testAutoHeight"></textarea>
+			<button @click="toggleAutoHeight">toggleAutoHeight</button>
+		</view>
+	<!-- #ifdef APP -->
+	</scroll-view>
+	<!-- #endif -->
+</template>
+
+<script>
+	export default {
+		data() {
+			return {
+				testAutoHeight: false
+			}
+		},
+		methods: {
+			toggleAutoHeight() {
+				this.testAutoHeight = !this.testAutoHeight;
+			}
+		}
+	}
+</script>

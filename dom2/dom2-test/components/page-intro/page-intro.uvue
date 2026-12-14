@@ -1,0 +1,73 @@
+<script setup lang="ts">
+  defineOptions({
+    styleIsolation: 'app'
+  })
+
+const props = defineProps({
+  content: {
+    type: String,
+    default: ''
+  }
+})
+
+const expanded = ref(true)
+
+const toggle = () => {
+  expanded.value = !expanded.value
+}
+</script>
+
+<template>
+  <view class="page-intro m-10 radius-4 overflow-hidden" @click="toggle">
+    <view class="page-intro-header flex-dir-row justify-between items-center">
+      <text class="page-intro-label fs-13 fw-bold">页面介绍</text>
+      <text class="page-intro-arrow fs-11">{{ expanded ? '▲' : '▼' }}</text>
+    </view>
+    <view v-if="expanded" class="page-intro-body">
+      <text class="page-intro-content fs-13 lh-22">{{ content }}</text>
+    </view>
+  </view>
+</template>
+
+<style>
+  .page-intro {
+    --page-intro-border-color: #91caff;
+    --page-intro-bg-color: #e6f4ff;
+    --page-intro-title-color: #0958d9;
+    --page-intro-divider-color: #91caff;
+    --page-intro-content-color: #1d39c4;
+    border-left: 4px solid var(--page-intro-border-color, #91caff);
+    background-color: var(--page-intro-bg-color, #e6f4ff);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .page-intro {
+      --page-intro-border-color: #1d39c4;
+      --page-intro-bg-color: #0b1b3a;
+      --page-intro-title-color: #91caff;
+      --page-intro-divider-color: rgba(145, 202, 255, 0.35);
+      --page-intro-content-color: rgba(145, 202, 255, 0.9);
+    }
+  }
+
+  .page-intro-header {
+    padding: 9px 12px;
+  }
+
+  .page-intro-label {
+    color: var(--page-intro-title-color, #0958d9);
+  }
+
+  .page-intro-arrow {
+    color: var(--page-intro-title-color, #0958d9);
+  }
+
+  .page-intro-body {
+    padding: 12px 10px;
+    border-top: 1px solid var(--page-intro-divider-color, #91caff);
+  }
+
+  .page-intro-content {
+    color: var(--page-intro-content-color, #1d39c4);
+  }
+</style>

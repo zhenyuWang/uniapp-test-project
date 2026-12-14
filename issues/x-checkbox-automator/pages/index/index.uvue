@@ -1,0 +1,47 @@
+<template>
+  <view>
+    <checkbox id="checkbox" :disabled="disabled" :checked="checked"><text>test checkbox</text></checkbox>
+    <button id="toggle-disabled" @click="toggleDisabled">toggleDisabled</button>
+    <button id="toggle-checked" @click="toggleChecked">toggleChecked</button>
+    <button id="toggle-checked" @click="test">test</button>
+    <view class="foo-container">
+      <Foo class="foo" />
+    </view>
+    <navigator url="/pages/progress/progress">go progress</navigator>
+  </view>
+</template>
+
+<script>
+  import Foo from './Foo.uvue'
+  export default {
+    components: { Foo },
+    data() {
+      return {
+        title: 'Hello',
+        disabled: false,
+        checked: false
+      }
+    },
+    methods: {
+      toggleDisabled() {
+        this.disabled = !this.disabled
+      },
+      toggleChecked() {
+        this.checked = !this.checked
+      },
+      test() {
+        const checkbox = uni.getElementById('checkbox')!
+        console.log('checkbox', checkbox)
+        const checked = checkbox.getAttribute('checked')
+        console.log('checked', checked);
+      }
+    }
+  }
+</script>
+
+<style>
+  .foo {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+</style>

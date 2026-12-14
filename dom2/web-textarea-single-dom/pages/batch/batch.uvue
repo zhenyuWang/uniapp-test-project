@@ -1,0 +1,258 @@
+<template>
+  <!-- #ifdef WEB -->
+  <view id="batch-test-page" class="page">
+    <text class="page-title">textarea 批量与滚动测试</text>
+    <text class="description">检查批量更新、独立占位样式、节点回收，以及自动高度测量对滚动位置和动画的影响。</text>
+    <view class="card">
+      <view class="actions">
+        <button id="run-batch-checks" size="mini" type="primary" :disabled="running" @click="runChecks">{{ running ? '检查中…' : '运行批量自动检查' }}</button>
+        <button size="mini" :disabled="running" @click="results = []">清空检查结果</button>
+      </view>
+      <text id="batch-summary" :data-status="status" class="summary">{{ summary }}</text>
+      <view v-for="item in results" :key="item.name" class="check-result" :class="item.passed ? 'passed' : 'failed'">
+        <text>{{ item.passed ? '通过' : '失败' }} · {{ item.name }}</text>
+        <text v-if="item.message != ''" class="hint">{{ item.message }}</text>
+      </view>
+    </view>
+    <view class="card">
+      <text class="section-title">1. 批量创建与更新</text>
+      <view class="actions">
+        <button v-for="size in [100, 300, 500]" :key="size" size="mini" :disabled="running" @click="createBatch(size)">{{ size }} 个</button>
+        <button size="mini" :disabled="running" @click="updateBatch">批量更新内容</button>
+        <button size="mini" :disabled="running" @click="updatePlaceholders">独立占位样式与文字</button>
+        <button size="mini" :disabled="running" @click="createBatch(0)">全部卸载</button>
+      </view>
+      <text class="value">当前 textarea：{{ rows.length }} 个</text>
+      <text id="batch-metrics" class="value">{{ metrics }}</text>
+      <text class="hint">耗时包含 Vue 更新和浏览器帧等待，用于同机比较；不是纯布局耗时，不设置固定性能门槛。</text>
+      <scroll-view id="batch-scroller" class="batch-scroller" direction="vertical" :show-scrollbar="true" :scroll-top="scrollTop" :scroll-with-animation="scrollAnimated">
+        <view class="batch-list">
+          <textarea v-for="item in rows" :id="'batch-textarea-' + item.id" :key="item.id" class="batch-textarea" v-model="item.value" auto-height :placeholder="item.placeholder" :placeholder-style="item.style" />
+        </view>
+      </scroll-view>
+    </view>
+    <view class="card">
+      <text class="section-title">2. 滚动动画与内容更新</text>
+      <view class="actions">
+        <button size="mini" :disabled="running" @click="startScroll">动画滚动到 2000px</button>
+        <button size="mini" :disabled="running" @click="updateBatch">滚动过程中更新内容</button>
+        <button size="mini" :disabled="running" @click="readScroll">读取滚动位置</button>
+      </view>
+      <text id="scroll-result" class="value">{{ scrollDescription }}</text>
+      <text class="hint">动画进行时更新 textarea，滚动应继续到达目标；普通滚动及 CSS 平滑滚动时，测量不能导致位置跳动。</text>
+    </view>
+    <view v-if="windowRows.length > 0" id="window-fixtures" class="card">
+      <text class="section-title">页面滚动检查专用 textarea</text>
+      <textarea v-for="item in windowRows" :id="'window-textarea-' + item.id" :key="item.id" class="batch-textarea" :value="item.value" auto-height />
+    </view>
+  </view>
+  <!-- #endif -->
+  <!-- #ifndef WEB -->
+  <view><text>本页面用于 Web 单节点 textarea 测试，请运行到浏览器。</text></view>
+  <!-- #endif -->
+</template>
+
+<script setup lang="ts">
+  // #ifdef WEB
+  import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
+
+  type Item = { id: number, value: string, placeholder: string, style: string }
+  type Result = { name: string, passed: boolean, message: string }
+  const rows = ref<Item[]>([])
+  const windowRows = ref<Item[]>([])
+  const results = ref<Result[]>([])
+  const running = ref(false)
+  const scrollTop = ref(0)
+  const scrollAnimated = ref(false)
+  const scrollDescription = ref('尚未读取滚动位置')
+  const metrics = ref('尚未测量')
+  let sequence = 0
+  let active = true
+
+  const status = computed(() => running.value ? 'running' : results.value.length == 0 ? 'idle' : results.value.some(item => !item.passed) ? 'failed' : 'passed')
+  const summary = computed(() => {
+    const passed = results.value.filter(item => item.passed).length
+    return running.value ? '检查中，已完成 ' + results.value.length + ' 项' : results.value.length == 0 ? '尚未运行检查' : '共 ' + results.value.length + ' 项：通过 ' + passed + '，失败 ' + (results.value.length - passed)
+  })
+  const delay = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms))
+  async function frames() {
+    await nextTick()
+    await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))
+  }
+  async function settle() { await nextTick(); await delay(180); await frames() }
+  function equal(actual: unknown, expected: unknown) {
+    if (actual !== expected) throw new Error('预期 ' + JSON.stringify(expected) + '，实际 ' + JSON.stringify(actual))
+  }
+  function close(actual: number, expected: number) {
+    if (Math.abs(actual - expected) > 1) throw new Error('预期约 ' + expected + '，实际 ' + actual)
+  }
+  function nativeTextarea(id: string): HTMLTextAreaElement {
+    const node = document.getElementById(id)
+    if (!(node instanceof HTMLTextAreaElement)) throw new Error('#' + id + ' 应为原生 TEXTAREA')
+    return node
+  }
+  function scroller(): HTMLElement {
+    const node = document.getElementById('batch-scroller')
+    if (node == null) throw new Error('未找到滚动容器')
+    return node
+  }
+  function createItems(count: number, lines = 3): Item[] {
+    return Array.from({ length: count }, (_, id) => ({ id, value: Array.from({ length: lines }, (_, line) => '第 ' + id + ' 项，第 ' + line + ' 行').join('\n'), placeholder: '占位文字 ' + id, style: '' }))
+  }
+  async function createBatch(count: number) { rows.value = createItems(count); await settle(); readScroll() }
+  async function updateBatch() {
+    const version = ++sequence
+    rows.value.forEach(item => { item.value = '更新 ' + version + '：' + item.id + '\n第二行\n第三行' })
+    await settle()
+    readScroll()
+  }
+  async function updatePlaceholders() {
+    const version = ++sequence
+    rows.value.forEach(item => {
+      item.value = ''
+      item.placeholder = '占位 ' + version + '：' + item.id
+      item.style = 'color:rgb(' + item.id % 256 + ',' + Math.floor(item.id / 256) + ',150);font-size:' + (14 + item.id % 8) + 'px'
+    })
+    await settle()
+  }
+  function readScroll() { if (active) scrollDescription.value = 'scrollTop=' + scroller().scrollTop + '，scrollHeight=' + scroller().scrollHeight }
+  async function startScroll() {
+    const node = scroller()
+    scrollAnimated.value = false
+    scrollTop.value = 0
+    node.scrollTo({ top: 0, behavior: 'instant' })
+    await settle()
+    scrollAnimated.value = true
+    scrollTop.value = Math.min(2000, node.scrollHeight - node.clientHeight)
+    await nextTick()
+  }
+  async function check(name: string, run: () => Promise<void>) {
+    if (!active) return
+    try {
+      await createBatch(100)
+      if (!active) return
+      await run()
+      if (active) results.value.push({ name, passed: true, message: '' })
+    } catch (error) {
+      if (active) results.value.push({ name, passed: false, message: error instanceof Error ? error.message : String(error) })
+    }
+  }
+  async function checkWindowScroll(smooth: boolean) {
+    const style = document.documentElement.style
+    const saved = [style.getPropertyValue('scroll-behavior'), style.getPropertyPriority('scroll-behavior')]
+    const original = { left: window.scrollX, top: window.scrollY }
+    try {
+      windowRows.value = createItems(20, 5)
+      await settle()
+      style.setProperty('scroll-behavior', smooth ? 'smooth' : 'auto')
+      window.scrollTo({ top: Math.floor(document.documentElement.scrollHeight / 2), behavior: 'instant' })
+      await frames()
+      const before = window.scrollY
+      if (before <= 0) throw new Error('页面未形成可验证的滚动距离')
+      windowRows.value.forEach(item => { item.value = '更新第一行\n第二行\n第三行\n第四行\n第五行' })
+      await settle()
+      close(window.scrollY, before)
+    } finally {
+      if (saved[0]) style.setProperty('scroll-behavior', saved[0], saved[1])
+      else style.removeProperty('scroll-behavior')
+      windowRows.value = []
+      await frames()
+      if (active) window.scrollTo({ ...original, behavior: 'instant' })
+    }
+  }
+  async function runChecks() {
+    if (running.value || !active) return
+    running.value = true
+    results.value = []
+    try {
+      await check('100 个 textarea 均为单个原生节点，批量更新不替换节点', async () => {
+        const nodes = rows.value.map(item => nativeTextarea('batch-textarea-' + item.id))
+        equal(scroller().querySelectorAll('[uni-textarea]').length, 100)
+        nodes.forEach(node => equal(node.childElementCount, 0))
+        await updateBatch()
+        rows.value.forEach((item, index) => { equal(nativeTextarea('batch-textarea-' + item.id), nodes[index]); equal(nodes[index].value, item.value) })
+      })
+      await check('独立 placeholder-style 和占位文字批量更新保持单节点', async () => {
+        const nodes = rows.value.map(item => nativeTextarea('batch-textarea-' + item.id))
+        await updatePlaceholders()
+        rows.value.forEach((item, index) => {
+          const node = nativeTextarea('batch-textarea-' + item.id)
+          equal(node, nodes[index]); equal(node.placeholder, item.placeholder); equal(node.value, '')
+          equal(getComputedStyle(node, '::placeholder').color, 'rgb(' + item.id % 256 + ', ' + Math.floor(item.id / 256) + ', 150)')
+        })
+        equal(scroller().querySelectorAll('.uni-field-selection-probe, .uni-textarea-placeholder').length, 0)
+      })
+      await check('嵌套滚动容器中更新内容不改变当前滚动位置', async () => {
+        const node = scroller()
+        node.scrollTo({ top: 1500, behavior: 'instant' })
+        await frames()
+        const before = node.scrollTop
+        await updateBatch()
+        close(node.scrollTop, before)
+      })
+      await check('scroll-with-animation 进行时更新 textarea，仍到达滚动目标', async () => {
+        await startScroll()
+        await delay(100)
+        await updateBatch()
+        const target = scrollTop.value
+        const deadline = performance.now() + 3000
+        while (active && Math.abs(scroller().scrollTop - target) > 1 && performance.now() < deadline) await delay(50)
+        close(scroller().scrollTop, target)
+      })
+      await check('页面中部更新自动高度 textarea 不产生滚动跳位', () => checkWindowScroll(false))
+      await check('页面 scroll-behavior:smooth 时即时恢复滚动位置', () => checkWindowScroll(true))
+      await check('批量卸载后旧节点断开，重新创建时使用新节点', async () => {
+        const previous = nativeTextarea('batch-textarea-0')
+        await createBatch(0)
+        equal(previous.isConnected, false)
+        equal(scroller().querySelectorAll('[uni-textarea]').length, 0)
+        await createBatch(100)
+        equal(nativeTextarea('batch-textarea-0') === previous, false)
+      })
+      await check('300 个控件批量更新完成，记录三轮布局稳定耗时', async () => {
+        await createBatch(300)
+        const times: number[] = []
+        for (let round = 0; round < 3; round++) {
+          // 避免前一轮字段节流尾调用进入本轮计时。
+          await settle()
+          const start = performance.now()
+          const version = ++sequence
+          rows.value.forEach(item => { item.value = '性能 ' + version + '：' + item.id + '\n第二行\n第三行' })
+          await frames()
+          times.push(performance.now() - start)
+          rows.value.forEach(item => equal(nativeTextarea('batch-textarea-' + item.id).value, item.value))
+        }
+        metrics.value = '300 个 textarea 更新至布局稳定：' + times.map(time => time.toFixed(1) + 'ms').join(' / ')
+      })
+    } finally {
+      running.value = false
+      if (active) readScroll()
+    }
+  }
+  onMounted(async () => {
+    await createBatch(100)
+    if (active && new URLSearchParams(window.location.search).get('auto') == '1') await runChecks()
+  })
+  onBeforeUnmount(() => { active = false })
+  defineExpose({ runChecks, results, status, metrics })
+  // #endif
+</script>
+
+<style>
+  .page { padding: 16px; max-width: 960px; margin: 0 auto; background-color: #f5f7fa; box-sizing: border-box; }
+  .page-title { font-size: 24px; font-weight: bold; color: #172b4d; margin-bottom: 8px; }
+  .description { font-size: 14px; color: #526174; line-height: 22px; margin-bottom: 16px; }
+  .card { background-color: #fff; border: 1px solid #dce3ed; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+  .section-title { font-size: 17px; font-weight: bold; margin-bottom: 12px; color: #172b4d; }
+  .actions { flex-direction: row; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+  .actions button { margin: 0; }
+  .value { font-size: 13px; color: #526174; margin: 4px 0 10px; overflow-wrap: anywhere; }
+  .hint { font-size: 12px; color: #64748b; line-height: 20px; }
+  .summary { font-size: 16px; font-weight: bold; margin: 8px 0; }
+  .check-result { padding: 8px 0; border-bottom: 1px solid #edf0f5; font-size: 13px; }
+  .passed { color: #15803d; }
+  .failed { color: #b91c1c; }
+  .batch-scroller { height: 400px; border: 1px solid #aab8ca; box-sizing: border-box; }
+  .batch-list { padding: 8px; }
+  .batch-textarea { width: 100%; height: 96px; font: 16px/20px monospace; padding: 8px; border: 1px solid #aab8ca; box-sizing: border-box; background-color: #fff; color: #172b4d; margin-bottom: 8px; }
+</style>

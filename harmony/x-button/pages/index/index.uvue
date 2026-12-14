@@ -1,0 +1,5 @@
+<template>
+    <view class="content">
+      <input-data defaultValue="#007aff" title="checkbox的颜色" type="text"></input-data>
+    </view>
+</template>

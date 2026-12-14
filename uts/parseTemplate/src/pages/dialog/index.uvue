@@ -1,26 +1,92 @@
 <template>
-  <view class="dialog-container">
+  <view class="dialog-container" id="dialog-container">
     <view class="dialog-content">
-      <text>title: {{ title }}</text>
-      <button @click="goAbout">goAbout</button>
+    <text>this is dialog</text>
+    <button @click="close">close</button>
+      <!-- <text>title: {{ title }}</text> -->
+      <!-- <button @click="goAbout">goAbout</button>
       <button @click="goSetting">goSetting</button>
       <button @click="back">back</button>
+      <button @click="getPages">get pages</button> -->
     </view>
   </view>
 </template>
 
-<script lang="uts">
+<script setup>
+const currentInstance = getCurrentInstance()
+const uniPage = currentInstance?.proxy?.$page
+console.log('wzf-------- setup start dialog uniPage', uniPage)
+const pageBody = uniPage?.pageBody;
+console.log('wzf--------dialog pageBody', pageBody)
+
+function close() {
+  console.log('wzf--------dialog close start')
+  uni.closeDialogPage({
+    dialogPage: uniPage,
+    success: function () {
+      console.log('wzf--------dialog closeDialogPage success')
+    },
+    fail: function () {
+      console.log('wzf--------dialog closeDialogPage fail')
+    }
+  })
+}
+</script>
+<!-- <script setup>
+onMounted(() => {
+  const instance = getCurrentInstance()
+  console.log('wzf--------dialog instance', instance)
+  setTimeout(() => {
+    uni.closeDialogPage({
+      dialogPage: instance!.proxy!.$page,
+      success: function () {
+        console.log('wzf--------dialog closeDialogPage')
+      },
+      fail: function () {
+        console.log('wzf--------dialog closeDialogPage fail')
+      }
+    })
+  }, 1000)
+})
+</script>
+
+<!-- <script>
+export default {
+beforeMount() {
+  const uniPage = this.$page
+  console.log('wzf--------beforeMount dialog uniPage', uniPage)
+},
+  // mounted(){
+  //   console.log('wzf--------dialog instance', this)
+  //   uni.closeDialogPage({
+  //     dialogPage: this.$page,
+  //     success: function () {
+  //       console.log('wzf--------dialog closeDialogPage')
+  //     },
+  //     fail: function () {
+  //       console.log('wzf--------dialog closeDialogPage fail')
+  //     }
+  //   })
+  // }
+}
+</script> -->
+
+
+<!-- <script lang="uts">
 export default {
   data() {
     return {
       title: 'this is dialog page'
     }
   },
+  onLoad(){
+    console.log('wzf--------dialog onLoad', this.$page)
+  },
   onShow(){
-    console.log('wzf--------dialog onShow')
+    console.log('wzf--------dialog onShow', this.$page)
   },
   onReady(){
-    console.log('wzf--------dialog onReady')
+    console.log('wzf--------dialog onReady', this.$page)
   },
   onHide(){
     console.log('wzf--------dialog onHide')
@@ -38,10 +104,18 @@ export default {
     },
     back(){
       uni.navigateBack()
+    },
+    getPages(){
+      const pages = getCurrentPages()
+      console.log('wzf pages', pages)
+      const page = pages[pages.length - 1]
+      console.log('wzf page', page)
+      const dialogPages = page.getDialogPages()
+      console.log('wzf dialogPages', dialogPages)
     }
   }
 }
-</script>
+</script> -->
 
 <style>
 .dialog-container {

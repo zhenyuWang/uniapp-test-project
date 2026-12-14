@@ -1,0 +1,36 @@
+<template>
+	<view>
+		<image class="logo" src="/static/logo.png" @click="toggleTheme"></image>
+		<text class="title">{{title}}</text>
+		<text>theme: {{theme}}</text>
+	</view>
+</template>
+
+<script setup>
+	const title = ref('Hello')
+	const theme = ref('light')
+	const toggleTheme = () => {
+		// #ifdef APP
+		theme.value = theme.value == 'light' ? 'dark' : 'light'
+		uni.setAppTheme({
+			theme: theme.value
+		})
+		// #endif
+	}
+</script>
+
+<style>
+	/* page { background-color: transparent; } */
+	/* page { background-color: #09c; } */
+	.logo {
+		height: 100px;
+		width: 100px;
+		margin: 100px auto 25px auto;
+	}
+
+	.title {
+		font-size: 18px;
+		color: #8f8f94;
+		text-align: center;
+	}
+</style>

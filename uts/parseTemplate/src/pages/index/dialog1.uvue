@@ -1,0 +1,123 @@
+<template>
+	<view class="dialog-container">
+		<view class="dialog-content">
+			<!-- <text>{{ title}}</text> -->
+			<button @click="close">close</button>
+			<!-- <text>title: {{ title }}</text> -->
+			<button @click="goAbout">goAbout</button>
+			<!--  <button @click="goSetting">goSetting</button>
+      <button @click="back">back</button>
+      <button @click="getPages">get pages</button> -->
+		</view>
+	</view>
+</template>
+
+<!-- <script setup>
+const currentInstance = getCurrentInstance()
+const uniPage = currentInstance?.proxy?.$page
+// console.log('wzf-------- setup start dialog uniPage', uniPage)
+// console.log('wzf-------- setup start dialog uniPage.route', uniPage?.route)
+// const pageBody = uniPage?.pageBody;
+// console.log('wzf--------dialog pageBody', pageBody)
+
+function close() {
+  // console.log('wzf--------dialog close start')
+  uni.closeDialogPage({
+    dialogPage: uniPage,
+    success: function () {
+      console.log('wzf--------dialog closeDialogPage success')
+    },
+    fail: function () {
+      console.log('wzf--------dialog closeDialogPage fail')
+    }
+  })
+}
+</script> -->
+<!-- <script setup>
+onMounted(() => {
+  const instance = getCurrentInstance()
+  console.log('wzf--------dialog instance', instance)
+  setTimeout(() => {
+    uni.closeDialogPage({
+      dialogPage: instance!.proxy!.$page,
+      success: function () {
+        console.log('wzf--------dialog closeDialogPage')
+      },
+      fail: function () {
+        console.log('wzf--------dialog closeDialogPage fail')
+      }
+    })
+  }, 1000)
+})
+</script>
+
+<!-- <script>
+export default {
+beforeMount() {
+  const uniPage = this.$page
+  console.log('wzf--------beforeMount dialog uniPage', uniPage)
+},
+  // mounted(){
+  //   console.log('wzf--------dialog instance', this)
+  //   uni.closeDialogPage({
+  //     dialogPage: this.$page,
+  //     success: function () {
+  //       console.log('wzf--------dialog closeDialogPage')
+  //     },
+  //     fail: function () {
+  //       console.log('wzf--------dialog closeDialogPage fail')
+  //     }
+  //   })
+  // }
+}
+</script> -->
+
+<script lang="uts" setup>
+const currentInstance = getCurrentInstance()
+const uniPage = currentInstance!.proxy!.$page
+// uniPage.setPageStyle({
+//   navigationBarTextStyle: 'white',
+// })
+
+onPageShow(() => {
+  console.log('wzf--------dialog onPageShow')
+})
+onPageHide(() => {
+  console.log('wzf--------dialog onPageHide')
+})
+
+function close() {
+  // console.log('wzf--------dialog close start')
+  uni.closeDialogPage({
+    dialogPage: uniPage,
+    success: function () {
+      console.log('wzf--------dialog closeDialogPage success')
+    },
+    fail: function () {
+      console.log('wzf--------dialog closeDialogPage fail')
+    }
+  })
+}
+function goAbout() {
+  uni.navigateTo({
+    url: '/pages/index/about',
+  })
+}
+</script>
+
+<style>
+.dialog-container {
+	width: 100%;
+	height: 100%;
+	background-color: rgba(0, 0, 0, 0.3);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+.dialog-content {
+	width: 80%;
+	height: 300px;
+	background-color: #fff;
+	border-radius: 6px;
+}
+</style>

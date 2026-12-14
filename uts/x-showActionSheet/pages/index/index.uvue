@@ -1,0 +1,101 @@
+<template>
+	<view>
+		<button @click="showActionSheet1">showActionSheet appTheme auto</button>
+		<button @click="showActionSheet2">showActionSheet appTheme dark</button>
+		<button @click="showActionSheet3">showActionSheet appTheme light</button>
+		<button @click="showActionSheetDouble">showActionSheet double</button>
+	</view>
+</template>
+
+<script>
+	export default {
+		data() {
+			return {
+				title: 'Hello'
+			}
+		},
+    onLoad(){
+      
+    },
+		methods: {
+      showActionSheet1(){
+        uni.setAppTheme({
+          theme: 'auto'
+        })
+        // const systemInfo = uni.getSystemInfoSync()
+        // console.log('theme info', systemInfo.osTheme, systemInfo.appTheme)
+        uni.showActionSheet({
+          itemList: ['A', 'B', 'C'],
+          cancelText: 'cancel',
+          // backgroundColor: '#00ff00',
+          complete: (res) => {
+            console.log('res:', res)
+          }
+        })
+        setTimeout(() => {
+					// uni.reLaunch({
+					// 	url: '/pages/index/about'
+					// })
+        //   const page = this.$page
+        //   console.log('page:', page)
+        //   const dialogPages = page.vm.$systemDialogPages.value
+        //   console.log('dialogPages:', dialogPages)
+        //   console.log('dialogPages.length:', dialogPages.length)
+        }, 2000)
+      },
+      showActionSheet2(){
+				// #ifdef APP
+        uni.setAppTheme({
+          theme: 'dark'
+        })
+				// #endif
+        // const systemInfo = uni.getSystemInfoSync()
+        // console.log('theme info', systemInfo.osTheme, systemInfo.appTheme)
+        uni.showActionSheet({
+					title: 'test title',
+          itemList: ['A', 'B', '2'],
+          cancelText: 'cancel',
+          // backgroundColor: '#00ff00',
+          complete: (res) => {
+            console.log('res:', res)
+          }
+        })
+				setTimeout(() => {
+					uni.hideActionSheet()
+				}, 3000)
+      },
+      showActionSheet3(){
+        uni.setAppTheme({
+          theme: 'light'
+        })
+        // const systemInfo = uni.getSystemInfoSync()
+        // console.log('theme info', systemInfo.osTheme, systemInfo.appTheme)
+        uni.showActionSheet({
+					title: 'title',
+          itemList: ['A', 'B', 'C'],
+          cancelText: 'cancel',
+          // backgroundColor: '#00ff00',
+          complete: (res) => {
+            console.log('res:', res)
+          }
+        })
+      },
+      showActionSheetDouble(){
+        uni.showActionSheet({
+          itemList: ['A', 'B', 'C'],
+          complete: (res) => {
+            console.log('res:', res)
+          }
+        })
+        // setTimeout(() => {
+          uni.showActionSheet({
+            itemList: ['1', '2', '3'],
+            complete: (res) => {
+              console.log('res:', res)
+            }
+          })
+        // }, 0)
+      }
+		}
+	}
+</script>

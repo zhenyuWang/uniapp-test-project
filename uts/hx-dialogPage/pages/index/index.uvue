@@ -1,88 +1,149 @@
 <template>
   <view>
-    <text>{{title}}</text>
+		<text>index page</text>
+		<!-- <text id="title">{{title}}</text>
     <button @click="goAbout">goAbout</button>
-    <button @click="goSetting">goSetting</button>
+    <button @click="goSetting">goSetting</button> -->
     <button @click="openDialogPage1">openDialogPage1 disableEscBack true</button>
-    <button @click="triggerGlobalFn">trigger global fn</button>
+<!--    <button @click="triggerGlobalFn">trigger global fn</button>
+    <button @click="doubleOpenDialogPage">double open dialogPage</button>
+    <button @click="closeLastDialogPage">closeLastDialogPage</button> -->
   </view>
 </template>
 
-<script lang="uts">
-  export default {
-    data() {
-      return {
-        title: 'index1234',
-        myUrl: 'setting/index'
-      }
-    },
-    onLoad() {
-      console.log('wzf--------index onLoad')
-    },
-    onShow() {
-      console.log('wzf--------index onShow')
-    },
-    onReady() {
-      console.log('wzf--------index onReady')
-    },
-    onHide() {
-      console.log('wzf--------index onHide')
-    },
-    methods: {
-      goAbout() {
-        uni.switchTab({
-        // uni.navigateTo({
-          url: '/pages/about/index?from=index',
-          success(res) {
-            console.log('goAbout success', res)
-          },
-          fail(res) {
-            console.log('goAbout fail', res)
-          },
-          complete(res) {
-            console.log('goAbout complete', res)
-          }
-        })
-      },
-      goSetting() {
-        uni.navigateTo({
-          // url: '/pages/setting/index',
-          url: '/pages/' + this.myUrl,
-          animationType: 'slide-in-bottom',
-          success(res) {
-            console.log('navigateTo setting success', res)
-          }
-        })
-      },
-      openDialogPage1() {
-        const dialogPage1 = uni.openDialogPage({
-          url: '/pages/dialog1/index?from=index',
-          disableEscBack: true,
-          success(res) {
-            console.log('openDialogPage1 success', res)
-            setTimeout(() => {
-              const dialog1 = uni.getElementById('dialog1')
-              console.log('uni.getElementById dialog1', dialog1);
+<script lang="uts" setup>
+	const currentInstance = getCurrentInstance()
+	const uniPage = currentInstance?.proxy?.$page
+	console.log('wzf-------- setup start index uniPage', uniPage)
+	const pageBody = uniPage?.pageBody;
+	console.log('wzf--------dialog pageBody', pageBody)
+	
+	function openDialogPage1() {
+		uni.openDialogPage({
+			url: '/pages/dialog1/index?from=index',
+		})
+	}
+  // export default {
+  //   data() {
+  //     return {
+  //       title: 'index1234',
+  //       myUrl: 'setting/index'
+  //     }
+  //   },
+  //   // onLoad() {
+  //   //   console.log('wzf--------index onLoad')
+  //   // },
+  //   onShow() {
+  //     console.log('wzf--------index onShow')
+  //   },
+  //   // onReady() {
+  //   //   console.log('wzf--------index onReady')
+  //   //   const title = this.$page.getElementById('title')
+  //   //   console.log('wzf title in index onReady', title)
+  //   // },
+  //   onHide() {
+  //     console.log('wzf--------index onHide')
+  //   },
+  //   // beforeCreate() {
+  //   //   console.log('wzf--------index beforeCreate')
+  //   // },
+  //   // created() {
+  //   //   console.log('wzf--------index created')
+  //   // },
+  //   // beforeMount() {
+  //   //   console.log('wzf--------index beforeMount')
+  //   // },
+  //   // mounted() {
+  //   //   console.log('wzf--------index mounted')
+  //   // },
+  //   // beforeUnmount() {
+  //   //   console.log('wzf--------index beforeUnmount')
+  //   // },
+  //   // unmounted() {
+  //   //   console.log('wzf--------index unmounted')
+  //   // },
+  //   methods: {
+  //     goAbout() {
+  //       uni.switchTab({
+  //       // uni.navigateTo({
+  //         url: '/pages/about/index?from=index',
+  //         success(res) {
+  //           console.log('goAbout success', res)
+  //         },
+  //         fail(res) {
+  //           console.log('goAbout fail', res)
+  //         },
+  //         complete(res) {
+  //           console.log('goAbout complete', res)
+  //         }
+  //       })
+  //       // setTimeout(() => {
+  //       //   const title = this.$page?.getElementById('title')
+  //       //   console.log('wzf title in index goAbout', title)
+  //       // }, 1000)
+  //     },
+  //     goSetting() {
+  //       // uni.reLaunch({
+  //       uni.navigateTo({
+  //         // url: '/pages/setting/index',
+  //         url: '/pages/' + this.myUrl,
+  //         // animationType: 'slide-in-bottom',
+  //         success(res) {
+  //           console.log('navigateTo setting success', res)
+  //         }
+  //       })
+  //     },
+  //     openDialogPage1() {
+  //       const dialogPage1 = uni.openDialogPage({
+  //         url: '/pages/dialog1/index?from=index',
+  //         animationDuration: 1000,
+  //         animationType: 'slide-in-bottom',
+  //         disableEscBack: true,
+		// 			// triggerParentHide: true,
+  //         // success(res) {
+  //         //   console.log('openDialogPage1 success', res)
+  //         //   // setTimeout(() => {
+  //         //   //   const dialog1 = uni.getElementById('dialog1')
+  //         //   //   console.log('uni.getElementById dialog1', dialog1);
 
-              const dialog1Title = uni.getElementById('dialog1-title')
-              console.log('uni.getElementById dialog1Title', dialog1Title);
-            }, 2000)
-          },
-          fail(res) {
-            console.log('openDialogPage1 fail', res)
-          },
-          complete(res) {
-            console.log('openDialogPage1 complete', res)
-          }
-        })
-        console.log('dialogPage1', dialogPage1)
-      },
-      triggerGlobalFn() {
-        const app = getApp()
-        console.log('app', app)
-        app.vm!.globalFn()
-      }
-    }
-
-  }
+  //         //   //   const dialog1Title = uni.getElementById('dialog1-title')
+  //         //   //   console.log('uni.getElementById dialog1Title', dialog1Title);
+  //         //   // }, 2000)
+  //         // },
+  //         // fail(res) {
+  //         //   console.log('openDialogPage1 fail', res)
+  //         // },
+  //         // complete(res) {
+  //         //   console.log('openDialogPage1 complete', res)
+  //         // }
+  //       })
+  //       // console.log('dialogPage1', dialogPage1)
+  //     },
+  //     doubleOpenDialogPage(){
+  //       uni.openDialogPage({
+  //         url: '/pages/dialog1/index?from=index',
+  //         triggerParentHide: true
+  //       })
+  //       // setTimeout(() => {
+  //         uni.openDialogPage({
+  //           url: '/pages/dialog2/index?from=index',
+  //           triggerParentHide: true
+  //         })
+  //       // }, 1000)
+        
+  //       // setTimeout(() => {
+  //       //   this.closeLastDialogPage()
+  //       // }, 2000)
+  //     },
+  //     closeLastDialogPage(){
+  //       const dialogPages = this.$page.getDialogPages()
+  //       uni.closeDialogPage({dialogPage: dialogPages[dialogPages.length-1]})
+  //     },
+  //     triggerGlobalFn() {
+  //       const app = getApp()
+  //       console.log('app', app)
+  //       app.vm!.globalFn()
+  //     }
+  //   }
+  // }
 </script>

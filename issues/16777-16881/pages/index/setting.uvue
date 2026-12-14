@@ -1,0 +1,97 @@
+<template>
+	<view class="p-10">
+		<text class="text setting-title">{{title}}</text>
+		<text class="text setting-from">{{from}}</text>
+		<text class="text setting-number">{{number}}</text>
+		<text class="text setting-boolean">{{boolean}}</text>
+		<text class="text setting-object">{{JSON.stringify(object)}}</text>
+		<text class="text setting-array">{{JSON.stringify(array)}}</text>
+	</view>
+</template>
+
+<script setup>
+	type Props = any | null
+	defineProps({
+		from: {
+			type: String,
+			default: 'bbb'
+		},
+		number: {
+			type: Number,
+			default: 1,
+			validator(value: number, props: Props) {
+				console.log('setting props in number', props)
+				return value > 0
+			}
+		},
+		boolean: {
+			type: Boolean,
+			required: true,
+		},
+		object: {
+			type: UTSJSONObject,
+			default: () => {
+				return {
+					a: 'a',
+					b: 'b'
+				}
+			}
+		},
+		array: {
+			type: Array as PropType<string[]>,
+			default: () => {
+				return ['a','b','c']
+			}
+		}
+	})
+	
+	onBeforeMount(() => {
+	  console.log('setting onBeforeMount')
+	})
+	
+	onMounted(() => {
+	  console.log('setting mounted')
+	})
+	
+	onBeforeUpdate(() => {
+	  console.log('setting beforeUpdate')
+	})
+	
+	onUpdated(() => {
+	  console.log('setting updated')
+	})
+	
+	onBeforeUnmount(() => {
+	  console.log('setting beforeUnmount')
+	})
+	
+	onUnmounted(() => {
+	  console.log('setting unmounted')
+	})
+	// 组合式 API 且作为组件使用时会触发页面生命周期, 但监听到的是作为组件时所在页面的，而非它自身的
+	onLoad((options: OnLoadOptions) => {
+		console.log('setting onLoad options', options)
+	})
+	onPageShow(() => {
+		console.log('setting onPageShow')
+	})
+	onReady(() => {
+		console.log('setting onReady')
+	})
+	onHide(() => {
+		console.log('setting onHide')
+	})
+	onUnload(() => {
+		console.log('setting onUnload')
+	})
+	
+	const title = ref('setting')
+</script>
+
+<style>
+	.text {
+		font-size: 18px;
+		color: #8f8f94;
+    text-align: center;
+	}
+</style>

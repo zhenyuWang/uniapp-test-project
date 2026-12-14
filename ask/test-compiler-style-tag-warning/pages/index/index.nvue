@@ -1,0 +1,18 @@
+<template>
+	<view class="content">
+		123
+	</view>
+</template>
+
+<style lang="scss">
+	.image {
+		width: 750rpx;
+	}
+  ::v-deep .image img {
+  	-webkit-user-drag: none;
+  	-khtml-user-drag: none;
+  	-moz-user-drag: none;
+  	-o-user-drag: none;
+  	user-drag: none;
+  }
+</style>

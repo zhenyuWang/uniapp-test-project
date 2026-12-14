@@ -1,107 +1,20 @@
 <template>
 	<view>
-		<!-- <text>1111</text>
-		<keep-alive>
-			<component :is="aliveComp" />
-		</keep-alive>
-		<button @click="changeAliveComp">changeAliveComp</button>
-		<button @click="goAbout">goAbout</button>
-		<button @click="testGetApp">testGetApp</button>
-		<button @click="testEventBusId">testEventBusId</button>
-		<button @click="testPageStyle">test page $set & getPageStyle</button>
-		<button @click="">test page $set & getPageStyle</button> -->
-		<button @click="toggleVisible">toggleVisible</button>
-		<text v-show="visible" class="my-box">{{ visible }}</text>
+		<text>index page</text>
+		<text class="common" style="font-family: AlimamaDaoLiTiOTF">font-family: 阿里妈妈刀隶体-otf</text>
+		<text class="common" style="font-family: AlimamaDaoLiTiOTF;font-weight: bold;font-style: italic;">font-family: 阿里妈妈刀隶体-otf（粗斜体）</text>
 	</view>
 </template>
 
-<script lang="uts">
-import Bar from '@/components/Bar/Bar.vue'
-
-  export default {
-    data(){
-      return {
-        aliveComp: Bar,
-        visible: false
-      }
-    },
-    onLoad(){
-      console.log('wzf---index onLoad');
-    },
-    onShow(){
-      console.log('wzf---index onShow');
-    },
-    onReady(){
-      console.log('wzf---index onReady');
-    },
-    methods: {
-      toggleVisible(){
-        this.visible = !this.visible
-        uni.$on('test1', () => {
-          console.log('uni.$on test1')
-        })
-        uni.$on('test2', (num: number, str: string) => {
-          console.log('uni.$on test2', num, str)
-        })
-        setTimeout(() => {
-        uni.$emit('test1')
-        uni.$emit('test2', 100, 'my str')
-        }, 1000)
-      },
-      changeAliveComp(){
-        this.aliveComp = this.aliveComp == null ? Bar : null
-      },
-      goAbout(){
-        uni.navigateTo({url: '/pages/about/index?from=index'})
-      },
-      testGetApp(){
-        const app = getApp()
-        console.log('app in index getApp', app.globalData)
-        console.log('app in index getApp', app.$vm)
-        console.log('app in index getApp', app.vm)
-        console.log('app in index getApp', app.vm!.fn())
-      },
-      testEventBusId(){
-        const fn1 = (args : any | null) => {
-          console.log('fn1', args)
-        }
-
-        const id1 = uni.$on('test-id', fn1)
-        console.log('test-id id1', id1)
-        uni.$emit('test-id', '触发 test-id fn1')
-        uni.$off('test-id', id1)
-        uni.$emit('test-id', '触发 test-id fn1')
-
-        const id2 = uni.$once('test-id', fn1)
-        console.log('test-id id2', id2)
-        uni.$emit('test-id', '触发 test-id fn1')
-        uni.$emit('test-id', '触发 test-id fn1')
-      },
-      testPageStyle(){
-        const pages = getCurrentPages()
-        const currentPage = pages[pages.length-1]
-        let currentStyle = currentPage.$getPageStyle()
-        console.log('wzf -------- currentStyle1', currentStyle)
-        currentPage.$setPageStyle({
-          enablePullDownRefresh: true
-        })
-        currentStyle = currentPage.$getPageStyle()
-        console.log('wzf -------- currentStyle2', currentStyle)
-        currentPage.$setPageStyle({
-          enablePullDownRefresh: false
-        })
-        currentStyle = currentPage.$getPageStyle()
-        console.log('wzf -------- currentStyle3', currentStyle)
-      }
-    }
-  }
+<script setup>
+	onResize(() => {
+		console.log('wzf page onResize ------')
+	})
 </script>
 
 <style>
-.my-box {
-	display: flex;
-	width: 100px;
-	height: 100px;
-	background-color: gold;
+@font-face {
+	font-family: AlimamaDaoLiTiOTF;
+	src: url('/static/font/AlimamaDaoLiTi.otf');
 }
 </style>

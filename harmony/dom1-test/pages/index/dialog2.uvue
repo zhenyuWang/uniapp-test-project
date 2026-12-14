@@ -1,0 +1,53 @@
+<template>
+  <view class="uni-modal_dialog__mask">
+    <button id="btn" @click="test">test</button>
+  </view>
+</template>
+
+<script setup lang='ts'>
+	const instance = getCurrentInstance()?.proxy
+  const showAnim = ref(false)
+	
+	const test = () => {
+		// console.log('instance ----------', instance)
+		// const page = instance?.$page
+		// console.log('page ----------', page)
+		// const btn = page?.getElementById('btn')
+		// console.log('btn ----------', btn)
+		// setTimeout(() => {
+			// uni.showActionSheet({
+			// 	itemList: ['a','b','c']
+			// })
+			uni.navigateTo({
+				url: '/pages/index/about'
+			})
+		// },1000)
+	}
+	
+	onPageShow(() => {
+		console.log('dialog 2 onPageShow')
+	})
+	
+	onReady(() => {
+	  // setTimeout(() => {
+	  //   showAnim.value = true
+	  // }, 10)
+		console.log('dialog 2 onReady')
+	})
+	onPageHide(() => {
+		console.log('dialog 2 onPageHide')
+	})
+</script>
+
+<style>
+	.uni-modal_dialog__mask {
+		display: flex;
+		height: 100%;
+		width: 100%;
+		justify-content: center;
+		/* 水平居中 */
+		align-items: center;
+		/* 垂直居中 */
+		background-color: rgba(0, 0, 0, 0.5);
+	}
+</style>

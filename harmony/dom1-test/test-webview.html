@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>test webview</title>
+</head>
+<body>
+	<div>test webview</div>
+	<div id="text"></div>
+	<div id="init-runtime-automator-options"></div>
+</body>
+<script>
+	console.log('test webview start');
+	window.onload = function() {
+		console.log('window.onLoad start');
+		var textElement = document.getElementById('text');
+		textElement.textContent = 'WebView loaded successfully!';
+	};
+	window.initRuntimeAutomator = (options) => {
+		console.log('initRuntimeAutomator called with options:', options);
+		const optionsElement = document.getElementById('init-runtime-automator-options');
+		optionsElement.textContent = 'Received options: ' + JSON.stringify(options);
+	}
+</script>
+</html>

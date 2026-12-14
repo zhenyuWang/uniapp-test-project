@@ -1,0 +1,28 @@
+<template>
+	<text class="uni-my-input" :class="inputClass">123123</text>
+	<input class="uni-my-input" :value="value" :class="inputClass" />
+	<input :value="value" :class="inputClass" />
+</template>
+
+<script setup lang="ts">
+	defineOptions({
+		externalClasses: ['input-class']
+	})
+
+	type Props = {
+		value : string.ClassString,
+		inputClass ?: string.ClassString,
+	}
+
+	const props = withDefaults(defineProps<Props>(), {
+		value: '',
+		inputClass: '',
+	})
+</script>
+
+<style>
+	.uni-my-input {
+		background-color: #f5f5f5;
+		color: #333;
+	}
+</style>

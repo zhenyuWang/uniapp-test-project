@@ -1,0 +1,38 @@
+// 子组件
+<template>
+	<sticky-header>
+		<scroll-view style="background-color: #f5f5f5; flex-direction: row;" direction="horizontal" show-scrollbar="false">
+			<view style="align-self: flex-start; flex-direction: row;">
+				<text ref="swipertab" style="padding-right: 20px;height: 30px;" v-for="index in 5" @click="clickTH(index)">
+					DAAA{{index}}
+				</text>
+			</view>
+		</scroll-view>
+	</sticky-header>
+	<list-item>
+		<swiper :current-item-id="currentItemId">
+			<swiper-item v-for="i in 5" :item-id="'itemid'+i">
+				<view v-for="index in 10" :key="index">
+					<text style="height: 80px;">{{i}}===>{{index}}</text>
+				</view>
+			</swiper-item>
+		</swiper>
+	</list-item>
+</template>
+
+<script>
+	export default {
+		name: "stick-item",
+		data() {
+			return {
+				currentItemId: "itemid0"
+			}
+		},
+		methods: {
+			clickTH: function (index : number) {
+				console.log(index);
+				this.currentItemId = "itemid" + index
+			},
+		}
+	}
+</script>

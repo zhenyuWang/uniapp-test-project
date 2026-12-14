@@ -1,0 +1,35 @@
+{
+	"pages": [
+		{
+			"path": "pages/index/index",
+			"style": {
+				"navigationBarTitleText": "index"
+			}
+		},
+		{
+			"path": "pages/index/about",
+			"style": {
+				"navigationBarTitleText": "about"
+			}
+		},
+		{
+			"path": "pages/index/dialog1",
+			"style": {
+				"navigationBarTitleText": "dialog1"
+			}
+		},
+		{
+			"path": "pages/index/dialog2",
+			"style": {
+				"navigationBarTitleText": "dialog2"
+			}
+		}
+	],
+	"globalStyle": {
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "uni-app x",
+		"navigationBarBackgroundColor": "#F8F8F8",
+		"backgroundColor": "#F8F8F8"
+	},
+	"uniIdRouter": {}
+}

@@ -1,0 +1,70 @@
+<template>
+	<view class="wrapper">
+		<view class="mask"></view>
+		<view class="content">
+			<text>{{title}}</text>
+			<button @click="closeThis">close this</button>
+		</view>
+	</view>
+</template>
+
+<script>
+	export default {
+		data() {
+			return {
+				title: 'dialog 2'
+			}
+		},
+		onLoad(){
+			console.log('dialog 2 onLoad');
+		},
+		onShow(){
+			console.log('dialog 2 onShow');
+		},
+		onHide(){
+			console.log('dialog 2 onHide');
+		},
+		onUnload(){
+			console.log('dialog 2 onUnload');
+			const parentPage = this.$page.getParentPage()
+			const dialogPages = parentPage.getDialogPages()
+			console.log('dialogPages', dialogPages);
+			console.log('dialogPages[0]', dialogPages[0]);
+			console.log('dialogPages[1]', dialogPages[1]);
+		},
+		methods: {
+			closeThis(){
+				uni.closeDialogPage({
+					dialogPage: this.$page
+				})
+			}
+		}
+	}
+</script>
+
+<style>
+	.wrapper{
+		display: flex;
+		flex: 1;
+		align-items: center;
+		justify-content: center;
+		position: relative;
+	}
+	.mask{
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		background-color: rgba(0, 0, 0, 0.5);
+		z-index: 1;
+	}
+	.content{
+		width: 80%;
+		padding: 20px;
+		position: relative;
+		z-index: 2;
+		background-color: white;
+		border-radius: 6px;
+	}
+</style>

@@ -1,0 +1,63 @@
+<template>
+    <view @click="test" class="view">view</view>
+    <image style="height: 300px;" :src="src"></image>
+</template>
+
+<script>
+  export default {
+    data(){
+      return {
+        listNum: 20,
+        src:'/static/logo.png'
+      }
+    },
+    methods: {
+      test(){
+        const self = this
+        this.$viewToTempFilePath({
+          id: 'my-scroll',
+          offsetX: "0",
+          offsetY: "0",
+          wholeContent: true,
+          overwrite: true,
+					path: 'screenshot',
+          success: (res: any) => {
+           console.log('wzf success:', res)
+           self.src = res.tempFilePath
+           const fileManager = uni.getFileSystemManager()
+           fileManager.readFile({
+             encoding: 'base64',
+             filePath: res.tempFilePath,
+             success: (readFileRes) => {
+               console.log('wzf readFile success')
+							 fileManager.writeFileSync(
+								 res.tempFilePath.replace(
+									 "screenshot.png",
+									 "base64.txt"
+								 ),
+								 readFileRes.data,
+								 "utf-8"
+							 );
+             },
+             fail: (error) => {
+               console.log('wzf readFile fail', error)
+             },
+           } as ReadFileOptions)
+          },
+          fail: (err: any) => {
+           console.log('wzf fail:', err)
+          }
+        })
+      }
+    }
+  }
+</script>
+
+<style>
+  .view{
+    height: 100px;
+    background-color: aquamarine;
+    border-radius: 6px;
+    margin:  10px;
+  }
+</style>

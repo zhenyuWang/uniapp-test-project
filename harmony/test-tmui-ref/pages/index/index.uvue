@@ -1,0 +1,21 @@
+<template>
+	<view class="box">
+		<view><text>index page</text></view>
+		<button @click="test">test</button>
+	</view>
+</template>
+
+<script setup>
+	const test = () => {
+		uni.navigateTo({
+			url: '/pages/index/tmui-ref'
+		})
+	}
+</script>
+
+<style>
+	.box {
+		padding: 10px;
+	}
+	
+</style>

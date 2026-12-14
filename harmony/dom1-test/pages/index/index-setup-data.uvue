@@ -1,0 +1,35 @@
+<template>
+	<view>
+		<text>index page</text>
+		<text>dataInfo.name: {{dataInfo.name}}</text>
+		<text>dataInfo.age: {{dataInfo.age}}</text>
+		<button @click="test">test</button>
+	</view>
+</template>
+
+<script setup>
+	type TestData = {
+		name: string
+		age: number
+	}
+	const dataInfo = reactive<TestData>({
+		name: 'test name',
+		age: 10
+	})
+	
+	const test = () => {
+		const pages = getCurrentPages()
+		const page = pages[0]
+		const exposed = page.vm!.$.exposed
+		console.log('exposed', exposed);
+		(exposed['dataInfo'] as UTSObject)['name'] = 'new name'
+	}
+	
+	defineExpose({
+		dataInfo
+	})
+</script>
+
+<style>
+	
+</style>

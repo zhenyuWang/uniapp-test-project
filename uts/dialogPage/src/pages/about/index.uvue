@@ -13,6 +13,12 @@ export default {
       title: 'this is about page'
     }
   },
+  onLoad(){
+     uni.openDialogPage({url: '/pages/dialog2/index?test=111', animationType: 'slide-in-bottom'})!
+     console.log('wzf about onLoad')
+     const pages = getCurrentPages()
+      console.log('wzf about onLoad pages.length', pages.length)
+  },
   methods: {
     openDialogPage1ToHomePage() {
       const pages = getCurrentPages()

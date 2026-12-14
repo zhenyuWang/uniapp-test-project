@@ -1,0 +1,38 @@
+<template>
+	<view>
+		<text>home page</text>
+		<text>obj.str: {{obj.str}}</text>
+		<text>obj.num: {{obj.num}}</text>
+		<text>obj.arr: {{obj.arr.join(', ')}}</text>
+		<text>num: {{num}}</text>
+		<text>str: {{str}}</text>
+		<text>arr: {{arr.join(', ')}}</text>
+		<button @click="test">test</button>
+	</view>
+</template>
+<script setup>
+type Obj = {
+	str: string,
+	num: number,
+	arr: number[]
+}
+const obj = reactive<Obj>({
+	str: 'obj str',
+	num: 0,
+	arr: [1, 2, 3]
+})
+const num = ref(1)
+const str = ref('str')
+const arr = ref < number[] > ([1, 2, 3])
+
+const test = () => {
+	console.log('test-------------')
+	obj.str = 'new obj str'
+	obj.num = 1
+	obj.arr = [4, 5, 6]
+
+	num.value = 2
+	str.value = 'new str'
+	arr.value = [4, 5, 6]
+}
+</script>

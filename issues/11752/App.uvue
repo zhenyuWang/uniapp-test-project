@@ -1,0 +1,22 @@
+<script lang="uts">
+	export default {
+		onLaunch: function () {
+			console.log('App Launch')
+		},
+		onShow: function () {
+			console.log('App Show')
+		},
+		onHide: function () {
+			console.log('App Hide')
+		}
+	}
+</script>
+
+<style>
+  .p-10{
+    padding: 10px;
+  }
+  .mt-10{
+    margin-top: 10px;
+  }
+</style>

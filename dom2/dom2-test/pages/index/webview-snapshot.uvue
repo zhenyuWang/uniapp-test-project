@@ -1,0 +1,38 @@
+<template>
+	<web-view id="webview" style="flex: 1;" :webview-styles="webviewStyles" :src="src" />
+</template>
+
+<script setup lang='uts'>
+	const instance = getCurrentInstance() !.proxy!
+
+	const src = ref('http://test.dcloud.io/unix_h5_build/98_dev_hello-uni-app-x/#/pages/CSS/transform/rotate')
+	const webviewStyles = ref({
+		progress: false
+	})
+	const safeAreaTop = ref(0)
+
+	onReady(() => {
+		const windowInfo = uni.getWindowInfo()
+		safeAreaTop.value = windowInfo.safeAreaInsets.top
+		setTimeout(() => {
+			snapShot()
+		}, 2000)
+	})
+
+	const snapShot = () => {
+		// 调用截图
+		(instance as Page).$viewToTempFilePath({
+			id: 'webview',
+			offsetY: `${safeAreaTop.value + 44}`,
+			overwrite: true,
+			wholeContent: true,
+			success: (res) => {
+				console.log('$viewToTempFilePath success', res.tempFilePath)
+			},
+			fail: (err) => {
+				console.log('$viewToTempFilePath fail', err.errMsg)
+			}
+		})
+	}
+	
+</script>

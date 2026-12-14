@@ -1,0 +1,18 @@
+<script lang="uts">
+	export default {
+		onLaunch: function () {
+			console.log('App Launch')
+		},
+		onShow: function () {
+			console.log('App Show')
+		},
+		onHide: function () {
+			console.log('App Hide')
+		},
+    methods: {
+      test(){
+        console.log('test fn in App.uvue')
+      }
+    }
+	}
+</script>

@@ -1,0 +1,20 @@
+import App from './App.uvue'
+
+class Tool {
+  name: string
+  constructor() {
+    this.name = 'test name'
+  }
+  computedName(): string {
+    return `${this.name} from getName`
+  }
+}
+
+import { createSSRApp } from 'vue'
+export function createApp() {
+	const app = createSSRApp(App)
+  app.config.globalProperties.$tool = new Tool()
+	return {
+		app
+	}
+}

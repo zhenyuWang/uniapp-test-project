@@ -1,0 +1,64 @@
+<template>
+  <view>
+    <text class="title">{{title}}</text>
+    <text id="desc" style="color: red;">this is desc</text>
+    <button @click="screenshot">screenshot</button>
+    <view class="box">
+      <image :src="src"></image>
+    </view>
+  </view>
+</template>
+
+<script>
+  export default {
+    data() {
+      return {
+        title: 'Hello',
+        src: ''
+      }
+    },
+    onReady(){
+      console.log('onReady')
+    },
+    methods: {
+      screenshot(){
+        // const page = this.$page
+        // const self = this
+        // page.vm.$viewToTempFilePath({
+        //   overwrite: true,
+        //   success: (res : any) => {
+        //     const fileManager = uni.getFileSystemManager();
+        //     fileManager.readFile({
+        //       encoding: "base64",
+        //       filePath: res.tempFilePath,
+        //       success(readFileRes : any) {
+        //         console.log('wzf readFile success', readFileRes)
+        //         self.src = 'data:image/jpeg;base64,' + readFileRes.data
+        //       },
+        //       fail(err : any) {
+        //         console.log('wzf readFile err', err)
+        //       },
+        //     });
+        //   },
+        //   fail: (err : any) => {
+        //     console.log('wzf viewToTempFilePath err', err)
+        //   },
+        // })
+      }
+    }
+  }
+</script>
+
+<style>
+  .title {
+    font-size: 18px;
+    color: #8f8f94;
+    text-align: center;
+  }
+  .box{
+    width: 200px;
+    height: 400px;
+    background-color: green;
+    border: 1px solid red;
+  }
+</style>

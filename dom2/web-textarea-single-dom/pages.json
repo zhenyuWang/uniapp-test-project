@@ -1,0 +1,29 @@
+{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "textarea 单节点测试"
+      }
+    },
+    {
+      "path": "pages/auto-focus/auto-focus",
+      "style": {
+        "navigationBarTitleText": "textarea auto-focus 测试"
+      }
+    },
+    {
+      "path": "pages/batch/batch",
+      "style": {
+        "navigationBarTitleText": "textarea 批量与滚动"
+      }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "uni-app x",
+    "navigationBarBackgroundColor": "#F8F8F8",
+    "backgroundColor": "#F8F8F8"
+  },
+  "uniIdRouter": {}
+}

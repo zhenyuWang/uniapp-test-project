@@ -1,0 +1,92 @@
+<template>
+  <view class="box">
+    <swiper
+      class="swiper"
+      :autoplay="isAutoplay"
+      :circular="isLoop"
+      :duration="500"
+      :interval="1000"
+      :current="current"
+      :vertical="true"      
+      @transition="handleTransition"
+      @animationfinish="handleAnimationfinish"
+    >
+      <swiper-item class="swiper-item uni-bg-red" item-id="A">
+        <video ref="video" class="video-box" id="video-1"
+          src="https://web-ext-storage.dcloud.net.cn/uni-app-x/video/uts-5-16.mp4" poster="https://web-ext-storage.dcloud.net.cn/uni-app-x/dark-uni-uts-01.png" :autoplay="false" :show-progress="false"
+          :show-fullscreen-btn="false" :show-play-btn="false" :show-center-play-btn="false" :loop="true"
+          :http-cache="true"></video>
+      </swiper-item>
+      <swiper-item class="swiper-item uni-bg-green" item-id="B">
+        <view><text class="swiper-item-Text">B</text></view>
+      </swiper-item>
+      <swiper-item class="swiper-item uni-bg-blue" item-id="C">
+        <view><text class="swiper-item-Text">C</text></view>
+      </swiper-item>
+    </swiper>
+<!--    <button @click="toggleCurrent">toggleCurrent {{current}}</button>
+    <button @click="toggleLoop">toggleLoop {{isLoop}}</button>
+    <button @click="toggleAutoplay">toggleAutoplay {{isAutoplay}}</button> -->
+  </view>
+</template>
+
+<script>
+  export default {
+    data() {
+      return {
+        current: 0,
+        isAutoplay:  false,
+        isLoop: true
+      }
+    },
+    methods: {
+      toggleCurrent(){
+        this.current = this.current === 0 ? 2 : 0
+      },
+      toggleLoop() {
+        this.isLoop = !this.isLoop
+      },
+      toggleAutoplay() {
+        this.isAutoplay = !this.isAutoplay
+      },
+      handleTransition(){
+        console.log('wzf handleTransition')
+      },
+      handleAnimationfinish(){
+        console.log('wzf handleAnimationfinish')
+      }
+    }
+  }
+</script>
+
+<style>
+  .box{
+    flex: 1;
+  }
+  .swiper {
+    flex: 1;
+  }
+
+  .video-box {
+    width: 100%;
+    height: 100%;
+  }
+
+  .swiper-item-Text {
+    width: 100%;
+    text-align: center;
+    line-height: 150px;
+  }
+
+  .uni-bg-red {
+    background-color: red;
+  }
+
+  .uni-bg-green {
+    background-color: green;
+  }
+
+  .uni-bg-blue {
+    background-color: blue;
+  }
+</style>

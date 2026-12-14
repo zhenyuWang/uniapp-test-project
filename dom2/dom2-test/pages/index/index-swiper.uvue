@@ -1,0 +1,58 @@
+<template>
+  <view class="page" @touchstart="handlePageTouchstart" @touchmove="handlePageTouchmove">
+		<swiper class="swiper" indicator-dots>
+			<swiper-item>
+				<view class="item item1" @touchmove="handleItemTouchmove" @touchend="handleItemTouchend"></view>
+			</swiper-item>
+			<swiper-item>
+				<view class="item item2" @touchmove="handleItemTouchmove" @touchend="handleItemTouchend"></view>
+			</swiper-item>
+			<swiper-item>
+				<view class="item item3" @touchmove="handleItemTouchmove" @touchend="handleItemTouchend"></view>
+			</swiper-item>
+		</swiper>
+		<button @click="test">test</button>
+  </view>
+</template>
+
+<script setup lang="uts">
+	const handlePageTouchstart = (e: UniTouchEvent) => {
+		console.log('page touch start')
+	}
+	const handlePageTouchmove = (e: UniTouchEvent) => {
+		console.log('page touch move')
+	}
+	const handleItemTouchmove = (e: UniTouchEvent) => {
+		console.log('swiper item touch move')
+		// e.preventDefault()
+		// e.stopPropagation()
+	}
+	const handleItemTouchend = (e: UniTouchEvent) => {
+		console.log('swiper item touch end')
+		// e.preventDefault()
+		// e.stopPropagation()
+	}
+	const test = () => {
+		uni.navigateTo({
+			url:'/pages/index/about'
+		})
+	}
+</script>
+
+<style>
+	.swiper{
+		height: 150px;
+	}
+	.item{
+		height: 100%;
+	}
+	.item1{
+		background-color: red;
+	}
+	.item2{
+		background-color: green;
+	}
+	.item3{
+		background-color: blue;
+	}
+</style>

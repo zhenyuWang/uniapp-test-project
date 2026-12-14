@@ -1,0 +1,31 @@
+<template>
+	<view>
+		<text class="title">{{title}}</text>
+		<button @click="changePage">changePage</button>
+	</view>
+</template>
+
+<script>
+	export default {
+		data() {
+			return {
+				title: 'index'
+			}
+		},
+		methods: {
+			changePage(){
+				uni.navigateTo({
+					url: '/pages/about/about'
+				})
+			}
+		}
+	}
+</script>
+
+<style>
+	.title {
+		font-size: 18px;
+		color: #8f8f94;
+		text-align: center;
+	}
+</style>

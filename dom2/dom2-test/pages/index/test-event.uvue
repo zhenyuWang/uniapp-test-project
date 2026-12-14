@@ -1,0 +1,89 @@
+<template>
+	<view class="page">
+		<text>{{text1}}</text>
+		<text>{{text2}}</text>
+		<text ref="textRef1" class="button" @click="onclick1">button1</text>
+		<text ref="textRef2" class="button" @click="onclick2" @touchstart="ontouchstart" @touchmove="ontouchmove"
+			@touchcancel="ontouchcancel" @touchend="ontouchend">button2</text>
+	</view>
+</template>
+
+<script setup lang="uts">
+	const text1 = ref('text1')
+	const text2 = ref('text2')
+
+	const textRef1 = ref<UniTextElement | null>(null)
+	const textRef2 = ref<UniTextElement | null>(null)
+
+	function onclick1() {
+		text1.value = Date.now().toString()
+		const touches = [{
+			identifier: 1,
+			pageX: 101,
+			pageY: 101,
+			clientX: 101,
+			clientY: 101,
+			screenX: 101,
+			screenY: 101
+		}];
+
+		const changedTouches = [{
+			identifier: 1,
+			pageX: 101,
+			pageY: 101,
+			clientX: 101,
+			clientY: 101,
+			screenX: 101,
+			screenY: 101
+		}];
+
+		textRef2.value.dispatchEvent(new UniTouchEvent('touchstart', touches, changedTouches));
+		textRef2.value.dispatchEvent(new UniTouchEvent('touchmove', touches, changedTouches));
+		textRef2.value.dispatchEvent(new UniTouchEvent('touchcancel', touches, changedTouches));
+		textRef2.value.dispatchEvent(new UniTouchEvent('touchend', touches, changedTouches));
+	}
+
+	function onclick2() {
+		text2.value = Date.now().toString()
+	}
+
+	function ontouchstart(e : TouchEvent) {
+		console.log('ontouchstart.touches', JSON.stringify(e.touches));
+		console.log('ontouchstart.changedTouches', JSON.stringify(e.changedTouches));
+	}
+
+	function ontouchmove(e : TouchEvent) {
+		console.log('ontouchmove.touches', JSON.stringify(e.touches));
+		console.log('ontouchmove.changedTouches', JSON.stringify(e.changedTouches));
+	}
+
+	function ontouchcancel(e : TouchEvent) {
+		console.log('ontouchcancel.touches', JSON.stringify(e.touches));
+		console.log('ontouchcancel.changedTouches', JSON.stringify(e.changedTouches));
+	}
+
+	function ontouchend(e : TouchEvent) {
+		console.log('ontouchend.touches', JSON.stringify(e.touches));
+		console.log('ontouchend.changedTouches', JSON.stringify(e.changedTouches));
+	}
+</script>
+
+<style>
+	.page {
+		padding: 15px;
+	}
+
+	.button {
+		position: relative;
+		box-sizing: border-box;
+		border-radius: 5px;
+		overflow: hidden;
+		background-color: #007aff;
+		border-style: solid;
+		border-width: 0.5px;
+		border-color: rgba(0, 0, 0, 0.2);
+		color: #fff;
+		padding: 10px 5px;
+		margin-top: 15px;
+	}
+</style>

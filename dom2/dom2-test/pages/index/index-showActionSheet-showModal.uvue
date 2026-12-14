@@ -1,0 +1,55 @@
+<template>
+	<scroll-view style="flex:1">
+		<view class="page">
+			<button @click="toggleAppTheme">toggleAppTheme</button>
+			<button @click="setAppThemeAuto">setAppThemeAuto</button>
+			<button @click="showActionSheet">showActionSheet</button>
+			<button @click="showModal">showModal</button>
+		</view>
+	</scroll-view>
+</template>
+
+<script setup lang="uts">
+	const statusText = ref('waiting for update')
+	const buttonText = ref('disabled before nextTick')
+	const buttonDisabled = ref(true)
+	const updateCount = ref(0)
+	const statusStyle = ref('color: #222222;')
+	
+	const toggleAppTheme = () => {
+		const appInfo = uni.getAppBaseInfo()
+		const appTheme = appInfo.appTheme
+		console.log('wzf appTheme', appTheme)
+		uni.setAppTheme({
+			theme: appTheme == 'light' ? 'dark' : 'light',
+		})
+	}
+	
+	const setAppThemeAuto = () => {
+		uni.setAppTheme({
+			theme: 'auto',
+		})
+	}
+	
+	const showActionSheet = () => {
+		uni.showActionSheet({
+			itemList: ['a','b','c']
+		})
+	}
+	
+	const showModal = () => {
+		uni.showModal({
+			title: 'custom title',
+			content: 'my content'
+		})
+	}
+</script>
+
+<style>
+	.page {
+		height: 2300px;
+		display: flex;
+		flex-direction: column;
+		padding: 24px;
+	}
+</style>

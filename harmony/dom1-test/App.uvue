@@ -1,0 +1,121 @@
+<script setup lang="uts">
+	onLaunch((options) => {
+		console.log('App Launch')
+		// 	uni.showLoading({
+		// 		title: '测试App showLoading',
+		// 		mask: true,
+		// 		success: (res) => {
+		// 			console.log('show loading success', res);
+		// 		},
+		// 		fail: (err) => {
+		// 			console.log('show loading fail', err);
+		// 		}
+		// 	})
+		// 	setTimeout(() => {
+		// 		uni.hideLoading({
+		// 			success: (res) => {
+		// 				console.log('hide success', res);
+		// 			},
+		// 			fail: (err) => {
+		// 				console.log('hide fail', err);
+		// 			}
+		// 		})
+		// 	}, 1000)
+	})
+	onAppShow((options) => {
+		console.log('App Show')
+		// uni.showLoading({
+		// 	title: '测试App showLoading',
+		// 	mask: true,
+		// 	success: (res) => {
+		// 		console.log('show loading success', res);
+		// 	},
+		// 	fail: (err) => {
+		// 		console.log('show loading fail', err);
+		// 	}
+		// })
+		// // setTimeout(() => {
+		// setTimeout(() => {
+		// 	uni.hideLoading({
+		// 		success: (res) => {
+		// 			console.log('hide success', res);
+		// 		},
+		// 		fail: (err) => {
+		// 			console.log('hide fail', err);
+		// 		}
+		// 	})
+		// }, 1000)
+
+		// uni.showActionSheet({
+		// 	itemList: ['A', 'B', 'C'],
+		// })
+		// uni.openDialogPage({
+		// 	url: '/pages/index/dialog1',
+		// 	success(){
+		// 		console.log('open dialog success')
+		// 	}
+		// })
+		// }, 1)
+		// setTimeout(() => {
+		// 	uni.showLoading({
+		// 		title: '测试App showLoading',
+		// 		mask: true,
+		// 		success: (res) => {
+		// 			console.log('shou success', res);
+		// 		},
+		// 		fail: (err) => {
+		// 			console.log('shou fail', err);
+		// 		}
+		// 	})
+		// }, 100)
+		// uni.openDialogPage({
+		// 	// url: '/pages/index/dialog1',
+		// 	url: '/uni_modules/uni-loading/components/loading/loading',
+		// 	success(){
+		// 		console.log('open dialog success')
+		// 	}
+		// })
+		// setTimeout(() => {
+		// uni.closeDialogPage()
+		// uni.hideLoading({
+		// 	success: (res) => {
+		// 		console.log('hide success', res);
+		// 	},
+		// 	fail: (err) => {
+		// 		console.log('hide fail', err);
+		// 	}
+		// })
+		// }, 2000)
+	})
+	onAppHide(() => {
+		console.log('App Hide')
+	})
+	onError((err : any) => {
+		console.log('App Error', err)
+	})
+	onLastPageBackPress(() => {
+		console.log('App LastPageBackPress')
+		uni.exit()
+	})
+	onExit(() => {
+		console.log('App Exit')
+	})
+	const checkLaunchPath = () : boolean => {
+		console.log('checkLaunchPath')
+		return true
+	}
+	defineExpose({
+		checkLaunchPath,
+	})
+</script>
+
+<style>
+	/*每个页面公共css */
+	.uni-row {
+		flex-direction: row;
+	}
+
+	.uni-column {
+		flex-direction: column;
+	}
+</style>

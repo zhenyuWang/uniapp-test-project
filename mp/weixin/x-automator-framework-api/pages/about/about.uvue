@@ -1,5 +1,6 @@
 <template>
   <view class="page-container">
+    <button id="my-button" @click="test">my-button</button>
     <text class="title">{{title}}</text>
     <text v-for="item in list" :key="item" class="list-item-text">{{item}}</text>
   </view>
@@ -23,6 +24,9 @@
       },
       resetTitle() {
         this.title = this.defaultTitle
+      },
+      test(){
+        this.title = 'button clicked'
       }
     }
   }

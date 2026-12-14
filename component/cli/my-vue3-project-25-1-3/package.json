@@ -1,0 +1,30 @@
+{
+  "name": "uni-preset-vue",
+  "version": "0.0.0",
+  "scripts": {
+    "dev:custom": "uni -p",
+    "dev:h5": "uni",
+    "dev:h5:ssr": "uni --ssr",
+    "build:custom": "uni build -p",
+    "build:h5": "uni build",
+    "build:h5:ssr": "uni build --ssr"
+  },
+  "dependencies": {
+    "@dcloudio/uni-app": "3.0.0-alpha-4010320240415001",
+    "@dcloudio/uni-app-harmony": "3.0.0-alpha-4010320240415001",
+    "@dcloudio/uni-app-plus": "3.0.0-alpha-4010320240415001",
+    "@dcloudio/uni-components": "3.0.0-alpha-4010320240415001",
+    "@dcloudio/uni-h5": "3.0.0-alpha-4010320240415001",
+    "@dcloudio/uni-quickapp-webview": "3.0.0-alpha-4010320240415001",
+    "vue": "^3.4.21",
+    "vue-i18n": "^9.1.9"
+  },
+  "devDependencies": {
+    "@dcloudio/types": "^3.4.8",
+    "@dcloudio/uni-cli-shared": "3.0.0-alpha-4010320240415001",
+    "@dcloudio/uni-stacktracey": "3.0.0-alpha-4010320240415001",
+    "@dcloudio/vite-plugin-uni": "3.0.0-alpha-4010320240415001",
+    "@vue/runtime-core": "^3.4.21",
+    "vite": "5.2.8"
+  }
+}

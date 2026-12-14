@@ -1,0 +1,49 @@
+<script>
+  export default {
+    data() {
+      return {
+        defaultModel: '123',
+      }
+    }
+  }
+</script>
+
+<template>
+  <!-- #ifdef APP -->
+  <scroll-view style="flex: 1">
+  <!-- #endif -->
+    <view>
+      <view>
+        <view>cursor-spacing、placeholder-class、placeholder-style例子</view>
+      </view>
+      <view>
+        <textarea id="textarea-height-exception" class="textarea-instance" placeholder="底部textarea测试键盘遮挡"
+          placeholder-class="placeholder" placeholder-style="background-color:red" :cursor-spacing="300" />
+          <textarea id="textarea-height-exception" class="textarea-instance" placeholder="底部textarea测试键盘遮挡"
+            placeholder-class="placeholder" :cursor-spacing="300" />
+      </view>
+      <view>
+        <view>同时存在 v-model 和 value</view>
+      </view>
+      <view>
+        <textarea id="both-model-value" class="textarea-instance" v-model='defaultModel' value='456'></textarea>
+      </view>
+    </view>
+  <!-- #ifdef APP -->
+  </scroll-view>
+  <!-- #endif -->
+</template>
+
+<style>
+  .textarea-instance {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0%;
+    border: 1 solid #666;
+    margin: 10px;
+  }
+
+  .placeholder {
+    background-color: yellow;
+  }
+</style>

@@ -32,7 +32,7 @@ export default {
   },
   onReady() {
     const pages = getCurrentPages()
-    const pagesInfo = pages.map((page: Page): string => page.route)
+    const pagesInfo = pages.map((page: UniPage): string => page.route)
     console.log('wzf-------- pagesInfo in setting onReady', pagesInfo)
     console.log('wzf-------- pagesInfo.length in setting onReady', pagesInfo.length)
   },

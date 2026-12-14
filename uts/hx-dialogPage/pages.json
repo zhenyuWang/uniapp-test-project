@@ -23,7 +23,8 @@
 		},{
 			"path": "pages/dialog1/index",
 			"style": {
-				"navigationBarTitleText": "dialog1"
+				"navigationBarTitleText": "dialog1",
+				"disableSwipeBack": false
 			}
 		},{
 			"path": "pages/dialog2/index",

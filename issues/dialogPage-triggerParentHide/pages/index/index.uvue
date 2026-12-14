@@ -1,0 +1,57 @@
+<template>
+  <view>
+    <text>this is index</text>
+    <button @click="openDialogPage">openDialogPage</button>
+    <button @click="openDialogPage2">openDialogPage2</button>
+    <button @click="goAbout">goAbout</button>
+    <navigator url="/pages/about/about" open-type="redirect">
+      <button type="default">redirect</button>
+    </navigator>
+    <navigator url="test" open-type="redirect">
+      <button type="default">redirect test</button>
+    </navigator>
+    <navigator url="/pages/about/about" open-type="navigate">
+      <button type="default">navigate</button>
+    </navigator>
+  </view>
+</template>
+
+<script lang="uts">
+  export default {
+    onShow() {
+      console.log('wzf--------index onShow')
+    },
+    onHide() {
+      console.log('wzf--------index onHide')
+    },
+    methods: {
+      goAbout() {
+        uni.navigateTo({          url: '/pages/about/about',
+          complete(res) {
+            console.log('go about complete', res);
+          }        })
+      },
+      openDialogPage() {
+        const pages = getCurrentPages()
+        const page = pages[pages.length - 1]
+        // const dialog1 = uni.openDialogPage({url: '/pages/index/dialog?test=111', animationType: 'slide-in-bottom'})!
+        uni.openDialogPage({ url: '/pages/index/dialog?test=111', animationType: 'slide-in-bottom', triggerParentHide: true })
+        // setTimeout(() => {
+        //   const dialog2 = uni.openDialogPage({url: '/pages/index/dialog?test=222', animationType: 'zoom-fade-out', triggerParentHide: true})!
+        //   setTimeout(() => {
+        //     uni.closeDialogPage({dialogPage: dialog2})
+        //   }, 3000)
+        // }, 1000)
+        // setTimeout(() => {
+        //   const dialog3 = uni.openDialogPage({url: '/pages/index/dialog?test=333', animationType: 'zoom-fade-out', triggerParentHide: true, parentPage: page})!
+        //   setTimeout(() => {
+        //     uni.closeDialogPage({dialogPage: dialog1})
+        //   }, 1000)
+        // }, 2000)
+      },
+      openDialogPage2(){
+        uni.openDialogPage({ url: '/pages/index/dialog2'})
+      }
+    }
+  }
+</script>

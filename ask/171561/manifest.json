@@ -68,11 +68,11 @@
     "uniStatistics" : {
         "enable" : false
     },
-    "h5": {
-      "router": {
-        "base": "/admin/",
-        "mode": "hash"
-      }
+    "h5" : {
+        "router" : {
+            "base" : "/admin/",
+            "mode" : "hash"
+        }
     },
-    "vueVersion" : "2"
+    "vueVersion" : "3"
 }

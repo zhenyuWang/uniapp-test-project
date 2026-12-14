@@ -1,0 +1,34 @@
+<template>
+	<view class="popup">
+		<view class="container">
+			<text>this is dialog page</text>
+		</view>
+	</view>
+</template>
+
+<script setup>
+	onMounted(() => {
+		const currentInstance = getCurrentInstance()
+		console.log('currentInstance', currentInstance);
+		console.log('currentInstance?.proxy', currentInstance?.proxy)
+		console.log('currentInstance?.proxy.$page', currentInstance?.proxy?.$page)
+	})
+</script>
+
+<style>
+	.popup {
+		position: fixed;
+		top: 0;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		background-color: rgba(0, 0, 0, 0.5);
+		display: flex;
+		justify-content: center;
+		align-items: center;
+	}
+	.container{
+		background-color: #fff;
+		padding: 15px 10px;
+	}
+</style>

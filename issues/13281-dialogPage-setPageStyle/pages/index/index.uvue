@@ -1,0 +1,20 @@
+<template>
+	<view>
+		<button @click="test">test</button>
+	</view>
+</template>
+
+<script>
+	export default {
+		data() {
+			return {
+				title: 'Hello'
+			}
+		},
+		methods: {
+      test(){
+        uni.openDialogPage({url: '/pages/index/dialog'})
+      }
+		}
+	}
+</script>

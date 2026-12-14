@@ -1,0 +1,42 @@
+{
+  "pages": [{
+    "path": "pages/index/index",
+    "style": {
+      "navigationBarTitleText": "index",
+      "backgroundColorContent": "red"
+    }
+  },{
+    "path": "pages/index/test",
+    "style": {
+      "navigationBarTitleText": "test"
+    }
+  }, {
+    "path": "pages/index/dialog",
+    "style": {
+      "navigationBarTitleText": "dialog",
+      "navigationBarTextStyle": "black",
+      "backgroundColorContent": "#007aff",
+      "navigationStyle": "default"
+    }
+  }, {
+    "path": "pages/index/dialog2",
+    "style": {
+      "navigationBarTitleText": "dialog2",
+      "navigationBarTextStyle": "white"
+    }
+  }, {
+    "path": "pages/about/about",
+    "style": {
+      "navigationBarTitleText": "about",
+      "navigationBarTextStyle": "black"
+    }
+  }],
+  "globalStyle": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "uni-app x",
+    "navigationBarBackgroundColor": "#F8F8F8",
+    "backgroundColorContent": "#00ff7f",
+    "backgroundColor": "#F8F8F8"
+  },
+  "uniIdRouter": {}
+}

@@ -1,0 +1,38 @@
+<template>
+  <!-- #ifdef APP -->
+  <scroll-view style="flex: 1">
+  <!-- #endif -->
+        <textarea class="textarea-instance" :auto-height="true" value="auto height true" />
+        <text>--------------</text>
+        <textarea class="textarea-instance" value="auto height false" />
+        <text>--------------</text>
+        
+        <textarea class="textarea-instance" style="min-height: 100px;" :auto-height="true" value="auto height true min height 100" />
+        <text>--------------</text>
+        <textarea class="textarea-instance" style="min-height: 200px;" :auto-height="true" value="auto height true min height 200" />
+        <text>--------------</text>
+        <textarea class="textarea-instance" style="max-height: 100px;" :auto-height="true" value="auto height true max height 100" />
+        <text>--------------</text>
+        <textarea class="textarea-instance" style="max-height: 200px;" :auto-height="true" value="auto height true max height 200" />
+        <text>--------------</text>
+        
+        <textarea class="textarea-instance" style="min-height: 100px;" :auto-height="false" value="auto height false min height 100" />
+        <text>--------------</text>
+        <textarea class="textarea-instance" style="min-height: 200px;" :auto-height="false" value="auto height false min height 200" />
+        <text>--------------</text>
+        <textarea class="textarea-instance" style="max-height: 100px;" :auto-height="false" value="auto height false max height 100" />
+        <text>--------------</text>
+        <textarea class="textarea-instance" style="max-height: 200px;" :auto-height="false" value="auto height false max height 200" />
+        <text>--------------</text>
+  <!-- #ifdef APP -->
+  </scroll-view>
+  <!-- #endif -->
+</template>
+
+<style>
+  .textarea-instance {
+    margin: 10px;
+    border: 1px solid red;
+  }
+
+</style>

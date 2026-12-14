@@ -1,0 +1,7 @@
+2026-10-20 Android 首次复验启动：模拟器 EGL/管道资源错误，用例未开始；重启模拟器后重新执行。
+10-20 21:16:39.281 20717 20753 F .dcloud.uniapp: runtime.cc:655] Runtime aborting...
+10-20 21:16:39.281 20717 20753 F .dcloud.uniapp: runtime.cc:655]   native: #08 pc 0000000000221868  /system/lib64/libhwui.so (android::uirenderer::renderthread::EglManager::createContext()+364)
+10-20 21:16:39.281 20717 20753 F .dcloud.uniapp: runtime.cc:655]   native: #06 pc 0000000000221868  /system/lib64/libhwui.so (android::uirenderer::renderthread::EglManager::createContext()+364)
+10-20 21:16:43.193   551   551 E wifi_forwarder: open_verbose:32: Could not open '/dev/goldfish_pipe': Out of memory
+10-20 21:16:49.929   542   542 E netmgr  : open_verbose:32: Could not open '/dev/goldfish_pipe': Out of memory
+10-20 21:16:49.929   542   542 E netmgr  : Failed to open QEMU pipe 'qemud:network': Out of memory

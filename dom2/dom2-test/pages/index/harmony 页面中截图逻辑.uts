@@ -1,0 +1,46 @@
+const instance = getCurrentInstance()!.proxy!
+		
+setTimeout(() => {
+	instance.$viewToTempFilePath({
+		overwrite: true,
+		wholeContent: true,
+		success: (res) => {
+			const fileManager = uni.getFileSystemManager()
+			fileManager.readFile({
+				encoding: 'base64',
+				filePath: res.tempFilePath,
+				success: (readFileRes) => {
+					const base64Data = readFileRes.data
+					const filePath = `${uni.env.USER_DATA_PATH}/test.png`
+					fileManager.writeFile({
+						filePath,
+						data: base64Data,
+						encoding: "base64",
+						success: (res) => {
+							 console.log("文件写入成功，路径为: " + filePath);
+							 // 可选：如果需要保存到系统相册
+							 uni.saveImageToPhotosAlbum({
+									 filePath: filePath,
+									 success: () => {
+											 console.log("已保存到相册");
+									 },
+									 fail: (err) => {
+											 console.error("保存到相册失败: " + JSON.stringify(err));
+									 }
+							 });
+						},
+						fail: (err) => {
+							 console.error("写入失败: " + JSON.stringify(err));
+						}
+					});
+				},
+				fail: (error) => {
+					console.log('readFile fail', error.errMsg)
+				},
+			} as ReadFileOptions)
+		},
+		fail: (res) => {
+			console.log('$viewToTempFilePath fail', res.errMsg)
+		}
+	})
+}, 1000)

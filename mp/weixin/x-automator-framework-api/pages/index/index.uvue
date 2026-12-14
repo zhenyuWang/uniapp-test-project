@@ -1,5 +1,5 @@
 <template>
-  <view class="page-container">
+  <view class="page-container" style="height: 2000px;">
     <text>{{title}}</text>
     <navigator url="/pages/about/about">go about</navigator>
     <navigator url="/pages/setting/setting">go setting</navigator>

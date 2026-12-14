@@ -1,0 +1,507 @@
+{
+  "platform": "android",
+  "container": "waterflow",
+  "date": "2026-10-21T11:10:31.926Z",
+  "results": [
+    {
+      "container": "waterflow",
+      "kind": "focused",
+      "checks": [
+        {
+          "id": "node.exec",
+          "passed": true,
+          "expected": "单项检查通过",
+          "actual": "已获取 ScrollViewContext，六个方法可调用"
+        },
+        {
+          "id": "node.callback",
+          "passed": true,
+          "expected": "单项检查通过",
+          "actual": "已获取 ScrollViewContext，六个方法可调用"
+        },
+        {
+          "id": "bounces",
+          "passed": true,
+          "expected": "单项检查通过",
+          "actual": "写入 false，直接读取 / 两种 node() 均一致"
+        },
+        {
+          "id": "showScrollbar",
+          "passed": true,
+          "expected": "单项检查通过",
+          "actual": "写入 false，直接读取 / 两种 node() 均一致"
+        },
+        {
+          "id": "scrollEnabled",
+          "passed": true,
+          "expected": "单项检查通过",
+          "actual": "写入 false，直接读取 / 两种 node() 均一致"
+        },
+        {
+          "id": "pagingEnabled",
+          "passed": true,
+          "expected": "单项检查通过",
+          "actual": "写入 true，直接读取 / 两种 node() 均一致"
+        },
+        {
+          "id": "scrollTo",
+          "passed": true,
+          "expected": "单项检查通过",
+          "actual": "原生 top=300.19049072265625"
+        },
+        {
+          "id": "scrollIntoView",
+          "passed": true,
+          "expected": "单项检查通过",
+          "actual": "#item-1 已定位，原生 top=0"
+        },
+        {
+          "id": "triggerRefresh",
+          "passed": true,
+          "expected": "单项检查通过",
+          "actual": "刷新状态已打开，refresh 事件 +1"
+        },
+        {
+          "id": "closeRefresh",
+          "passed": true,
+          "expected": "单项检查通过",
+          "actual": "刷新状态已关闭，restore 事件 +1"
+        },
+        {
+          "id": "triggerTwoLevel",
+          "passed": true,
+          "expected": "单项检查通过",
+          "actual": "二级面板已打开"
+        },
+        {
+          "id": "closeTwoLevel",
+          "passed": true,
+          "expected": "单项检查通过",
+          "actual": "二级面板已关闭"
+        }
+      ]
+    },
+    {
+      "ready": true,
+      "running": false,
+      "container": "waterflow",
+      "summary": "PASS 55/55",
+      "count": 55,
+      "unsupportedProperties": [
+        "fastDeceleration",
+        "decelerationDisabled",
+        "withinExtent"
+      ],
+      "gestureReady": true,
+      "checks": [
+        {
+          "id": "context.exec",
+          "passed": true,
+          "expected": "node().exec 获得四个属性及六个方法",
+          "actual": "scrollTo,scrollIntoView,triggerRefresh,closeRefresh,triggerTwoLevel,closeTwoLevel"
+        },
+        {
+          "id": "properties.defaults",
+          "passed": true,
+          "expected": "bounces/showScrollbar/scrollEnabled=true,pagingEnabled=false",
+          "actual": "true,true,true,false"
+        },
+        {
+          "id": "properties.bounces.false",
+          "passed": true,
+          "expected": "立即读取和重新获取均为 false",
+          "actual": "false,false,false"
+        },
+        {
+          "id": "properties.bounces.true",
+          "passed": true,
+          "expected": "立即读取和重新获取均为 true",
+          "actual": "true,true,true"
+        },
+        {
+          "id": "properties.showScrollbar.false",
+          "passed": true,
+          "expected": "立即读取和重新获取均为 false",
+          "actual": "false,false,false"
+        },
+        {
+          "id": "properties.showScrollbar.true",
+          "passed": true,
+          "expected": "立即读取和重新获取均为 true",
+          "actual": "true,true,true"
+        },
+        {
+          "id": "properties.scrollEnabled.false",
+          "passed": true,
+          "expected": "立即读取和重新获取均为 false",
+          "actual": "false,false,false"
+        },
+        {
+          "id": "properties.scrollEnabled.true",
+          "passed": true,
+          "expected": "立即读取和重新获取均为 true",
+          "actual": "true,true,true"
+        },
+        {
+          "id": "properties.pagingEnabled.false",
+          "passed": true,
+          "expected": "立即读取和重新获取均为 false",
+          "actual": "false,false,false"
+        },
+        {
+          "id": "properties.pagingEnabled.true",
+          "passed": true,
+          "expected": "立即读取和重新获取均为 true",
+          "actual": "true,true,true"
+        },
+        {
+          "id": "scrollTo.top",
+          "passed": true,
+          "expected": "top=300",
+          "actual": "left=0,top=300.19049072265625"
+        },
+        {
+          "id": "scrollTo.empty",
+          "passed": true,
+          "expected": "空对象保持位置",
+          "actual": "300.19049072265625"
+        },
+        {
+          "id": "scrollTo.negative",
+          "passed": true,
+          "expected": "负坐标钳制到 0",
+          "actual": "left=0,top=0"
+        },
+        {
+          "id": "scrollTo.disabled",
+          "passed": true,
+          "expected": "禁用手势仍可程序化滚动",
+          "actual": "left=0,top=300.19049072265625"
+        },
+        {
+          "id": "scrollTo.duration.0",
+          "passed": true,
+          "expected": "零/负时长立即到 420",
+          "actual": "left=0,top=420.19049072265625"
+        },
+        {
+          "id": "scrollTo.duration.-50",
+          "passed": true,
+          "expected": "零/负时长立即到 420",
+          "actual": "left=0,top=420.19049072265625"
+        },
+        {
+          "id": "scrollTo.animatedFalse",
+          "passed": true,
+          "expected": "animated=false 覆盖 duration/velocity",
+          "actual": "left=0,top=180.1904754638672"
+        },
+        {
+          "id": "scrollTo.duration",
+          "passed": true,
+          "expected": "600ms 动画有中间帧且到达 600",
+          "actual": "150ms=88,end=600"
+        },
+        {
+          "id": "scrollTo.velocity.0",
+          "passed": true,
+          "expected": "带初速度的动画到达 600",
+          "actual": "150ms=76.19047546386719,end=598.4761962890625"
+        },
+        {
+          "id": "scrollTo.velocity.1200",
+          "passed": true,
+          "expected": "带初速度的动画到达 600",
+          "actual": "150ms=195.04762268066406,end=600"
+        },
+        {
+          "id": "scrollTo.velocity.-100",
+          "passed": true,
+          "expected": "带初速度的动画到达 600",
+          "actual": "150ms=93.71428680419922,end=598.4761962890625"
+        },
+        {
+          "id": "scrollTo.defaultAnimation",
+          "passed": true,
+          "expected": "省略 animated 使用组件动画",
+          "actual": "60ms=29.33333396911621,end=600"
+        },
+        {
+          "id": "scrollTo.interrupt",
+          "passed": true,
+          "expected": "新调用取消旧动画并保持 180",
+          "actual": "180.1904754638672"
+        },
+        {
+          "id": "scrollIntoView.start.0",
+          "passed": true,
+          "expected": "已渲染条目按 start 偏移 0",
+          "actual": "expected=662.0952453613281,actual=662.09521484375"
+        },
+        {
+          "id": "scrollIntoView.start.12",
+          "passed": true,
+          "expected": "已渲染条目按 start 偏移 12",
+          "actual": "expected=674.0952453613281,actual=673.90478515625"
+        },
+        {
+          "id": "scrollIntoView.start.-12",
+          "passed": true,
+          "expected": "已渲染条目按 start 偏移 -12",
+          "actual": "expected=650.0952453613281,actual=649.90478515625"
+        },
+        {
+          "id": "scrollIntoView.center.0",
+          "passed": true,
+          "expected": "已渲染条目按 center 偏移 0",
+          "actual": "expected=627.0476303100586,actual=627.047607421875"
+        },
+        {
+          "id": "scrollIntoView.center.12",
+          "passed": true,
+          "expected": "已渲染条目按 center 偏移 12",
+          "actual": "expected=639.0476303100586,actual=638.8571166992188"
+        },
+        {
+          "id": "scrollIntoView.center.-12",
+          "passed": true,
+          "expected": "已渲染条目按 center 偏移 -12",
+          "actual": "expected=615.0476303100586,actual=614.8571166992188"
+        },
+        {
+          "id": "scrollIntoView.end.0",
+          "passed": true,
+          "expected": "已渲染条目按 end 偏移 0",
+          "actual": "expected=592.0000152587891,actual=592"
+        },
+        {
+          "id": "scrollIntoView.end.12",
+          "passed": true,
+          "expected": "已渲染条目按 end 偏移 12",
+          "actual": "expected=604.0000152587891,actual=603.8095092773438"
+        },
+        {
+          "id": "scrollIntoView.end.-12",
+          "passed": true,
+          "expected": "已渲染条目按 end 偏移 -12",
+          "actual": "expected=580.0000152587891,actual=579.8095092773438"
+        },
+        {
+          "id": "scrollIntoView.nearest.0",
+          "passed": true,
+          "expected": "已渲染条目按 nearest 偏移 0",
+          "actual": "expected=592.0000152587891,actual=592"
+        },
+        {
+          "id": "scrollIntoView.nearest.12",
+          "passed": true,
+          "expected": "已渲染条目按 nearest 偏移 12",
+          "actual": "expected=604.0000152587891,actual=603.8095092773438"
+        },
+        {
+          "id": "scrollIntoView.nearest.-12",
+          "passed": true,
+          "expected": "已渲染条目按 nearest 偏移 -12",
+          "actual": "expected=580.0000152587891,actual=579.8095092773438"
+        },
+        {
+          "id": "scrollIntoView.legacy",
+          "passed": true,
+          "expected": "无 options 定位首项",
+          "actual": "0"
+        },
+        {
+          "id": "scrollIntoView.scope.#missing-scroll-target",
+          "passed": true,
+          "expected": "容器外/未命中目标保持位置",
+          "actual": "180.1904754638672"
+        },
+        {
+          "id": "scrollIntoView.scope.#outside-target",
+          "passed": true,
+          "expected": "容器外/未命中目标保持位置",
+          "actual": "180.1904754638672"
+        },
+        {
+          "id": "scrollTo.overflowAndEvent",
+          "passed": true,
+          "expected": "越界钳制且 scroll 事件与实际坐标一致",
+          "actual": "native=0,2171.8095703125;event=0,2172"
+        },
+        {
+          "id": "refresh.none",
+          "passed": true,
+          "expected": "刷新事件一次、重复调用不重发、关闭恢复一次",
+          "actual": "1,1;top=300.19049072265625"
+        },
+        {
+          "id": "twoLevel.none",
+          "passed": true,
+          "expected": "二级开关、重复调用不触发普通刷新",
+          "actual": "0"
+        },
+        {
+          "id": "refresh.black",
+          "passed": true,
+          "expected": "刷新事件一次、重复调用不重发、关闭恢复一次",
+          "actual": "2,2;top=300.19049072265625"
+        },
+        {
+          "id": "twoLevel.black",
+          "passed": true,
+          "expected": "二级开关、重复调用不触发普通刷新",
+          "actual": "0"
+        },
+        {
+          "id": "refresh.white",
+          "passed": true,
+          "expected": "刷新事件一次、重复调用不重发、关闭恢复一次",
+          "actual": "3,3;top=300.19049072265625"
+        },
+        {
+          "id": "twoLevel.white",
+          "passed": true,
+          "expected": "二级开关、重复调用不触发普通刷新",
+          "actual": "0"
+        },
+        {
+          "id": "refresh.easing.linear",
+          "passed": true,
+          "expected": "指定曲线的刷新与二级开关均完成",
+          "actual": "false"
+        },
+        {
+          "id": "refresh.easing.ease",
+          "passed": true,
+          "expected": "指定曲线的刷新与二级开关均完成",
+          "actual": "false"
+        },
+        {
+          "id": "refresh.easing.ease-in",
+          "passed": true,
+          "expected": "指定曲线的刷新与二级开关均完成",
+          "actual": "false"
+        },
+        {
+          "id": "refresh.easing.ease-out",
+          "passed": true,
+          "expected": "指定曲线的刷新与二级开关均完成",
+          "actual": "false"
+        },
+        {
+          "id": "refresh.easing.ease-in-out",
+          "passed": true,
+          "expected": "指定曲线的刷新与二级开关均完成",
+          "actual": "false"
+        },
+        {
+          "id": "refresh.defaults",
+          "passed": true,
+          "expected": "不传 options 的刷新及二级开关",
+          "actual": "false"
+        },
+        {
+          "id": "refresh.cancel",
+          "passed": true,
+          "expected": "立刻关闭可取消刷新动画且不发 refresh",
+          "actual": "9,10"
+        },
+        {
+          "id": "twoLevel.cancel",
+          "passed": true,
+          "expected": "立刻关闭可取消二级动画",
+          "actual": "0"
+        },
+        {
+          "id": "refresh.disabledScroll",
+          "passed": true,
+          "expected": "禁用滚动仍可程序化刷新及二级开关",
+          "actual": "刷新与二级开关完成"
+        },
+        {
+          "id": "refresh.requireEnabled",
+          "passed": true,
+          "expected": "未开启 refresher-enabled 时不触发",
+          "actual": "10,11"
+        }
+      ],
+      "viewport": {
+        "x": 12.190476417541504,
+        "y": 169.90475463867188,
+        "top": 169.90475463867188,
+        "left": 12.190476417541504,
+        "right": 399.6190490722656,
+        "bottom": 390.09521484375,
+        "width": 387.4285583496094,
+        "height": 220.1904754638672
+      },
+      "controls": {
+        "x": 12.190476417541504,
+        "y": 534.09521484375,
+        "top": 534.09521484375,
+        "left": 12.190476417541504,
+        "right": 399.6190490722656,
+        "bottom": 810.2857055664062,
+        "width": 387.4285583496094,
+        "height": 276.19049072265625
+      },
+      "refresher": {
+        "x": 12.190476417541504,
+        "y": -50.28571319580078,
+        "top": -50.28571319580078,
+        "left": 12.190476417541504,
+        "right": 399.6190490722656,
+        "bottom": 169.90475463867188,
+        "width": 387.4285583496094,
+        "height": 220.1904754638672
+      },
+      "left": 0,
+      "top": 0,
+      "refresh": 10,
+      "restore": 11,
+      "twoLevel": false
+    },
+    {
+      "container": "waterflow",
+      "kind": "gestures",
+      "screenTop": 96,
+      "checks": [
+        {
+          "id": "gesture.disabled",
+          "passed": true,
+          "actual": "before=300.19049072265625,after=300.19049072265625"
+        },
+        {
+          "id": "gesture.enabled",
+          "passed": true,
+          "actual": "before=300.19049072265625,after=436.19049072265625"
+        },
+        {
+          "id": "gesture.paging",
+          "passed": true,
+          "actual": "top=660.5714111328125,height=220.1904754638672"
+        },
+        {
+          "id": "gesture.controlsIsolation",
+          "passed": true,
+          "actual": "before=300.19049072265625,after=300.19049072265625"
+        },
+        {
+          "id": "gesture.refreshDisabled",
+          "passed": true,
+          "actual": "refresh=0"
+        },
+        {
+          "id": "gesture.refreshRestored",
+          "passed": true,
+          "actual": "refresh=1"
+        },
+        {
+          "id": "gesture.twoLevelVisible",
+          "passed": true,
+          "actual": "visibleHeight=220.19046020507812,greenSamples=24/25,closedTop=0"
+        }
+      ]
+    }
+  ]
+}

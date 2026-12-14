@@ -1,0 +1,28 @@
+<template>
+  <view class="p-10">
+    <text>title: {{title}}</text>
+    <text>msg: {{msg}}</text>
+    <input type="text" v-model="title" />
+    <button @click="emitChangeMsg">emitChangeMsg</button>
+  </view>
+</template>
+
+<script>
+  export default {
+    props: {
+      msg: {
+        type: String
+      }
+    },
+    data() {
+      return {
+        title: 'component Foo'
+      }
+    },
+    methods: {
+      emitChangeMsg() {
+        this.$emit('emitChangeMsg', 'new msg')
+      }
+    }
+  }
+</script>

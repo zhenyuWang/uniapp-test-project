@@ -1,0 +1,40 @@
+<template>
+  <view>
+    <text>this is Foo</text>
+    <text v-if="isTrue">v-if with true</text>
+    <text v-if="isFalse">v-if with false</text>
+    <text v-show="isTrue">v-show with true</text>
+    <text v-show="isFalse">v-show with false</text>
+    <text v-show="parentBoolean">v-show with parentBoolean</text>
+    <text>no v-if v-show</text>
+    <button @click="toggleTrueFalse">toggleTrueFalse</button>
+  </view>
+  <!-- 标准 vue v-show：false 多根节点自定义组件,也无法隐藏 -->
+  <!-- <view>next view</view> -->
+</template>
+
+<script>
+  export default {
+    // options: {
+    //   virtualHost: false
+    // },
+    props: {
+      parentBoolean: {
+        type: Boolean,
+        required: true
+      }
+    },
+    data() {
+      return {
+        isTrue: true,
+        isFalse: false
+      }
+    },
+    methods: {
+      toggleTrueFalse(){
+        this.isTrue = !this.isTrue
+        this.isFalse = !this.isFalse
+      }
+    }
+  }
+</script>

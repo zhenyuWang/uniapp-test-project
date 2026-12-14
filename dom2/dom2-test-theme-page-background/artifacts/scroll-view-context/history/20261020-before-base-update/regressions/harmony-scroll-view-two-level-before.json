@@ -1,0 +1,11 @@
+{
+  "platform": "harmony",
+  "date": "2026-10-20T10:30:20.907Z",
+  "container": "scroll-view",
+  "check": {
+    "id": "gesture.twoLevelVisible",
+    "passed": true,
+    "actual": "visibleHeight=220,viewportHeight=220,closedTop=0"
+  },
+  "after": "../harmony/scroll-view-two-level.png"
+}

@@ -1,0 +1,78 @@
+<template>
+  <view style="flex: 1;">
+    <!-- #ifdef APP-ANDROID -->
+    <view :style="{ height: `${safeAreaTop}px` }"></view>
+    <!-- #endif -->
+    <web-view
+      v-if="!snapShotImgSrc"
+      ref="webview"
+      id="webview"
+      style="flex: 1;"
+      :webview-styles="webviewStyles"
+      <!-- #ifdef APP-ANDROID -->
+      android-layer-type="software"
+      <!-- #endif -->
+      :src="src"
+    />
+    <image v-else :src="snapShotImgSrc" style="flex: 1;" />
+  </view>
+</template>
+
+<script lang='uts'>
+export default {
+  data() {
+    return {
+      // src: 'http://test.dcloud.io/unix_h5_build/98_dev_hello-uni-app-x',
+      src: 'http://test.dcloud.io/unix_h5_build/98_dev_hello-uni-app-x/#/pages/API/navigator/navigator',
+      webviewElement: null as UniWebViewElement | null,
+      webviewContext: null as WebviewContext | null,
+      webviewStyles: {
+        progress: false
+      },
+      safeAreaTop: 0,
+      snapShotImgSrc: ''
+    }
+  },
+  onReady() {
+    const windowInfo = uni.getWindowInfo()
+    this.safeAreaTop = windowInfo.safeAreaInsets.top
+    this.webviewElement = this.$refs['webview'] as UniWebViewElement
+    this.webviewContext = uni.createWebviewContext('webview', this)
+    this.test()
+  },
+  methods: {
+    test() {
+      console.log('wzf test start')
+      this.$viewToTempFilePath({
+        id: 'webview',
+        // #ifdef APP-ANDROID
+        offsetY: `44`,
+        // #endif
+        // #ifndef APP-ANDROID
+        offsetY: `${this.safeAreaTop + 44}`,
+        // #endif
+        overwrite: true,
+        wholeContent: true,
+        success: (res) => {
+          const fileManager = uni.getFileSystemManager()
+          fileManager.readFile({
+            encoding: 'base64',
+            filePath: res.tempFilePath,
+            success: (readFileRes) => {
+              console.log('wzf readFile success', readFileRes)
+              this.snapShotImgSrc = `data:image/png;base64,${readFileRes.data}`
+            },
+            fail: (error) => {
+              console.log('wzf readFile fail', error)
+            },
+          } as ReadFileOptions)
+
+        },
+        fail: (res) => {
+          console.log('wzf $viewToTempFilePath fail', res)
+        }
+      })
+    },
+  }
+}
+</script>

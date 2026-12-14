@@ -1,0 +1,36 @@
+<template>
+	<view class="box">
+		<view class="el" id="el"></view>
+		<button @click="test">test</button>
+	</view>
+</template>
+
+<script>
+	export default {
+		methods: {
+			test() {
+				const el = uni.getElementById('el')!
+				el.animate([{
+					transform: "rotate(0deg)"
+				}, {
+					transform: "rotate(360deg)"
+				}], {
+					duration: 1200,
+					easing: 'ease-in-out',
+					iterations: Infinity
+				})
+			}
+		}
+	}
+</script>
+
+<style>
+	.box {
+		padding: 10px;
+	}
+	.el {
+		width: 100px;
+		height: 100px;
+		background-color: red;
+	}
+</style>

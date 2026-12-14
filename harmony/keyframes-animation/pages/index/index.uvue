@@ -1,0 +1,54 @@
+<template>
+  <view class="container">
+    <view class="fix">fix</view>
+    <view id="box" class="box" @transitionend="handleTransitionEnd"></view>
+    <button @click="start">start</button>
+  </view>
+</template>
+
+<script>
+  export default {
+    data() {
+      return {
+      }
+    },
+    methods: {
+      start() {
+        const box = uni.getElementById('box')!
+        box.animate([
+          {
+            width: "150px",
+            'backgroundColor': 'red',
+            offset: 0.2
+          },
+          {
+            width: "200px",
+            'backgroundColor': 'blue',
+          },{
+            width: "250px",
+            'backgroundColor': 'green',
+            offset: 0.8
+          }
+        ], {
+          duration: 10000,
+        })
+      },
+      handleTransitionEnd(e){
+        console.log('transition end',e)
+      }
+    }
+  }
+</script>
+
+<style>
+  .container{position: relative;}
+  .box {
+    width: 100px;
+    height: 100px;
+    z-index: 2;
+  }
+  .fix{
+    position: absolute;
+    left: 0;top:0;
+  }
+</style>

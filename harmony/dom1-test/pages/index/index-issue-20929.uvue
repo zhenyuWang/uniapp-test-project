@@ -1,0 +1,38 @@
+<template>
+	<view class="box">
+		<view class="el" id="el"></view>
+		<button @click="test">test</button>
+	</view>
+</template>
+
+<script>
+	export default {
+		methods: {
+			test() {
+				const el = uni.getElementById('el')!
+				el.takeSnapshot({
+					success(res){
+						console.log('takeSnapshot success', res)
+					},
+					fail(err){
+						console.log('takeSnapshot fail', err)
+					},
+					complete(res){
+						console.log('takeSnapshot complete', res)
+					}
+				})
+			}
+		}
+	}
+</script>
+
+<style>
+	.box {
+		padding: 10px;
+	}
+	.el {
+		width: 100px;
+		height: 100px;
+		background-color: red;
+	}
+</style>

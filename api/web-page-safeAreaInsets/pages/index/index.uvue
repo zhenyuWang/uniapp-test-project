@@ -1,0 +1,93 @@
+<template>
+  <view class="page-container">
+    <button @click="test">test</button>
+    <view>windowInfoSafeArea.top: {{ windowInfoSafeArea.top }}</view>
+    <view>windowInfoSafeArea.right: {{ windowInfoSafeArea.right }}</view>
+    <view>windowInfoSafeArea.bottom: {{ windowInfoSafeArea.bottom }}</view>
+    <view>windowInfoSafeArea.left: {{ windowInfoSafeArea.left }}</view>
+    <view>windowInfoSafeArea.width: {{ windowInfoSafeArea.width }}</view>
+    <view>windowInfoSafeArea.height: {{ windowInfoSafeArea.height }}</view>
+    <view>--------------------------------------------</view>
+    <view>windowInfoSafeAreaInsets.top: {{ windowInfoSafeAreaInsets.top }}</view>
+    <view>windowInfoSafeAreaInsets.right: {{ windowInfoSafeAreaInsets.right }}</view>
+    <view>windowInfoSafeAreaInsets.bottom: {{ windowInfoSafeAreaInsets.bottom }}</view>
+    <view>windowInfoSafeAreaInsets.left: {{ windowInfoSafeAreaInsets.left }}</view>
+    <view>--------------------------------------------</view>
+    <view>screenWidth: {{ screenWidth}}</view>
+    <view>screenHeight: {{ screenHeight }}</view>
+    <view>windowWidth: {{ windowWidth }}</view>
+    <view>windowHeight: {{ windowHeight }}</view>
+    <view>statusBarHeight: {{ statusBarHeight }}</view>
+    <view>windowTop: {{ windowTop }}</view>
+    <view>windowBottom: {{ windowBottom }}</view>
+    <view>--------------------------------------------</view>
+    <view>pageSafeAreaInsets.top: {{ pageSafeAreaInsets.top }}</view>
+    <view>pageSafeAreaInsets.right: {{ pageSafeAreaInsets.right }}</view>
+    <view>pageSafeAreaInsets.bottom: {{ pageSafeAreaInsets.bottom }}</view>
+    <view>pageSafeAreaInsets.left: {{ pageSafeAreaInsets.left }}</view>
+  </view>
+</template>
+
+<script>
+  export default {
+    data() {
+      return {
+        title: 'Hello',
+        windowInfoSafeArea: {
+          top: 0,
+          right: 0,
+          bottom: 0,
+          left:0,
+          width: 0,
+          height: 0
+        },
+        windowInfoSafeAreaInsets: {
+          top: 0,
+          right: 0,
+          bottom: 0,
+          left:0
+        },
+        screenWidth: 0,
+        screenHeight: 0,
+        windowWidth: 0,
+        windowHeight: 0,
+        statusBarHeight: 0,
+        windowTop: 0,
+        windowBottom: 0,
+        pageSafeAreaInsets: {
+          top: 0,
+          right: 0,
+          bottom: 0,
+          left:0
+        }
+      }
+    },
+    methods: {
+      test() {
+        const windowInfo = uni.getWindowInfo()
+        this.windowInfoSafeArea = windowInfo.safeArea
+        this.windowInfoSafeAreaInsets = windowInfo.safeAreaInsets
+        this.screenWidth = windowInfo.screenWidth
+        this.screenHeight = windowInfo.screenHeight
+        this.windowWidth = windowInfo.windowWidth
+        this.windowHeight = windowInfo.windowHeight
+        this.statusBarHeight = windowInfo.statusBarHeight
+        this.windowTop = windowInfo.windowTop
+        this.windowBottom = windowInfo.windowBottom
+        
+        this.pageSafeAreaInsets = this.$page.safeAreaInsets
+      }
+    }
+  }
+</script>
+
+<style>
+  body{
+    background-color: red;
+  }
+  .page-container {
+    width: 100%;
+    height: 100%;
+    background-color: aqua;
+  }
+</style>

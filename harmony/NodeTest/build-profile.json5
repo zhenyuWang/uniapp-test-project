@@ -1,0 +1,54 @@
+{
+  "app": {
+    "signingConfigs": [
+      {
+        "name": "default",
+        "type": "HarmonyOS",
+        "material": {
+          "certpath": "/Users/wangzhenyu/.ohos/config/default_NodeTest_yID-CCA9zhrbzck4bdLYLn22vx9K0RpXLcihV7FwIhQ=.cer",
+          "keyAlias": "debugKey",
+          "keyPassword": "0000001BE7C05A20991F876F3D8525DB56713E4B4BA79C3294949896E57B3843509679F82D99A0E9F43A29",
+          "profile": "/Users/wangzhenyu/.ohos/config/default_NodeTest_yID-CCA9zhrbzck4bdLYLn22vx9K0RpXLcihV7FwIhQ=.p7b",
+          "signAlg": "SHA256withECDSA",
+          "storeFile": "/Users/wangzhenyu/.ohos/config/default_NodeTest_yID-CCA9zhrbzck4bdLYLn22vx9K0RpXLcihV7FwIhQ=.p12",
+          "storePassword": "0000001B3DD9AF450FCE5CBD92BFDD8B30A67B77FC3BFB1176FC966FAD94C9D18E603B72DC73D610D093FF"
+        }
+      }
+    ],
+    "products": [
+      {
+        "name": "default",
+        "signingConfig": "default",
+        "compatibleSdkVersion": "5.0.0(12)",
+        "runtimeOS": "HarmonyOS",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true
+          }
+        }
+      }
+    ],
+    "buildModeSet": [
+      {
+        "name": "debug",
+      },
+      {
+        "name": "release"
+      }
+    ]
+  },
+  "modules": [
+    {
+      "name": "entry",
+      "srcPath": "./entry",
+      "targets": [
+        {
+          "name": "default",
+          "applyToProducts": [
+            "default"
+          ]
+        }
+      ]
+    }
+  ]
+}

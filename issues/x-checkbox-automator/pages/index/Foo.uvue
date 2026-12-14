@@ -1,0 +1,18 @@
+<template>
+  <view>
+    <text>11</text>
+    <text>22</text>
+  </view>
+</template>
+
+<script>
+  export default {
+    // options: {
+    //   virtualHost: false
+    // }
+  }
+</script>
+
+<style>
+
+</style>

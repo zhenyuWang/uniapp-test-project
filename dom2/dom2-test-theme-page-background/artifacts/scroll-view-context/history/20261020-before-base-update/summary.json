@@ -1,0 +1,1612 @@
+{
+  "generatedAt": "2026-10-20T10:48:22.904Z",
+  "platforms": [
+    {
+      "platform": "android",
+      "passed": 147,
+      "failed": 42,
+      "blocked": 0,
+      "suites": [
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "passed": 43,
+          "failed": 15,
+          "blocked": 0
+        },
+        {
+          "container": "scroll-view",
+          "kind": "gestures",
+          "passed": 7,
+          "failed": 0,
+          "blocked": 0
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "passed": 43,
+          "failed": 12,
+          "blocked": 0
+        },
+        {
+          "container": "list-view",
+          "kind": "gestures",
+          "passed": 7,
+          "failed": 0,
+          "blocked": 0
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "passed": 40,
+          "failed": 15,
+          "blocked": 0
+        },
+        {
+          "container": "waterflow",
+          "kind": "gestures",
+          "passed": 7,
+          "failed": 0,
+          "blocked": 0
+        }
+      ],
+      "failures": [
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "scrollTo.duration",
+          "passed": false,
+          "expected": "600ms 动画有中间帧且到达 600",
+          "actual": "Error: 期望 0<中间坐标<600；实际 600"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "scrollTo.velocity.0",
+          "passed": false,
+          "expected": "带初速度的动画到达 600",
+          "actual": "Error: 期望 有中间帧；实际 600"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "scrollTo.velocity.1200",
+          "passed": false,
+          "expected": "带初速度的动画到达 600",
+          "actual": "Error: 期望 有中间帧；实际 600"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "scrollTo.velocity.-100",
+          "passed": false,
+          "expected": "带初速度的动画到达 600",
+          "actual": "Error: 期望 有中间帧；实际 600"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "scrollIntoView.start.12",
+          "passed": false,
+          "expected": "已渲染条目按 start 偏移 12",
+          "actual": "Error: 期望 top=912.1904907226562；实际 top=900.1904907226562"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "scrollIntoView.start.-12",
+          "passed": false,
+          "expected": "已渲染条目按 start 偏移 -12",
+          "actual": "Error: 期望 top=888.1904907226562；实际 top=900.1904907226562"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "scrollIntoView.center.0",
+          "passed": false,
+          "expected": "已渲染条目按 center 偏移 0",
+          "actual": "Error: 期望 top=840.1904907226562；实际 top=900.1904907226562"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "scrollIntoView.center.12",
+          "passed": false,
+          "expected": "已渲染条目按 center 偏移 12",
+          "actual": "Error: 期望 top=852.1904907226562；实际 top=900.1904907226562"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "scrollIntoView.center.-12",
+          "passed": false,
+          "expected": "已渲染条目按 center 偏移 -12",
+          "actual": "Error: 期望 top=828.1904907226562；实际 top=900.1904907226562"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "scrollIntoView.end.0",
+          "passed": false,
+          "expected": "已渲染条目按 end 偏移 0",
+          "actual": "Error: 期望 top=780.1904907226562；实际 top=900.1904907226562"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "scrollIntoView.end.12",
+          "passed": false,
+          "expected": "已渲染条目按 end 偏移 12",
+          "actual": "Error: 期望 top=792.1904907226562；实际 top=900.1904907226562"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "scrollIntoView.end.-12",
+          "passed": false,
+          "expected": "已渲染条目按 end 偏移 -12",
+          "actual": "Error: 期望 top=768.1904907226562；实际 top=900.1904907226562"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "scrollIntoView.nearest.0",
+          "passed": false,
+          "expected": "已渲染条目按 nearest 偏移 0",
+          "actual": "Error: 期望 top=800；实际 top=900.1904907226562"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "scrollIntoView.nearest.12",
+          "passed": false,
+          "expected": "已渲染条目按 nearest 偏移 12",
+          "actual": "Error: 期望 top=800；实际 top=900.1904907226562"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "scrollIntoView.nearest.-12",
+          "passed": false,
+          "expected": "已渲染条目按 nearest 偏移 -12",
+          "actual": "Error: 期望 top=800；实际 top=900.1904907226562"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "scrollTo.duration",
+          "passed": false,
+          "expected": "600ms 动画有中间帧且到达 600",
+          "actual": "Error: 期望 0<中间坐标<600；实际 600"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "scrollTo.velocity.0",
+          "passed": false,
+          "expected": "带初速度的动画到达 600",
+          "actual": "Error: 期望 有中间帧；实际 600"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "scrollTo.velocity.1200",
+          "passed": false,
+          "expected": "带初速度的动画到达 600",
+          "actual": "Error: 期望 有中间帧；实际 600"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "scrollTo.velocity.-100",
+          "passed": false,
+          "expected": "带初速度的动画到达 600",
+          "actual": "Error: 期望 有中间帧；实际 600"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "scrollIntoView.start.12",
+          "passed": false,
+          "expected": "已渲染条目按 start 偏移 12",
+          "actual": "Error: 期望 top=912.1904907226562；实际 top=900.1904907226562"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "scrollIntoView.start.-12",
+          "passed": false,
+          "expected": "已渲染条目按 start 偏移 -12",
+          "actual": "Error: 期望 top=888.1904907226562；实际 top=900.1904907226562"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "scrollIntoView.center.0",
+          "passed": false,
+          "expected": "已渲染条目按 center 偏移 0",
+          "actual": "Error: 期望 top=840.3809661865234；实际 top=900.1904907226562"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "scrollIntoView.center.12",
+          "passed": false,
+          "expected": "已渲染条目按 center 偏移 12",
+          "actual": "Error: 期望 top=852.3809661865234；实际 top=900.1904907226562"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "scrollIntoView.center.-12",
+          "passed": false,
+          "expected": "已渲染条目按 center 偏移 -12",
+          "actual": "Error: 期望 top=828.3809661865234；实际 top=900.1904907226562"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "scrollIntoView.end.0",
+          "passed": false,
+          "expected": "已渲染条目按 end 偏移 0",
+          "actual": "Error: 期望 top=780.5714416503906；实际 top=900.1904907226562"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "scrollIntoView.end.12",
+          "passed": false,
+          "expected": "已渲染条目按 end 偏移 12",
+          "actual": "Error: 期望 top=792.5714416503906；实际 top=900.1904907226562"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "scrollIntoView.end.-12",
+          "passed": false,
+          "expected": "已渲染条目按 end 偏移 -12",
+          "actual": "Error: 期望 top=768.5714416503906；实际 top=900.1904907226562"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "scrollTo.duration",
+          "passed": false,
+          "expected": "600ms 动画有中间帧且到达 600",
+          "actual": "Error: 期望 0<中间坐标<600；实际 600"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "scrollTo.velocity.0",
+          "passed": false,
+          "expected": "带初速度的动画到达 600",
+          "actual": "Error: 期望 有中间帧；实际 600"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "scrollTo.velocity.1200",
+          "passed": false,
+          "expected": "带初速度的动画到达 600",
+          "actual": "Error: 期望 有中间帧；实际 600"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "scrollTo.velocity.-100",
+          "passed": false,
+          "expected": "带初速度的动画到达 600",
+          "actual": "Error: 期望 有中间帧；实际 600"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "scrollIntoView.start.12",
+          "passed": false,
+          "expected": "已渲染条目按 start 偏移 12",
+          "actual": "Error: 期望 top=674.0952453613281；实际 top=662.09521484375"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "scrollIntoView.start.-12",
+          "passed": false,
+          "expected": "已渲染条目按 start 偏移 -12",
+          "actual": "Error: 期望 top=650.0952453613281；实际 top=662.09521484375"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "scrollIntoView.center.0",
+          "passed": false,
+          "expected": "已渲染条目按 center 偏移 0",
+          "actual": "Error: 期望 top=627.2381057739258；实际 top=662.09521484375"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "scrollIntoView.center.12",
+          "passed": false,
+          "expected": "已渲染条目按 center 偏移 12",
+          "actual": "Error: 期望 top=639.2381057739258；实际 top=662.09521484375"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "scrollIntoView.center.-12",
+          "passed": false,
+          "expected": "已渲染条目按 center 偏移 -12",
+          "actual": "Error: 期望 top=615.2381057739258；实际 top=662.09521484375"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "scrollIntoView.end.0",
+          "passed": false,
+          "expected": "已渲染条目按 end 偏移 0",
+          "actual": "Error: 期望 top=592.3809661865234；实际 top=662.09521484375"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "scrollIntoView.end.12",
+          "passed": false,
+          "expected": "已渲染条目按 end 偏移 12",
+          "actual": "Error: 期望 top=604.3809661865234；实际 top=662.09521484375"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "scrollIntoView.end.-12",
+          "passed": false,
+          "expected": "已渲染条目按 end 偏移 -12",
+          "actual": "Error: 期望 top=580.3809661865234；实际 top=662.09521484375"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "scrollIntoView.nearest.0",
+          "passed": false,
+          "expected": "已渲染条目按 nearest 偏移 0",
+          "actual": "Error: 期望 top=592.3809661865234；实际 top=662.09521484375"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "scrollIntoView.nearest.12",
+          "passed": false,
+          "expected": "已渲染条目按 nearest 偏移 12",
+          "actual": "Error: 期望 top=604.3809661865234；实际 top=662.09521484375"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "scrollIntoView.nearest.-12",
+          "passed": false,
+          "expected": "已渲染条目按 nearest 偏移 -12",
+          "actual": "Error: 期望 top=580.3809661865234；实际 top=662.09521484375"
+        }
+      ]
+    },
+    {
+      "platform": "ios",
+      "passed": 50,
+      "failed": 118,
+      "blocked": 21,
+      "suites": [
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "passed": 20,
+          "failed": 38,
+          "blocked": 0
+        },
+        {
+          "container": "scroll-view",
+          "kind": "gestures",
+          "passed": 0,
+          "failed": 0,
+          "blocked": 7
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "passed": 15,
+          "failed": 40,
+          "blocked": 0
+        },
+        {
+          "container": "list-view",
+          "kind": "gestures",
+          "passed": 0,
+          "failed": 0,
+          "blocked": 7
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "passed": 15,
+          "failed": 40,
+          "blocked": 0
+        },
+        {
+          "container": "waterflow",
+          "kind": "gestures",
+          "passed": 0,
+          "failed": 0,
+          "blocked": 7
+        }
+      ],
+      "failures": [
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "context.exec",
+          "passed": false,
+          "expected": "node().exec 获得四个属性及六个方法",
+          "actual": "Error: 期望 全部方法可调用；实际 scrollTo,scrollIntoView,triggerRefresh,closeRefresh,triggerTwoLevel,closeTwoLevel"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "properties.defaults",
+          "passed": false,
+          "expected": "bounces/showScrollbar/scrollEnabled=true,pagingEnabled=false",
+          "actual": "Error: 期望 true,true,true,false；实际 true,true,,"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "properties.scrollEnabled.false",
+          "passed": false,
+          "expected": "立即读取和重新获取均为 false",
+          "actual": "Error: 期望 原生上下文声明布尔属性；实际 scrollEnabled 缺失"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "properties.scrollEnabled.true",
+          "passed": false,
+          "expected": "立即读取和重新获取均为 true",
+          "actual": "Error: 期望 原生上下文声明布尔属性；实际 scrollEnabled 缺失"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "properties.pagingEnabled.false",
+          "passed": false,
+          "expected": "立即读取和重新获取均为 false",
+          "actual": "Error: 期望 原生上下文声明布尔属性；实际 pagingEnabled 缺失"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "properties.pagingEnabled.true",
+          "passed": false,
+          "expected": "立即读取和重新获取均为 true",
+          "actual": "Error: 期望 原生上下文声明布尔属性；实际 pagingEnabled 缺失"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "scrollTo.disabled",
+          "passed": false,
+          "expected": "禁用手势仍可程序化滚动",
+          "actual": "Error: 期望 支持手势及分页属性；实际 bounces,showScrollbar"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "scrollTo.duration",
+          "passed": false,
+          "expected": "600ms 动画有中间帧且到达 600",
+          "actual": "Error: 期望 0<中间坐标<600；实际 600"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "scrollTo.velocity.0",
+          "passed": false,
+          "expected": "带初速度的动画到达 600",
+          "actual": "Error: 期望 有中间帧；实际 600"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "scrollTo.velocity.1200",
+          "passed": false,
+          "expected": "带初速度的动画到达 600",
+          "actual": "Error: 期望 有中间帧；实际 600"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "scrollTo.velocity.-100",
+          "passed": false,
+          "expected": "带初速度的动画到达 600",
+          "actual": "Error: 期望 有中间帧；实际 600"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "scrollIntoView.start.12",
+          "passed": false,
+          "expected": "已渲染条目按 start 偏移 12",
+          "actual": "Error: 期望 top=912；实际 top=900"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "scrollIntoView.start.-12",
+          "passed": false,
+          "expected": "已渲染条目按 start 偏移 -12",
+          "actual": "Error: 期望 top=888；实际 top=900"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "scrollIntoView.center.0",
+          "passed": false,
+          "expected": "已渲染条目按 center 偏移 0",
+          "actual": "Error: 期望 top=840；实际 top=900"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "scrollIntoView.center.12",
+          "passed": false,
+          "expected": "已渲染条目按 center 偏移 12",
+          "actual": "Error: 期望 top=852；实际 top=900"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "scrollIntoView.center.-12",
+          "passed": false,
+          "expected": "已渲染条目按 center 偏移 -12",
+          "actual": "Error: 期望 top=828；实际 top=900"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "scrollIntoView.end.0",
+          "passed": false,
+          "expected": "已渲染条目按 end 偏移 0",
+          "actual": "Error: 期望 top=780；实际 top=900"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "scrollIntoView.end.12",
+          "passed": false,
+          "expected": "已渲染条目按 end 偏移 12",
+          "actual": "Error: 期望 top=792；实际 top=900"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "scrollIntoView.end.-12",
+          "passed": false,
+          "expected": "已渲染条目按 end 偏移 -12",
+          "actual": "Error: 期望 top=768；实际 top=900"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "scrollIntoView.nearest.0",
+          "passed": false,
+          "expected": "已渲染条目按 nearest 偏移 0",
+          "actual": "Error: 期望 top=800；实际 top=900"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "scrollIntoView.nearest.12",
+          "passed": false,
+          "expected": "已渲染条目按 nearest 偏移 12",
+          "actual": "Error: 期望 top=800；实际 top=900"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "scrollIntoView.nearest.-12",
+          "passed": false,
+          "expected": "已渲染条目按 nearest 偏移 -12",
+          "actual": "Error: 期望 top=800；实际 top=900"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "refresh.none",
+          "passed": false,
+          "expected": "刷新事件一次、重复调用不重发、关闭恢复一次",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 0, easingFunction: \"linear\" }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "twoLevel.none",
+          "passed": false,
+          "expected": "二级开关、重复调用不触发普通刷新",
+          "actual": "TypeError: ctx.triggerTwoLevel is not a function. (In 'ctx.triggerTwoLevel(new UTSJSONObject({ duration: 0 }))', 'ctx.triggerTwoLevel' is undefined)"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "refresh.black",
+          "passed": false,
+          "expected": "刷新事件一次、重复调用不重发、关闭恢复一次",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 0, easingFunction: \"linear\" }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "twoLevel.black",
+          "passed": false,
+          "expected": "二级开关、重复调用不触发普通刷新",
+          "actual": "TypeError: ctx.triggerTwoLevel is not a function. (In 'ctx.triggerTwoLevel(new UTSJSONObject({ duration: 0 }))', 'ctx.triggerTwoLevel' is undefined)"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "refresh.white",
+          "passed": false,
+          "expected": "刷新事件一次、重复调用不重发、关闭恢复一次",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 0, easingFunction: \"linear\" }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "twoLevel.white",
+          "passed": false,
+          "expected": "二级开关、重复调用不触发普通刷新",
+          "actual": "TypeError: ctx.triggerTwoLevel is not a function. (In 'ctx.triggerTwoLevel(new UTSJSONObject({ duration: 0 }))', 'ctx.triggerTwoLevel' is undefined)"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "refresh.easing.linear",
+          "passed": false,
+          "expected": "指定曲线的刷新与二级开关均完成",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 80, easingFunction }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "refresh.easing.ease",
+          "passed": false,
+          "expected": "指定曲线的刷新与二级开关均完成",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 80, easingFunction }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "refresh.easing.ease-in",
+          "passed": false,
+          "expected": "指定曲线的刷新与二级开关均完成",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 80, easingFunction }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "refresh.easing.ease-out",
+          "passed": false,
+          "expected": "指定曲线的刷新与二级开关均完成",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 80, easingFunction }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "refresh.easing.ease-in-out",
+          "passed": false,
+          "expected": "指定曲线的刷新与二级开关均完成",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 80, easingFunction }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "refresh.defaults",
+          "passed": false,
+          "expected": "不传 options 的刷新及二级开关",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh()', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "refresh.cancel",
+          "passed": false,
+          "expected": "立刻关闭可取消刷新动画且不发 refresh",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 500 }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "twoLevel.cancel",
+          "passed": false,
+          "expected": "立刻关闭可取消二级动画",
+          "actual": "TypeError: ctx.triggerTwoLevel is not a function. (In 'ctx.triggerTwoLevel(new UTSJSONObject({ duration: 500 }))', 'ctx.triggerTwoLevel' is undefined)"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "refresh.disabledScroll",
+          "passed": false,
+          "expected": "禁用滚动仍可程序化刷新及二级开关",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 0 }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "id": "refresh.requireEnabled",
+          "passed": false,
+          "expected": "未开启 refresher-enabled 时不触发",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 0 }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "gestures",
+          "id": "gesture.disabled",
+          "passed": false,
+          "blocked": true,
+          "actual": "当前基座缺少手势验收所需的 scrollEnabled/pagingEnabled/刷新接口"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "gestures",
+          "id": "gesture.enabled",
+          "passed": false,
+          "blocked": true,
+          "actual": "当前基座缺少手势验收所需的 scrollEnabled/pagingEnabled/刷新接口"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "gestures",
+          "id": "gesture.paging",
+          "passed": false,
+          "blocked": true,
+          "actual": "当前基座缺少手势验收所需的 scrollEnabled/pagingEnabled/刷新接口"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "gestures",
+          "id": "gesture.controlsIsolation",
+          "passed": false,
+          "blocked": true,
+          "actual": "当前基座缺少手势验收所需的 scrollEnabled/pagingEnabled/刷新接口"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "gestures",
+          "id": "gesture.refreshDisabled",
+          "passed": false,
+          "blocked": true,
+          "actual": "当前基座缺少手势验收所需的 scrollEnabled/pagingEnabled/刷新接口"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "gestures",
+          "id": "gesture.refreshRestored",
+          "passed": false,
+          "blocked": true,
+          "actual": "当前基座缺少手势验收所需的 scrollEnabled/pagingEnabled/刷新接口"
+        },
+        {
+          "container": "scroll-view",
+          "kind": "gestures",
+          "id": "gesture.twoLevelVisible",
+          "passed": false,
+          "blocked": true,
+          "actual": "当前基座缺少手势验收所需的 scrollEnabled/pagingEnabled/刷新接口"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "context.exec",
+          "passed": false,
+          "expected": "node().exec 获得四个属性及六个方法",
+          "actual": "Error: 期望 全部方法可调用；实际 scrollTo,scrollIntoView,triggerRefresh,closeRefresh,triggerTwoLevel,closeTwoLevel"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "properties.defaults",
+          "passed": false,
+          "expected": "bounces/showScrollbar/scrollEnabled=true,pagingEnabled=false",
+          "actual": "Error: 期望 true,true,true,false；实际 true,true,,"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "properties.bounces.false",
+          "passed": false,
+          "expected": "立即读取和重新获取均为 false",
+          "actual": "Error: 期望 false；实际 true,true,true"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "properties.showScrollbar.false",
+          "passed": false,
+          "expected": "立即读取和重新获取均为 false",
+          "actual": "Error: 期望 false；实际 true,true,true"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "properties.scrollEnabled.false",
+          "passed": false,
+          "expected": "立即读取和重新获取均为 false",
+          "actual": "Error: 期望 原生上下文声明布尔属性；实际 scrollEnabled 缺失"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "properties.scrollEnabled.true",
+          "passed": false,
+          "expected": "立即读取和重新获取均为 true",
+          "actual": "Error: 期望 原生上下文声明布尔属性；实际 scrollEnabled 缺失"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "properties.pagingEnabled.false",
+          "passed": false,
+          "expected": "立即读取和重新获取均为 false",
+          "actual": "Error: 期望 原生上下文声明布尔属性；实际 pagingEnabled 缺失"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "properties.pagingEnabled.true",
+          "passed": false,
+          "expected": "立即读取和重新获取均为 true",
+          "actual": "Error: 期望 原生上下文声明布尔属性；实际 pagingEnabled 缺失"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "scrollTo.disabled",
+          "passed": false,
+          "expected": "禁用手势仍可程序化滚动",
+          "actual": "Error: 期望 支持手势及分页属性；实际 bounces,showScrollbar"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "scrollTo.duration",
+          "passed": false,
+          "expected": "600ms 动画有中间帧且到达 600",
+          "actual": "Error: 期望 0<中间坐标<600；实际 600"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "scrollTo.velocity.0",
+          "passed": false,
+          "expected": "带初速度的动画到达 600",
+          "actual": "Error: 期望 有中间帧；实际 600"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "scrollTo.velocity.1200",
+          "passed": false,
+          "expected": "带初速度的动画到达 600",
+          "actual": "Error: 期望 有中间帧；实际 600"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "scrollTo.velocity.-100",
+          "passed": false,
+          "expected": "带初速度的动画到达 600",
+          "actual": "Error: 期望 有中间帧；实际 600"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "scrollIntoView.start.12",
+          "passed": false,
+          "expected": "已渲染条目按 start 偏移 12",
+          "actual": "Error: 期望 top=912；实际 top=900"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "scrollIntoView.start.-12",
+          "passed": false,
+          "expected": "已渲染条目按 start 偏移 -12",
+          "actual": "Error: 期望 top=888；实际 top=900"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "scrollIntoView.center.0",
+          "passed": false,
+          "expected": "已渲染条目按 center 偏移 0",
+          "actual": "Error: 期望 top=840；实际 top=900"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "scrollIntoView.center.12",
+          "passed": false,
+          "expected": "已渲染条目按 center 偏移 12",
+          "actual": "Error: 期望 top=852；实际 top=900"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "scrollIntoView.center.-12",
+          "passed": false,
+          "expected": "已渲染条目按 center 偏移 -12",
+          "actual": "Error: 期望 top=828；实际 top=900"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "scrollIntoView.end.0",
+          "passed": false,
+          "expected": "已渲染条目按 end 偏移 0",
+          "actual": "Error: 期望 top=780；实际 top=900"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "scrollIntoView.end.12",
+          "passed": false,
+          "expected": "已渲染条目按 end 偏移 12",
+          "actual": "Error: 期望 top=792；实际 top=900"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "scrollIntoView.end.-12",
+          "passed": false,
+          "expected": "已渲染条目按 end 偏移 -12",
+          "actual": "Error: 期望 top=768；实际 top=900"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "scrollIntoView.nearest.0",
+          "passed": false,
+          "expected": "已渲染条目按 nearest 偏移 0",
+          "actual": "Error: 期望 top=800；实际 top=900"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "scrollIntoView.nearest.12",
+          "passed": false,
+          "expected": "已渲染条目按 nearest 偏移 12",
+          "actual": "Error: 期望 top=800；实际 top=900"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "scrollIntoView.nearest.-12",
+          "passed": false,
+          "expected": "已渲染条目按 nearest 偏移 -12",
+          "actual": "Error: 期望 top=800；实际 top=900"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "refresh.none",
+          "passed": false,
+          "expected": "刷新事件一次、重复调用不重发、关闭恢复一次",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 0, easingFunction: \"linear\" }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "twoLevel.none",
+          "passed": false,
+          "expected": "二级开关、重复调用不触发普通刷新",
+          "actual": "TypeError: ctx.triggerTwoLevel is not a function. (In 'ctx.triggerTwoLevel(new UTSJSONObject({ duration: 0 }))', 'ctx.triggerTwoLevel' is undefined)"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "refresh.black",
+          "passed": false,
+          "expected": "刷新事件一次、重复调用不重发、关闭恢复一次",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 0, easingFunction: \"linear\" }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "twoLevel.black",
+          "passed": false,
+          "expected": "二级开关、重复调用不触发普通刷新",
+          "actual": "TypeError: ctx.triggerTwoLevel is not a function. (In 'ctx.triggerTwoLevel(new UTSJSONObject({ duration: 0 }))', 'ctx.triggerTwoLevel' is undefined)"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "refresh.white",
+          "passed": false,
+          "expected": "刷新事件一次、重复调用不重发、关闭恢复一次",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 0, easingFunction: \"linear\" }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "twoLevel.white",
+          "passed": false,
+          "expected": "二级开关、重复调用不触发普通刷新",
+          "actual": "TypeError: ctx.triggerTwoLevel is not a function. (In 'ctx.triggerTwoLevel(new UTSJSONObject({ duration: 0 }))', 'ctx.triggerTwoLevel' is undefined)"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "refresh.easing.linear",
+          "passed": false,
+          "expected": "指定曲线的刷新与二级开关均完成",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 80, easingFunction }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "refresh.easing.ease",
+          "passed": false,
+          "expected": "指定曲线的刷新与二级开关均完成",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 80, easingFunction }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "refresh.easing.ease-in",
+          "passed": false,
+          "expected": "指定曲线的刷新与二级开关均完成",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 80, easingFunction }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "refresh.easing.ease-out",
+          "passed": false,
+          "expected": "指定曲线的刷新与二级开关均完成",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 80, easingFunction }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "refresh.easing.ease-in-out",
+          "passed": false,
+          "expected": "指定曲线的刷新与二级开关均完成",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 80, easingFunction }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "refresh.defaults",
+          "passed": false,
+          "expected": "不传 options 的刷新及二级开关",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh()', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "refresh.cancel",
+          "passed": false,
+          "expected": "立刻关闭可取消刷新动画且不发 refresh",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 500 }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "twoLevel.cancel",
+          "passed": false,
+          "expected": "立刻关闭可取消二级动画",
+          "actual": "TypeError: ctx.triggerTwoLevel is not a function. (In 'ctx.triggerTwoLevel(new UTSJSONObject({ duration: 500 }))', 'ctx.triggerTwoLevel' is undefined)"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "refresh.disabledScroll",
+          "passed": false,
+          "expected": "禁用滚动仍可程序化刷新及二级开关",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 0 }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "id": "refresh.requireEnabled",
+          "passed": false,
+          "expected": "未开启 refresher-enabled 时不触发",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 0 }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "container": "list-view",
+          "kind": "gestures",
+          "id": "gesture.disabled",
+          "passed": false,
+          "blocked": true,
+          "actual": "当前基座缺少手势验收所需的 scrollEnabled/pagingEnabled/刷新接口"
+        },
+        {
+          "container": "list-view",
+          "kind": "gestures",
+          "id": "gesture.enabled",
+          "passed": false,
+          "blocked": true,
+          "actual": "当前基座缺少手势验收所需的 scrollEnabled/pagingEnabled/刷新接口"
+        },
+        {
+          "container": "list-view",
+          "kind": "gestures",
+          "id": "gesture.paging",
+          "passed": false,
+          "blocked": true,
+          "actual": "当前基座缺少手势验收所需的 scrollEnabled/pagingEnabled/刷新接口"
+        },
+        {
+          "container": "list-view",
+          "kind": "gestures",
+          "id": "gesture.controlsIsolation",
+          "passed": false,
+          "blocked": true,
+          "actual": "当前基座缺少手势验收所需的 scrollEnabled/pagingEnabled/刷新接口"
+        },
+        {
+          "container": "list-view",
+          "kind": "gestures",
+          "id": "gesture.refreshDisabled",
+          "passed": false,
+          "blocked": true,
+          "actual": "当前基座缺少手势验收所需的 scrollEnabled/pagingEnabled/刷新接口"
+        },
+        {
+          "container": "list-view",
+          "kind": "gestures",
+          "id": "gesture.refreshRestored",
+          "passed": false,
+          "blocked": true,
+          "actual": "当前基座缺少手势验收所需的 scrollEnabled/pagingEnabled/刷新接口"
+        },
+        {
+          "container": "list-view",
+          "kind": "gestures",
+          "id": "gesture.twoLevelVisible",
+          "passed": false,
+          "blocked": true,
+          "actual": "当前基座缺少手势验收所需的 scrollEnabled/pagingEnabled/刷新接口"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "context.exec",
+          "passed": false,
+          "expected": "node().exec 获得四个属性及六个方法",
+          "actual": "Error: 期望 全部方法可调用；实际 scrollTo,scrollIntoView,triggerRefresh,closeRefresh,triggerTwoLevel,closeTwoLevel"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "properties.defaults",
+          "passed": false,
+          "expected": "bounces/showScrollbar/scrollEnabled=true,pagingEnabled=false",
+          "actual": "Error: 期望 true,true,true,false；实际 true,true,,"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "properties.bounces.false",
+          "passed": false,
+          "expected": "立即读取和重新获取均为 false",
+          "actual": "Error: 期望 false；实际 true,true,true"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "properties.showScrollbar.false",
+          "passed": false,
+          "expected": "立即读取和重新获取均为 false",
+          "actual": "Error: 期望 false；实际 true,true,true"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "properties.scrollEnabled.false",
+          "passed": false,
+          "expected": "立即读取和重新获取均为 false",
+          "actual": "Error: 期望 原生上下文声明布尔属性；实际 scrollEnabled 缺失"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "properties.scrollEnabled.true",
+          "passed": false,
+          "expected": "立即读取和重新获取均为 true",
+          "actual": "Error: 期望 原生上下文声明布尔属性；实际 scrollEnabled 缺失"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "properties.pagingEnabled.false",
+          "passed": false,
+          "expected": "立即读取和重新获取均为 false",
+          "actual": "Error: 期望 原生上下文声明布尔属性；实际 pagingEnabled 缺失"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "properties.pagingEnabled.true",
+          "passed": false,
+          "expected": "立即读取和重新获取均为 true",
+          "actual": "Error: 期望 原生上下文声明布尔属性；实际 pagingEnabled 缺失"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "scrollTo.disabled",
+          "passed": false,
+          "expected": "禁用手势仍可程序化滚动",
+          "actual": "Error: 期望 支持手势及分页属性；实际 bounces,showScrollbar"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "scrollTo.duration",
+          "passed": false,
+          "expected": "600ms 动画有中间帧且到达 600",
+          "actual": "Error: 期望 0<中间坐标<600；实际 600"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "scrollTo.velocity.0",
+          "passed": false,
+          "expected": "带初速度的动画到达 600",
+          "actual": "Error: 期望 有中间帧；实际 600"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "scrollTo.velocity.1200",
+          "passed": false,
+          "expected": "带初速度的动画到达 600",
+          "actual": "Error: 期望 有中间帧；实际 600"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "scrollTo.velocity.-100",
+          "passed": false,
+          "expected": "带初速度的动画到达 600",
+          "actual": "Error: 期望 有中间帧；实际 600"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "scrollIntoView.start.12",
+          "passed": false,
+          "expected": "已渲染条目按 start 偏移 12",
+          "actual": "Error: 期望 top=674；实际 top=662"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "scrollIntoView.start.-12",
+          "passed": false,
+          "expected": "已渲染条目按 start 偏移 -12",
+          "actual": "Error: 期望 top=650；实际 top=662"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "scrollIntoView.center.0",
+          "passed": false,
+          "expected": "已渲染条目按 center 偏移 0",
+          "actual": "Error: 期望 top=627；实际 top=662"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "scrollIntoView.center.12",
+          "passed": false,
+          "expected": "已渲染条目按 center 偏移 12",
+          "actual": "Error: 期望 top=639；实际 top=662"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "scrollIntoView.center.-12",
+          "passed": false,
+          "expected": "已渲染条目按 center 偏移 -12",
+          "actual": "Error: 期望 top=615；实际 top=662"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "scrollIntoView.end.0",
+          "passed": false,
+          "expected": "已渲染条目按 end 偏移 0",
+          "actual": "Error: 期望 top=592；实际 top=662"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "scrollIntoView.end.12",
+          "passed": false,
+          "expected": "已渲染条目按 end 偏移 12",
+          "actual": "Error: 期望 top=604；实际 top=662"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "scrollIntoView.end.-12",
+          "passed": false,
+          "expected": "已渲染条目按 end 偏移 -12",
+          "actual": "Error: 期望 top=580；实际 top=662"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "scrollIntoView.nearest.0",
+          "passed": false,
+          "expected": "已渲染条目按 nearest 偏移 0",
+          "actual": "Error: 期望 top=592；实际 top=662"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "scrollIntoView.nearest.12",
+          "passed": false,
+          "expected": "已渲染条目按 nearest 偏移 12",
+          "actual": "Error: 期望 top=604；实际 top=662"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "scrollIntoView.nearest.-12",
+          "passed": false,
+          "expected": "已渲染条目按 nearest 偏移 -12",
+          "actual": "Error: 期望 top=580；实际 top=662"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "refresh.none",
+          "passed": false,
+          "expected": "刷新事件一次、重复调用不重发、关闭恢复一次",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 0, easingFunction: \"linear\" }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "twoLevel.none",
+          "passed": false,
+          "expected": "二级开关、重复调用不触发普通刷新",
+          "actual": "TypeError: ctx.triggerTwoLevel is not a function. (In 'ctx.triggerTwoLevel(new UTSJSONObject({ duration: 0 }))', 'ctx.triggerTwoLevel' is undefined)"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "refresh.black",
+          "passed": false,
+          "expected": "刷新事件一次、重复调用不重发、关闭恢复一次",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 0, easingFunction: \"linear\" }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "twoLevel.black",
+          "passed": false,
+          "expected": "二级开关、重复调用不触发普通刷新",
+          "actual": "TypeError: ctx.triggerTwoLevel is not a function. (In 'ctx.triggerTwoLevel(new UTSJSONObject({ duration: 0 }))', 'ctx.triggerTwoLevel' is undefined)"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "refresh.white",
+          "passed": false,
+          "expected": "刷新事件一次、重复调用不重发、关闭恢复一次",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 0, easingFunction: \"linear\" }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "twoLevel.white",
+          "passed": false,
+          "expected": "二级开关、重复调用不触发普通刷新",
+          "actual": "TypeError: ctx.triggerTwoLevel is not a function. (In 'ctx.triggerTwoLevel(new UTSJSONObject({ duration: 0 }))', 'ctx.triggerTwoLevel' is undefined)"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "refresh.easing.linear",
+          "passed": false,
+          "expected": "指定曲线的刷新与二级开关均完成",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 80, easingFunction }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "refresh.easing.ease",
+          "passed": false,
+          "expected": "指定曲线的刷新与二级开关均完成",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 80, easingFunction }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "refresh.easing.ease-in",
+          "passed": false,
+          "expected": "指定曲线的刷新与二级开关均完成",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 80, easingFunction }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "refresh.easing.ease-out",
+          "passed": false,
+          "expected": "指定曲线的刷新与二级开关均完成",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 80, easingFunction }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "refresh.easing.ease-in-out",
+          "passed": false,
+          "expected": "指定曲线的刷新与二级开关均完成",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 80, easingFunction }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "refresh.defaults",
+          "passed": false,
+          "expected": "不传 options 的刷新及二级开关",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh()', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "refresh.cancel",
+          "passed": false,
+          "expected": "立刻关闭可取消刷新动画且不发 refresh",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 500 }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "twoLevel.cancel",
+          "passed": false,
+          "expected": "立刻关闭可取消二级动画",
+          "actual": "TypeError: ctx.triggerTwoLevel is not a function. (In 'ctx.triggerTwoLevel(new UTSJSONObject({ duration: 500 }))', 'ctx.triggerTwoLevel' is undefined)"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "refresh.disabledScroll",
+          "passed": false,
+          "expected": "禁用滚动仍可程序化刷新及二级开关",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 0 }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "id": "refresh.requireEnabled",
+          "passed": false,
+          "expected": "未开启 refresher-enabled 时不触发",
+          "actual": "TypeError: ctx.triggerRefresh is not a function. (In 'ctx.triggerRefresh(new UTSJSONObject({ duration: 0 }))', 'ctx.triggerRefresh' is undefined)"
+        },
+        {
+          "container": "waterflow",
+          "kind": "gestures",
+          "id": "gesture.disabled",
+          "passed": false,
+          "blocked": true,
+          "actual": "当前基座缺少手势验收所需的 scrollEnabled/pagingEnabled/刷新接口"
+        },
+        {
+          "container": "waterflow",
+          "kind": "gestures",
+          "id": "gesture.enabled",
+          "passed": false,
+          "blocked": true,
+          "actual": "当前基座缺少手势验收所需的 scrollEnabled/pagingEnabled/刷新接口"
+        },
+        {
+          "container": "waterflow",
+          "kind": "gestures",
+          "id": "gesture.paging",
+          "passed": false,
+          "blocked": true,
+          "actual": "当前基座缺少手势验收所需的 scrollEnabled/pagingEnabled/刷新接口"
+        },
+        {
+          "container": "waterflow",
+          "kind": "gestures",
+          "id": "gesture.controlsIsolation",
+          "passed": false,
+          "blocked": true,
+          "actual": "当前基座缺少手势验收所需的 scrollEnabled/pagingEnabled/刷新接口"
+        },
+        {
+          "container": "waterflow",
+          "kind": "gestures",
+          "id": "gesture.refreshDisabled",
+          "passed": false,
+          "blocked": true,
+          "actual": "当前基座缺少手势验收所需的 scrollEnabled/pagingEnabled/刷新接口"
+        },
+        {
+          "container": "waterflow",
+          "kind": "gestures",
+          "id": "gesture.refreshRestored",
+          "passed": false,
+          "blocked": true,
+          "actual": "当前基座缺少手势验收所需的 scrollEnabled/pagingEnabled/刷新接口"
+        },
+        {
+          "container": "waterflow",
+          "kind": "gestures",
+          "id": "gesture.twoLevelVisible",
+          "passed": false,
+          "blocked": true,
+          "actual": "当前基座缺少手势验收所需的 scrollEnabled/pagingEnabled/刷新接口"
+        }
+      ]
+    },
+    {
+      "platform": "harmony",
+      "passed": 189,
+      "failed": 0,
+      "blocked": 0,
+      "suites": [
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "passed": 58,
+          "failed": 0,
+          "blocked": 0
+        },
+        {
+          "container": "scroll-view",
+          "kind": "gestures",
+          "passed": 7,
+          "failed": 0,
+          "blocked": 0
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "passed": 55,
+          "failed": 0,
+          "blocked": 0
+        },
+        {
+          "container": "list-view",
+          "kind": "gestures",
+          "passed": 7,
+          "failed": 0,
+          "blocked": 0
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "passed": 55,
+          "failed": 0,
+          "blocked": 0
+        },
+        {
+          "container": "waterflow",
+          "kind": "gestures",
+          "passed": 7,
+          "failed": 0,
+          "blocked": 0
+        }
+      ],
+      "failures": []
+    }
+  ],
+  "missing": [],
+  "passed": 386,
+  "failed": 160,
+  "blocked": 21
+}

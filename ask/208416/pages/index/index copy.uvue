@@ -1,0 +1,16 @@
+<template>
+	<view style="flex: 1;background-color: #d1d1d1;">
+		<list-view :scroll-y="true" bounces="true" show-scrollbar="true" style="flex: 1;">
+			<sticky-item></sticky-item>
+		</list-view>
+	</view>
+</template>
+
+<script>
+	import StickyItem from './sticky-item.uvue'
+	export default {
+		components: {
+			StickyItem
+		},
+	}
+</script>

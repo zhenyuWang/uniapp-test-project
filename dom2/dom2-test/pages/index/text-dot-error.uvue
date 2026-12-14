@@ -1,0 +1,16 @@
+<template>
+	<view class="card">
+		<text class="title" max-lines="1">正在连</text>
+		<text class="title" max-lines="1">正在连接</text>
+		<text class="title" max-lines="1">正在连接中</text>
+	</view>
+</template>
+
+<style>
+	.card {
+		align-items: center;
+	}
+	.title {
+		text-overflow: ellipsis;
+	}
+</style>

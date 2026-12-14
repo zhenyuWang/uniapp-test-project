@@ -6,6 +6,11 @@ describe('index', () => {
     expect(page.path).toBe(HOME_PATH)
     await page.waitFor('view')
   })
+  // it('component props', async () => {
+  //   const foo = await page.$('#foo')
+  //   const data = await foo.data('str')
+  //   console.log('data--------', data)
+  // })
   // it('pageStack', async () => {
   //   const pageStack = await program.pageStack()
   //   expect(pageStack.length).toBe(1)
@@ -76,21 +81,21 @@ describe('index', () => {
   //     path: "static/screenshot.png"
   //   })
   // });
-  it('mockUniMethod', async () => {
-    // 有问题
-    await program.mockUniMethod(
-      'getStorageSync',
-      function(key, defVal) {
-        if (key === 'name') return 'redhoodsu'
-        if (key === 'sex') return 'male'
-        return defVal
-      },
-      'unknown',
-    )
-    console.log('1111111111111111', await program.callUniMethod('getStorageSync', 'name'))
-    console.log('222222222222222', await program.callUniMethod('getStorageSync', 'sex'))
-    console.log('3333333333333333', await program.callUniMethod('getStorageSync', 'test'))
-  });
+  // it('mockUniMethod', async () => {
+  //   // 有问题
+  //   await program.mockUniMethod(
+  //     'getStorageSync',
+  //     function(key, defVal) {
+  //       if (key === 'name') return 'redhoodsu'
+  //       if (key === 'sex') return 'male'
+  //       return defVal
+  //     },
+  //     'unknown',
+  //   )
+  //   console.log('1111111111111111', await program.callUniMethod('getStorageSync', 'name'))
+  //   console.log('222222222222222', await program.callUniMethod('getStorageSync', 'sex'))
+  //   console.log('3333333333333333', await program.callUniMethod('getStorageSync', 'test'))
+  // });
   // it('value', async () => {
   //   const input = await page.$('#input')
   //   const value = await input.value()
@@ -110,4 +115,13 @@ describe('index', () => {
   //     expect(await listItemTexts[i].text()).toBe(listData[i])
   //   }
   // });
+  it('element data', async () => {
+    const foo = await page.$('#foo')
+    console.log('foo', foo)
+    const fooData = await foo.data()
+    console.log('fooData', fooData)
+    // await program.screenshot({
+    //   path: "static/screenshot.png"
+    // })
+  })
 });

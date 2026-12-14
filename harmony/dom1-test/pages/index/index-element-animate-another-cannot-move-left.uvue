@@ -1,0 +1,85 @@
+<template>
+  <view>
+   <view id="box" class="box" @touchmove="handleBoxTouchMove" @touchend="handleBoxTouchEnd">
+    </view>
+    <view id="dot" class="dot" :style="{top: `${dotTop}px`, left:`${dotLeft}px`}"></view>
+    <button class="btn" @click="create">create</button>
+  </view>
+</template>
+
+<script>
+  export default {
+    data() {
+      return {
+        preX: -1,
+        preY: -1,
+        dotLeft: 0,
+        dotTop: 350,
+      }
+    },
+    methods: {
+      create() {
+        const box = uni.getElementById('box')!
+
+        const p = uni.createElement('text') as UniTextElement
+        (p as UniTextElement).setAnyAttribute('value', ' 这里是文字')
+        p.style.setProperty('position', 'absolute')
+        p.style.setProperty('left', '100%')
+        p.style.setProperty('transform', 'translateX(0%)')
+        
+        box.appendChild(p)
+        p.animate(
+          [
+            { left: '100%', transform: "translateX(0%)" },
+            { left: '0%', transform: `translateX(-100%)` },
+          ],
+          {
+            duration: 3000,
+            easing: 'linear'
+          },
+        )
+      },
+      handleBoxTouchMove(e){
+        const clientX = e.changedTouches[0].clientX;
+        const clientY = e.changedTouches[0].clientY;
+        if (this.preX == -1) {
+          this.preX = clientX;
+          this.preY = clientY;
+        } else {
+          const xDiff = clientX - this.preX;
+          this.preX = clientX;
+          this.dotLeft += xDiff;
+          
+          const yDiff = clientY - this.preY;
+          this.preY = clientY;
+          this.dotTop += yDiff;
+        }
+      },
+      handleBoxTouchEnd(){
+        this.preX = -1
+        this.preY = -1
+      }
+    }
+  }
+</script>
+
+<style>
+  .box {
+    height: 300px;
+    margin-top: 40px;
+    margin-bottom: 10px;
+    position: relative;
+    border: 1px solid red;
+  }
+  .dot{
+    width: 14px;
+    height: 14px;
+    position: absolute;
+    top: 350px;
+    border-radius: 7px;
+    background-color: blue;
+  }
+  .btn{
+    margin-top: 200px;
+  }
+</style>

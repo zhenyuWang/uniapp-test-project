@@ -1,0 +1,53 @@
+<template>
+  <view style="width: 100%;height: 300px;position: relative;">
+    <text :class="class" id="boxText">11111111111111</text>
+  </view>
+  <button @click="start">start</button>
+</template>
+
+<script>
+  export default {
+    data() {
+      return {
+        class: 'danmu-text'
+      }
+    },
+    methods: {
+      start() {
+      //   const boxText = uni.getElementById('boxText')!
+      //   boxText.animate(
+      //     [
+      //       // 用 px 动画效果符合预期 android transform 无效
+      //       { left: '90%', transform: 'translateX(0)' },
+      //       // 用 % 动画效果不符合预期,可以与 web 对比查看差异
+      //       // { left: '90%', transform: 'translateX(0)' },
+      //       { left: '0%', transform: 'translateX(-100%)' },
+      //     ],
+      //     {
+      //       duration: 1000,
+      //       easing: 'linear'
+      //     },
+      //   )
+        this.class = this.class == 'danmu-text ani' ? 'danmu-text' : 'danmu-text ani'
+      }
+    }
+  }
+</script>
+
+<style>
+  .danmu-text {
+    font-size: 14px;
+    line-height: 14px;
+    position: absolute;
+    color: #000;
+    white-space: nowrap;
+    left: 90%;
+    transform: translateX(0);
+   transition-property: left, transform;
+    transition-duration: 1s;
+  }
+ .ani {
+    left: 0%;
+    transform: translateX(-100%);
+  }
+</style>

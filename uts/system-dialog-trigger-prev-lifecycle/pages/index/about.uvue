@@ -1,0 +1,23 @@
+<template>
+	<view>
+		<text>this is about</text>
+		<button @click="openDialog('/pages/index/dialog1?name=dialog1')">open dialog 1</button>
+	</view>
+</template>
+
+<script>
+	export default {
+		methods: {
+			openDialog(url : string) {
+				uni.showActionSheet({
+					itemList: ['1', '2', '3']
+				})
+				setTimeout(() => {
+					uni.openDialogPage({
+						url,
+					})
+				}, 2000)
+			}
+		}
+	}
+</script>

@@ -1,0 +1,20 @@
+<template>
+  <view>
+    <view class="box box1"></view>
+    <view class="box box2"></view>
+  </view>
+</template>
+
+
+<style>
+  .box{
+    width: 300px;
+    height: 100px;
+  }
+  .box1{
+    background: linear-gradient(to right, red, 40%, blue);
+  }
+  .box2{
+    background: linear-gradient(to right, red, blue);
+  }
+</style>

@@ -1,0 +1,232 @@
+<template>
+<view class="change-password-page">
+
+	<!-- 表单区域 -->
+	<scroll-view class="form-container" scroll-y>
+		<!-- 当前密码 -->
+		<view class="input-group">
+			<text class="label">当前密码</text>
+			<view class="input-wrapper">
+				<input v-model="currentPassword" :password="!showCurrentPassword" placeholder="请输入当前密码"
+					class="password-input" />
+			</view>
+		</view>
+
+		<!-- 新密码 -->
+		<view class="input-group">
+			<text class="label">新密码</text>
+			<view class="input-wrapper">
+				<input v-model="newPassword" :password="!showNewPassword" placeholder="请输入新密码"
+					class="password-input" />
+			</view>
+			<!-- 密码强度指示器 -->
+			<view class="strength-indicator">
+				<view class="bar">
+					<view class="fill"
+						:style="`width: ${passwordStrength.width}; background-color: ${passwordStrength.color}`">
+					</view>
+				</view>
+				<text class="strength-text">{{ passwordStrength.text }}</text>
+			</view>
+		</view>
+
+		<!-- 确认密码 -->
+		<view class="input-group">
+			<text class="label">确认密码</text>
+			<view class="input-wrapper">
+				<input v-model="confirmPassword" :password="!showConfirmPassword" placeholder="请再次输入新密码"
+					class="password-input" />
+			</view>
+		</view>
+
+		<!-- 安全性提示 -->
+		<text class="security-tip">请确保密码至少8位，包含字母和数字</text>
+
+		<!-- 提交按钮 -->
+		<button type="primary" :disabled="!isFormValid" :loading="isSubmitting" @click="handleSubmit">
+			{{ isSubmitting ? '提交中...' : '保存更改' }}
+		</button>
+	</scroll-view>
+</view>
+</template>
+
+<script lang="ts" setup>
+import { ref, computed, watch } from 'vue';
+
+// 类型定义
+type PasswordStrength = {
+	width : string;
+	color : string;
+	text : string;
+}
+
+// 输入字段模型
+const currentPassword = ref('');
+const newPassword = ref('');
+const confirmPassword = ref('');
+
+// 密码可见性控制
+const showCurrentPassword = ref(false);
+const showNewPassword = ref(false);
+const showConfirmPassword = ref(false);
+
+// 提交状态
+const isSubmitting = ref(false);
+
+// 切换密码可见性函数
+const toggleCurrentPasswordVisibility = () => {
+	showCurrentPassword.value = !showCurrentPassword.value;
+};
+
+const toggleNewPasswordVisibility = () => {
+	showNewPassword.value = !showNewPassword.value;
+};
+
+const toggleConfirmPasswordVisibility = () => {
+	showConfirmPassword.value = !showConfirmPassword.value;
+};
+
+// 返回上一页
+const goBack = () => {
+	uni.navigateBack();
+};
+
+// 计算密码强度
+const passwordStrength = computed(() : PasswordStrength => {
+	const password = newPassword.value;
+	let score = 0;
+
+	if (password.length >= 8) score += 1;
+	if (/[a-z]/.test(password)) score += 1;
+	if (/[A-Z]/.test(password)) score += 1;
+	if (/\d/.test(password)) score += 1;
+	if (/[^a-zA-Z\d]/.test(password)) score += 1;
+
+	let width = '0%';
+	let color = '#e0e0e0';
+	let text = '密码强度';
+
+	if (score <= 2) {
+		width = '33%';
+		color = '#F44336';
+		text = '密码强度：弱';
+	} else if (score <= 4) {
+		width = '66%';
+		color = '#FFC107';
+		text = '密码强度：中等';
+	} else if (score > 4) {
+		width = '100%';
+		color = '#4CAF50';
+		text = '密码强度：强';
+	}
+
+	return {
+		width: width,
+		color: color,
+		text: text
+	};
+});
+
+// 表单验证逻辑
+const isFormValid = computed(() => {
+	return (
+		currentPassword.value.length > 0 &&
+		newPassword.value.length >= 8 &&
+		confirmPassword.value == newPassword.value
+	);
+});
+
+// 提交处理
+const handleSubmit = async () => {
+	if (!isFormValid.value || isSubmitting.value) return;
+	
+	console.log('handleSubmit')
+};
+
+onLoad((event : OnLoadOptions) => {
+	// 初始化逻辑（如果需要）
+});
+</script>
+
+<style>
+.change-password-page {
+display: flex;
+flex-direction: column;
+flex: 1;
+background-color: #f9f9f9;
+}
+
+.form-container {
+	flex: 1;
+	padding: 40rpx 30rpx;
+}
+
+.input-group {
+	display: flex;
+	flex-direction: column;
+	margin-bottom: 40rpx;
+}
+
+.label {
+	font-size: 28rpx;
+	color: #333333;
+	margin-bottom: 16rpx;
+}
+
+.input-wrapper {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	background-color: #ffffff;
+	border-radius: 12rpx;
+	padding: 0 20rpx;
+	border: 2rpx solid #e0e0e0;
+	transition: border-color 0.3s ease;
+}
+
+.input-wrapper:focus-within {
+	border-color: #4a90e2;
+}
+
+.password-input {
+	flex: 1;
+	padding: 24rpx 0;
+	font-size: 28rpx;
+	color: #333333;
+}
+
+.strength-indicator {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	margin-top: 20rpx;
+}
+
+.bar {
+	flex: 1;
+	height: 12rpx;
+	background-color: #e0e0e0;
+	border-radius: 6rpx;
+	overflow: hidden;
+	margin-right: 20rpx;
+}
+
+.fill {
+	height: 100%;
+	border-radius: 6rpx;
+	transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.strength-text {
+	font-size: 24rpx;
+	color: #888888;
+	white-space: nowrap;
+}
+
+.security-tip {
+	font-size: 24rpx;
+	color: #888888;
+	margin-top: -10rpx;
+	margin-bottom: 50rpx;
+}
+</style>

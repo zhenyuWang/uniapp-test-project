@@ -1,0 +1,27 @@
+{
+	"pages": [
+		{
+			"path": "pages/index/index",
+			"style": {
+				"navigationBarTitleText": "uni-app"
+			}
+		},{
+			"path": "pages/download-file/download-file",
+			"style": {
+				"navigationBarTitleText": "download-file"
+			}
+		},{
+			"path": "pages/get-device-info/get-device-info",
+			"style": {
+				"navigationBarTitleText": "get-device-info"
+			}
+		}
+	],
+	"globalStyle": {
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "uni-app",
+		"navigationBarBackgroundColor": "#F8F8F8",
+		"backgroundColor": "#F8F8F8"
+	},
+	"uniIdRouter": {}
+}

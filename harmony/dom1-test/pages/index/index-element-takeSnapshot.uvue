@@ -1,0 +1,50 @@
+<template>
+  <view>
+      <button type="primary" @tap="snapshot">
+        点击截图并替换显示下方图片
+      </button>
+      <image class="img" :src="snapImage"></image>
+      <view id="box" class="box">
+        <text>box</text>
+      </view>
+    </view>
+</template>
+
+<script>
+  export default {
+    data(){
+      return {
+        snapImage: '/static/logo.png'
+      }
+    },
+    methods: {
+      snapshot(){
+        const box = uni.getElementById('box')!
+        box.takeSnapshot({
+          success: (res) => {
+            console.log('wzf res', res)
+            this.snapImage = res.tempFilePath
+          },
+          fail: (err) => {
+            console.log('wzf err', err)
+          },
+        })
+      }
+    }
+  }
+</script>
+
+<style>
+  .img{
+    width: 300px;
+    height: 300px;
+    border:  1px solid red;
+  }
+  .box{
+    width: 200px;
+    height: 200px;
+    background-color: #00ff00;
+    border-radius: 6px;
+    margin:  10px;
+  }
+</style>

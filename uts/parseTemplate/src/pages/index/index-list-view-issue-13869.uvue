@@ -1,0 +1,46 @@
+<template>
+	<button style="height:34px" @click="clear">清空</button>
+	<button style="height:34px" @click="init">init</button>
+	<list-view style="flex: 1">
+		<template v-for="item in items">
+			<list-item type="1" @click="toggleClick(item)">
+				<text style="line-height: 28px;background:#333;color:#FFFFFF">点两下这里 然后再点切换 {{ item['text'] }}</text>
+			</list-item>
+			<template v-if="expandIds.includes(item['id'] as string)">
+				<template v-for="sub in (item['items'] as UTSJSONObject[])">
+					<list-item type="2">
+						<text>{{ sub['text'] }}</text>
+					</list-item>
+				</template>
+			</template>
+		</template>
+	</list-view>
+</template>
+<script setup>
+const items = ref([] as UTSJSONObject[])
+const expandIds = ref([] as string[])
+
+function clear() {
+	expandIds.value = []
+	items.value = []
+}
+function init() {
+  	items.value = [
+			{id:'1', text: '1', items: [{text:'1-1'}]},
+		] as UTSJSONObject[]
+		
+		expandIds.value = items.value.map((item):string => item['id'] as string)
+}
+
+function toggleClick(item:UTSJSONObject) {
+	const index = expandIds.value.findIndex((id):boolean => id == (item['id'] as string))
+	if(index < 0) {
+		expandIds.value.push(item['id'] as string)
+		return
+	}
+	
+	expandIds.value.splice(index, 1)
+}
+</script>
+<style lang="scss" scoped>
+</style>

@@ -1,0 +1,51 @@
+<template>
+	<view>
+    <text>2.0 test v-show</text>
+		<text v-if="isTrue">v-if with true</text>
+		<text v-if="isFalse">v-if with false</text>
+    <text v-show="isTrue">v-show with true</text>
+    <text v-show="isFalse">v-show with false</text>
+    <view v-show="isTrue">v-show view with true</view>
+    <view v-show="isFalse">v-show view with false</view>
+		<text>no v-if v-show</text>
+    <Foo v-if="isTrue" />
+    <view><text>分隔1</text></view>
+    <Foo v-show="isTrue" :parentBoolean="isFalse" />
+    <view><text>分隔2</text></view>
+    <Foo :parentBoolean="isFalse" />
+    <button @click="toggleTrueFalse">toggleTrueFalse</button>
+    <navigator url="/pages/about/about">go about</navigator>
+    <share-element key='test'></share-element>
+	</view>
+</template>
+
+<script>
+  import Foo from './Foo.uvue'
+	export default {
+    components: {Foo},
+		data() {
+			return {
+        str: 'default str',
+				isTrue: true,
+        isFalse: false
+			}
+		},
+    onReady(){
+      const uniPage = this.$page
+      console.log('uniPage',uniPage)
+      const pages = getCurrentPages()
+      console.log('pages',pages)
+    },
+    methods: {
+      toggleTrueFalse(){
+        // this.isTrue = !this.isTrue
+        // this.isFalse = !this.isFalse
+        uni.chooseLocation({
+          complete(){
+            console.log('1111111111')
+          }
+        })
+      }
+    }
+	}
+</script>

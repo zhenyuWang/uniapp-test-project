@@ -1,0 +1,6 @@
+<script setup lang="uts">
+	onAppShow(() => {
+		console.log('App Show')
+	})
+	
+</script>

@@ -1,0 +1,32 @@
+<template>
+	<view>
+		<text class="title">{{title}}</text>
+		<button @click="changePage">changePage</button>
+		<view v-for="item in 3000" :key="item">
+			<text>{{item}}</text>
+		</view>
+	</view>
+</template>
+
+<script>
+	export default {
+		data() {
+			return {
+				title: 'about'
+			}
+		},
+		methods: {
+			changePage() {
+
+			}
+		}
+	}
+</script>
+
+<style>
+	.title {
+		font-size: 18px;
+		color: #8f8f94;
+		text-align: center;
+	}
+</style>

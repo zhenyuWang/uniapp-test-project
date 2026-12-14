@@ -1,0 +1,90 @@
+<template>
+	<view>
+		<button @click="showActionSheet1">showActionSheet appTheme auto</button>
+		<button @click="showActionSheet2">showActionSheet appTheme dark</button>
+		<button @click="showActionSheet3">showActionSheet appTheme light</button>
+	</view>
+</template>
+
+<script>
+	export default {
+		data() {
+			return {
+				title: 'Hello'
+			}
+		},
+    onLoad(){
+      
+    },
+		methods: {
+      showActionSheet1(){
+        // #ifdef APP
+        uni.setAppTheme({
+          theme: 'auto'
+        })
+        // #endif	
+        // const systemInfo = uni.getSystemInfoSync()
+        // console.log('theme info', systemInfo.osTheme, systemInfo.appTheme)
+        uni.showActionSheet({
+          itemList: ['A', 'B', 'C'],
+          // cancelText: 'cancel',
+          // backgroundColor: '#00ff00',
+					success: (res) => {
+					  console.log('success res:', res)
+					},
+					fail: (res) => {
+					  console.log('fail res:', res)
+					},
+          complete: (res) => {
+            console.log('complete res:', res)
+          }
+        })
+				// setTimeout(() => {
+				// 	uni.reLaunch({
+				// 		url: '/pages/about/about'
+				// 	})
+				// }, 2000)
+      },
+      showActionSheet2(){
+				// #ifdef APP
+        uni.setAppTheme({
+          theme: 'dark'
+        })
+				// #endif	
+        // const systemInfo = uni.getSystemInfoSync()
+        // console.log('theme info', systemInfo.osTheme, systemInfo.appTheme)
+        uni.showActionSheet({
+					title: 'aaa',
+          itemList: ['A', 'B', 'C'],
+          cancelText: 'cancel',
+          // backgroundColor: '#00ff00',
+          complete: (res) => {
+            console.log('res:', res)
+          }
+        })
+				setTimeout(() => {
+					console.log('before hideActionSheet-------------')
+					uni.hideActionSheet()
+				}, 2000)
+      },
+      showActionSheet3(){
+        // #ifdef APP
+        uni.setAppTheme({
+          theme: 'light'
+        })
+        // #endif	
+        // const systemInfo = uni.getSystemInfoSync()
+        // console.log('theme info', systemInfo.osTheme, systemInfo.appTheme)
+        uni.showActionSheet({
+					title: 'title',
+          itemList: ['A', 'B', 'C','D','E','F','G','H'],
+          cancelText: 'cancel',
+          // backgroundColor: '#00ff00',
+          complete: (res) => {
+            console.log('res:', res)
+          }
+        })
+      }
+		}
+	}
+</script>

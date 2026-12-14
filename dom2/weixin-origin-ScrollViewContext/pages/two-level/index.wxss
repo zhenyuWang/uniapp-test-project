@@ -1,0 +1,22 @@
+@import '../index/index.wxss';
+
+.page { height: auto; min-height: 100vh; }
+.back-link { margin-right: 24rpx; padding: 16rpx 0; color: #098947; font-size: 27rpx; }
+.title { font-size: 34rpx; }
+.status-text { flex: 1; }
+.state-detail { display: block; padding-bottom: 12rpx; color: #526170; font-size: 23rpx; }
+.list-hint { display: block; line-height: 34rpx; }
+.two-level-scroll { height: 160px; margin-top: 18rpx; border: 1px solid #c9dace; border-radius: 12rpx; background: #fff; }
+.two-level-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 160px;
+  padding: 20rpx;
+  background: #b7eed6;
+}
+.panel-title { font-size: 30rpx; font-weight: 600; color: #176849; }
+.panel-hint { margin-top: 12rpx; color: #408069; font-size: 22rpx; }
+.panel-close { margin-top: 20rpx; padding: 0 24rpx; border-radius: 12rpx; background: #fff; color: #098947; font-size: 24rpx; line-height: 60rpx; }

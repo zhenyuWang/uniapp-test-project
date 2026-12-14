@@ -1,0 +1,21 @@
+<template>
+  <view>
+    <text>{{title}}</text>
+  </view>
+</template>
+
+<script>
+  export default {
+    data() {
+      return {
+        title: 'Hello'
+      }
+    },
+    onReady() {
+      const app = getApp()
+      app.vm!.test()
+      const toolName = this.$tool.computedName()
+      console.log('toolName', toolName)
+    }
+  }
+</script>

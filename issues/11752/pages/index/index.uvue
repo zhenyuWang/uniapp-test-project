@@ -1,0 +1,31 @@
+<template>
+  <view class="p-10">
+    <text>title: {{title}}</text>
+    <text>msg: {{msg}}</text>
+    <Foo :msg='msg' @emitChangeMsg='handleFooChangeMsg' />
+    <button @click="changeMsg">changeMsg</button>
+    <navigator url="/pages/about/about">go about</navigator>
+    <navigator url="/pages/setting/setting">go setting</navigator>
+  </view>
+</template>
+
+<script>
+  import Foo from './Foo.uvue'
+  export default {
+    components: { Foo },
+    data() {
+      return {
+        title: 'page index',
+        msg: 'msg for component'
+      }
+    },
+    methods: {
+      changeMsg(){
+        this.msg = `${this.msg}_1`
+      },
+      handleFooChangeMsg(value: string){
+        this.msg = value
+      }
+    }
+  }
+</script>

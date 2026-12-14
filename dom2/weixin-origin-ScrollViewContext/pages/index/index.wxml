@@ -1,0 +1,89 @@
+<view class="page" style="padding-top: {{statusBarHeight}}px;">
+  <view class="navbar">
+    <view class="nav-dot"></view>
+    <text class="nav-title">微信原生 API 演示</text>
+  </view>
+
+  <view class="heading">
+    <text class="title">triggerRefresh</text>
+    <text class="subtitle">ScrollViewContext · 代码触发下拉刷新</text>
+    <navigator class="two-level-entry" url="/pages/two-level/index">查看 triggerTwoLevel / closeTwoLevel 示例 →</navigator>
+  </view>
+
+  <view class="control-panel">
+    <view class="option-row">
+      <text class="option-label">动画时长</text>
+      <view class="duration-options">
+        <button
+          wx:for="{{durationOptions}}"
+          wx:key="*this"
+          class="duration-button {{duration === item ? 'selected' : ''}}"
+          data-duration="{{item}}"
+          disabled="{{busy}}"
+          bindtap="onDurationChange"
+        >{{item}} ms</button>
+      </view>
+    </view>
+    <view class="option-row auto-row">
+      <text class="option-label">1.5 秒后自动完成</text>
+      <switch color="#07c160" checked="{{autoComplete}}" disabled="{{busy}}" bindchange="onAutoCompleteChange" />
+    </view>
+    <view class="actions">
+      <button class="action-button primary {{!contextReady || busy ? 'disabled' : ''}}" disabled="{{!contextReady || busy}}" bindtap="onTriggerRefresh">触发刷新</button>
+      <button class="action-button secondary {{!refreshing ? 'disabled' : ''}}" disabled="{{!refreshing}}" bindtap="onFinishRefresh">结束刷新</button>
+    </view>
+    <text class="call-preview">scrollView.triggerRefresh({ duration: {{duration}} })</text>
+  </view>
+
+  <view wx:if="{{errorMessage}}" class="error-panel">
+    <text class="error-message">{{errorMessage}}</text>
+    <button wx:if="{{!contextReady}}" class="retry-button" bindtap="initScrollViewContext">重新获取 Context</button>
+  </view>
+
+  <view class="status-row">
+    <view class="status-copy">
+      <view class="status-dot {{busy ? 'active' : ''}}"></view>
+      <text class="status-text">{{statusText}}</text>
+    </view>
+    <text class="count">已完成 {{refreshCount}} 次</text>
+  </view>
+  <view class="list-heading">
+    <text class="list-title">演示列表</text>
+    <text class="list-hint">滚动到顶部后，也可手势下拉</text>
+  </view>
+
+  <!-- enhanced 用于取得 ScrollViewContext；刷新由 API 直接触发。 -->
+  <scroll-view
+    id="demo-scroll-view"
+    class="demo-scroll-view"
+    type="list"
+    scroll-y="{{true}}"
+    enhanced="{{true}}"
+    refresher-enabled="{{true}}"
+    refresher-threshold="60"
+    refresher-default-style="black"
+    refresher-background="#eef8f2"
+    bindrefresherrefresh="onRefresherRefresh"
+    bindrefresherrestore="onRefresherRestore"
+    bindrefresherabort="onRefresherAbort"
+  >
+    <view class="update-info">本地模拟数据 · 最近更新：{{lastUpdated}}</view>
+    <view wx:for="{{items}}" wx:key="id" class="list-item">
+      <view class="item-number">{{item.number}}</view>
+      <view class="item-copy">
+        <text class="item-title">{{item.title}}</text>
+        <text class="item-description">{{item.description}}</text>
+      </view>
+      <text class="item-batch">第 {{item.batch}} 批</text>
+    </view>
+    <view class="list-footer">共 {{items.length}} 条数据 · 下拉可再次刷新</view>
+  </scroll-view>
+
+  <view class="log-panel">
+    <view class="log-heading">
+      <text class="log-title">最近事件</text>
+      <text class="sdk-version">基础库 {{sdkVersion}}</text>
+    </view>
+    <text wx:for="{{logs}}" wx:key="id" class="log-line">{{item.time}}  {{item.message}}</text>
+  </view>
+</view>

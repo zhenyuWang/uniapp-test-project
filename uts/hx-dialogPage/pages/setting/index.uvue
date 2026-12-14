@@ -28,7 +28,8 @@
       console.log('setting onHide')
     },
     onUnload(){
-      console.log('setting onUnload')
+      const pages = getCurrentPages()
+      console.log('setting onUnload', pages, pages.length)
     },
     methods: {
       goIndex() {

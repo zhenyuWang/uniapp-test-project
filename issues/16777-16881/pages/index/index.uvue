@@ -1,0 +1,58 @@
+<template>
+	<view class="p-10">
+		<text class="title">{{title}}</text>
+		<About from="index-props" />
+		<Setting from="index-props" />
+		<button class="mt-10" @click="goAbout">goAbout</button>
+		<button class="mt-10" @click="goSetting">goSetting</button>
+	</view>
+</template>
+
+<script>
+	// 基础测试,全端（web android ios harmony weixin）通过
+	import About from './about'
+	import Setting from './setting'
+	export default {
+		components: {
+			About,
+			Setting
+		},
+		data() {
+			return {
+				title: 'index'
+			}
+		},
+		methods: {
+			goAbout(){
+				uni.navigateTo({
+					url: '/pages/index/about?from=index-navigateTo',
+					success(res){
+						console.log('navigateTo about success', res)
+					},
+					fail(err){
+						console.log('navigateTo about fail', err)
+					}
+				})
+			},
+			goSetting(){
+				uni.navigateTo({
+					url: '/pages/index/setting?from=index-navigateTo',
+					success(res){
+						console.log('navigateTo setting success', res)
+					},
+					fail(err){
+						console.log('navigateTo setting fail', err)
+					}
+				})
+			}
+		}
+	}
+</script>
+
+<style>
+	.title {
+		font-size: 18px;
+		color: #8f8f94;
+    text-align: center;
+	}
+</style>

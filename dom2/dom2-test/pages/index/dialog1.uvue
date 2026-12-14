@@ -1,0 +1,56 @@
+<template>
+	<view class="dialog-container">
+		<view class="dialog-content">
+			<template v-for="item in 10" :key="item">
+				<text>dialog text {{ item }}</text>
+			</template>
+			<!-- <input type="text" /> -->
+			<button id="btn" @click="test">test</button>
+			<button @click="close">close</button>
+		</view>
+	</view>
+<!-- 	<scroll-view style="background-color: red;">
+		<text v-for="item in 10" style="margin-top: 20px;">{{item}}</text>
+	</scroll-view> -->
+</template>
+
+<script setup lang='ts'>
+	const currentPage = getCurrentInstance()?.proxy?.$page
+	
+	onLoad(() => {
+		console.log('dialog1 onLoad');
+	})
+	onUnload(() => {
+		console.log('dialog1 onUnload');
+	})
+	const test = () => {
+		console.log('page', currentPage)
+		currentPage.takeSnapshot({
+			success(res: TakeSnapshotSuccess){
+				console.log('dialogPage takeSnapshot success', res)
+			}
+		})
+	}
+	const close = () => {
+		// uni.closeDialogPage()
+		if (currentPage != null) {
+		  uni.closeDialogPage({
+		    dialogPage: currentPage,
+		  })
+		}
+	}
+</script>
+
+<style>
+	.dialog-container{
+		flex: 1;
+		align-items: center;
+		justify-content: center;
+		background-color: rgba(0,0,0,0.5);
+	}
+	.dialog-content{
+		padding: 20px;
+		background-color: #fff;
+		border-radius: 4px;
+	}
+</style>

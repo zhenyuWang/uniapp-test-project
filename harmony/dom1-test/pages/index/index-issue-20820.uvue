@@ -1,0 +1,19 @@
+<template>
+	<view>
+		<swiper class="swiper" :disable-touch="true">
+			<swiper-item>1 </swiper-item>
+			<swiper-item>2</swiper-item>
+		</swiper>
+	</view>
+</template>
+
+<script>
+
+</script>
+
+<style>
+.swiper{
+	height: 300px;
+	background-color: #09c;
+}
+</style>

@@ -1,0 +1,24 @@
+<template>
+	<view>
+		<text>{{title}}</text>
+		<button @click="showDialog">showDialog</button>
+	</view>
+</template>
+
+<script>
+	export default {
+		data() {
+			return {
+				title: 'index'
+			}
+		},
+		methods: {
+			showDialog(){
+				uni.openDialogPage({
+					url: '/pages/index/dialog'
+				})
+			}
+		}
+	}
+</script>
+

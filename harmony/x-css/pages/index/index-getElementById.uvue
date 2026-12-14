@@ -1,0 +1,29 @@
+<template>
+  <view id="page1" class="page">
+    <text id="text1" class="text">test1</text>
+    <button id="button1" class="button" @click="test">button1</button>
+  </view>
+ <view id="page2" class="page">
+    <text id="text2" class="text">test2</text>
+    <button id="button2" class="button" @click="test">button2</button>
+  </view>
+</template>
+
+<script>
+  export default {
+  methods: {
+    test() {
+      const pages =  getCurrentPages();
+      const currentPage = pages[pages.length - 1];
+      console.log('wzf currentPage', currentPage);
+      const page1 = uni.getElementById('page1')!;
+      page1.style.setProperty('height', '200px')
+      page1.style.setProperty('background-color', '#007AFF')
+      console.log('wzf page1', page1);
+      const text1 = uni.getElementById('text1')!;
+      console.log('wzf text1', text1);
+      text1.style.setProperty('background-color', '#00ff00')
+    }
+  }
+};
+</script>

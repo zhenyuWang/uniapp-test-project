@@ -1,0 +1,55 @@
+<template>
+  <view>
+    <view id="box" class="box">
+    </view>
+    <button @click="create">create</button>
+  </view>
+</template>
+
+<script>
+  export default {
+    data() {
+      return {
+      }
+    },
+    methods: {
+      create() {
+        const box = uni.getElementById('box')!
+
+        const p = uni.createElement('text') as UniTextElement
+        (p as UniTextElement).setAnyAttribute('value', ' 这里是文字')
+
+        p.style.setProperty('font-size', '14px')
+        p.style.setProperty('line-height', '14px')
+        p.style.setProperty('position', 'absolute')
+        p.style.setProperty('color', '#000')
+        p.style.setProperty('white-space', 'nowrap')
+        p.style.setProperty('left', '100%')
+        p.style.setProperty('transform', 'translateX(0%)')
+
+        box.appendChild(p)
+
+        p.animate(
+          [
+            { left: '100%', transform: "translateX(0%)" },
+            { left: '0%', transform: `translateX(-100%)` },
+          ],
+          {
+            duration: 3000,
+            easing: 'linear'
+          },
+        )
+      }
+    }
+  }
+</script>
+
+<style>
+  .box {
+    height: 300px;
+    margin-top: 40px;
+    margin-bottom: 10px;
+    position: relative;
+    border: 1px solid red;
+  }
+</style>

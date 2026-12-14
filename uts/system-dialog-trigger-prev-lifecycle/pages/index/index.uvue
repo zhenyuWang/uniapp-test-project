@@ -1,0 +1,37 @@
+<template>
+	<view>
+		<text>this is index</text>
+		<button @click="openDialog('/pages/index/dialog1')">open dialog 1</button>
+		<button @click="openDialog('/pages/index/dialog2')">open dialog 2</button>
+		<button @click="test">test</button>
+		<button @click="navigateToAbout">navigateTo about</button>
+	</view>
+</template>
+
+<script>
+	export default {
+		methods: {
+			test(){
+				this.openDialog('/pages/index/dialog1')
+				setTimeout(() => {
+					this.openDialog('/pages/index/dialog2')
+				}, 1000)
+				setTimeout(() => {
+					uni.showActionSheet({
+						itemList: ['1', '2', '3']
+					})
+				}, 2000)
+			},
+			openDialog(url : string) {
+				uni.openDialogPage({
+					url,
+				})
+			},
+			navigateToAbout() {
+				uni.navigateTo({
+					url: '/pages/index/about'
+				})
+			}
+		}
+	}
+</script>

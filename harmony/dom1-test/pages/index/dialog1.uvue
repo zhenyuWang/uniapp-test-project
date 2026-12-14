@@ -1,0 +1,26 @@
+<template>
+	<view>
+		<text>dialog1</text>
+		<text>dialog1</text>
+		<text>dialog1</text>
+		<text>dialog1</text>
+		<text>dialog1</text>
+	</view>
+</template>
+
+<script lang='ts'>
+	export default {
+		onLoad(options: OnLoadOptions){
+			console.log('dialog1 onLoad options', options);
+		},
+		onShow(){
+			console.log('dialog1 onShow');
+		},
+		onHide(){
+			console.log('dialog1 onHide');
+		},
+		onUnload(){
+			console.log('dialog1 onUnload');
+		},
+	}
+</script>

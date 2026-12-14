@@ -1,0 +1,20 @@
+export const startPullDownRefresh = () => {
+	const pages = getCurrentPages()
+	const page = pages[pages.length - 1]
+	if (page === null) {
+		console.log('page is null -----------------')
+		return
+	}
+	const rootEl = page.querySelector('.page') as UniElement | null
+	console.log('rootEl in ext api', rootEl == null ,rootEl?.tagName)
+}
+
+export const stopPullDownRefresh = () => {
+	const pages = getCurrentPages()
+	const page = pages[pages.length - 1]
+	if (page === null) {
+		return
+	}
+	const rootEl = page.querySelector('page') as UniElement | null
+	rootEl?.setAnyAttribute('refresher-triggered', 'false')
+}

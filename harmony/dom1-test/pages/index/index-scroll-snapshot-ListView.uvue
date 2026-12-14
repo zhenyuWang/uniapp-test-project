@@ -1,0 +1,48 @@
+<template>
+  <list-view @click="test" id="my-list" style="flex: 1;">
+    <list-item class="view" v-for="item in listNum" :key="item">
+      <text>item {{item}}</text>
+    </list-item>
+    <list-item>
+      <image style="height: 600px;" :src="src"></image>
+    </list-item>
+  </list-view>
+</template>
+
+<script>
+  export default {
+    data(){
+      return {
+        listNum: 20,
+        src:'/static/logo.png'
+      }
+    },
+    methods: {
+      test(){
+        const self = this
+        this.$viewToTempFilePath({
+          id: 'my-list',
+          offsetX: "0",
+          offsetY: "0",
+          wholeContent: true,
+          success: (res: any) => {
+           console.log('wzf success:', res)
+           self.src = res.tempFilePath
+          },
+          fail: (err: any) => {
+           console.log('wzf fail:', err)
+          }
+        })
+      }
+    }
+  }
+</script>
+
+<style>
+  .view{
+    height: 100px;
+    background-color: aquamarine;
+    border-radius: 6px;
+    margin:  10px;
+  }
+</style>

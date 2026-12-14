@@ -1,0 +1,163 @@
+{
+	"pages": [
+		{
+			"path": "pages/index/index",
+			"style": {
+				"navigationBarTitleText": "uni-app x"
+				// "hideBottomNavigationIndicator": true,
+				// "enablePullDownRefresh": true,
+				// "backgroundColor": "#00ff00"
+				// "backgroundTextStyle": "light"
+				// "navigationStyle": "custom",
+				// "enableBackToTop": false,
+				// "bounces": false,
+				// "androidOverscroll": false,
+				// "androidRefresherColor": "",
+				
+				// "enableBackToTop": true,
+				// "bounces": true,
+				// "androidOverscroll": true,
+				// "androidRefresherColor": "#ff0000",
+				// "backgroundColor": "#09c"
+				// "onReachBottomDistance": 400,
+				// "disableScroll": true
+				// "navigationBarTextStyle": "black",
+				// "navigationStyle": "custom"
+			}
+		},
+		// {
+		// 	"path": "pages/index/text-dot-error",
+		// 	"style": {
+		// 		"navigationBarTitleText": "单行文本提前省略"
+		// 	}
+		// }
+		// {
+		// 	"path": "pages/index/scroll-view-context/scroll-view-context",
+		// 	"group": "1,2,9",
+		// 	"style": {
+		// 		"navigationBarTitleText": "ScrollViewContext | 滚动上下文"
+		// 	}
+		// },
+		// {
+		// 	"path": "pages/index/scroll-view-context/scroll-view",
+		// 	"style": {
+		// 		"navigationBarTitleText": "ScrollViewContext | scroll-view"
+		// 	}
+		// },
+		// {
+		// 	"path": "pages/index/scroll-view-context/list-view",
+		// 	"style": {
+		// 		"navigationBarTitleText": "ScrollViewContext | list-view"
+		// 	}
+		// },
+		// {
+		// 	"path": "pages/index/scroll-view-context/waterflow",
+		// 	"style": {
+		// 		"navigationBarTitleText": "ScrollViewContext | waterflow"
+		// 	}
+		// }
+		// {
+		// 	"path": "uni_modules/uni-showLoading/pages/showLoading/showLoading"
+		// },
+		// {
+		// 	"path": "uni_modules/uni-actionSheet/pages/actionSheet/actionSheet"
+		// },
+		// {
+		// 	"path": "uni_modules/uni-modal/pages/uniModal/uniModal"
+		// }
+		// {
+		// 	"path": "pages/scroll-view-context/scroll-view-context",
+		// 	"style": {
+		// 		"navigationBarTitleText": "ScrollViewContext",
+		// 		"enablePullDownRefresh": false,
+		// 		"disableScroll": true,
+		// 		"backgroundColor": "#f5f7fa"
+		// 	}
+		// },
+		// {
+		// 	"path": "pages/scroll-view-context/scroll-view",
+		// 	"style": {
+		// 		"navigationBarTitleText": "ScrollViewContext · scroll-view",
+		// 		"disableScroll": true,
+		// 		"backgroundColor": "#f5f7fa"
+		// 	}
+		// },
+		// {
+		// 	"path": "pages/scroll-view-context/list-view",
+		// 	"style": {
+		// 		"navigationBarTitleText": "ScrollViewContext · list-view",
+		// 		"disableScroll": true,
+		// 		"backgroundColor": "#f5f7fa"
+		// 	}
+		// },
+		// {
+		// 	"path": "pages/scroll-view-context/waterflow",
+		// 	"style": {
+		// 		"navigationBarTitleText": "ScrollViewContext · waterflow",
+		// 		"disableScroll": true,
+		// 		"backgroundColor": "#f5f7fa"
+		// 	}
+		// },
+		{
+			"path": "pages/index/dialog1",
+			"style": {
+				// "navigationStyle": "custom",
+				// "backgroundColorContent": "#f44336"
+			}
+		}
+		// {
+		// 	"path": "pages/index/about",
+		// 	"style": {
+		// 		"navigationBarTitleText": "about"
+		// 	}
+		// },{
+		// 	"path": "pages/index/setting",
+		// 	"style": {
+		// 		"navigationBarTitleText": "setting"
+		// 	}
+		// }
+		// {
+		// 	"path": "pages/index/child",
+		// 	"style": {
+		// 		"navigationBarTitleText": "child"
+		// 	}
+		// }
+		// {
+		// 	"path": "pages/index/onBackPress/on-back-press-composition",
+		// 	"style": {
+		// 		"navigationBarTitleText": "onBackPress"
+		// 	}
+		// },
+		// {
+		// 	"path": "pages/index/onBackPress/on-back-press-child-composition",
+		// 	"style": {
+		// 		"navigationBarTitleText": "onBackPress child"
+		// 	}
+		// }
+	],
+	// "tabBar": {
+	// 	"list": [
+	// 		{
+	// 			"pagePath": "pages/index/index",
+	// 			"text": "home"
+	// 		},
+	// 		{
+	// 			"pagePath": "pages/index/about",
+	// 			"text": "about"
+	// 		}
+	// 	]
+	// },
+	"globalStyle": {
+		"pageOrientation": "auto",
+		// "backgroundColorContent": "#00ff00",
+		// "navigationBarTextStyle": "black",
+		"navigationBarTitleText": "uni-app x"
+		// "navigationBarBackgroundColor": "#F8F8F8",
+		// "backgroundColor": "#ff0000",
+		// "backgroundColorContent": "#09c",
+		// "hideBottomNavigationIndicator": true,
+		// "animationType": "slide-in-right"
+		// "animationType": "slide-in-bottom"
+	},
+	"uniIdRouter": {}
+}

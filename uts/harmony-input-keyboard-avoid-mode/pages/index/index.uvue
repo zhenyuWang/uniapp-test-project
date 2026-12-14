@@ -1,0 +1,55 @@
+<template>
+	<view style="flex: 1;">
+		<view class="navigation-bar">
+			<text>navigation-bar</text>
+		</view>
+		<!-- <view class="input-container">
+			<view class="content-item" v-for="item in 8">
+				<text class="text">内容：{{item}}</text>
+			</view>
+			<input type="text" value="input" class="input" :hold-keyboard="true" />
+			<textarea value="input" class="input" :hold-keyboard="true" />
+		</view> -->
+		<scroll-view id="scrollView" class="input-container" :scroll-y="true" :refresher-enabled="false">
+		  <view class="content-item" v-for="item in 10">
+				<text class="text">内容：{{item}}</text>
+		  </view>
+			<input type="text" value="input" class="input" :hold-keyboard="true" />
+			<!-- <textarea value="input" class="input" :hold-keyboard="true" /> -->
+			<!-- <view class="content-item" v-for="item in 8">
+				<text class="text">内容：{{item}}</text>
+			</view> -->
+		</scroll-view>
+	</view>
+</template>
+
+<script>
+	export default {
+		data() {
+			return {
+			}
+		},
+	}
+</script>
+
+<style>
+	.navigation-bar {
+		height: 100px;
+		justify-content: center;
+		align-items: center;
+		background-color: aquamarine;
+	}
+	.input-container{
+		flex: 1;
+		background-color: antiquewhite;
+	}
+	.content-item{
+		padding: 20px 10px;
+	}
+	.text{
+		text-align: center;
+	}
+	.input{
+		border: 2px solid red;
+	}
+</style>

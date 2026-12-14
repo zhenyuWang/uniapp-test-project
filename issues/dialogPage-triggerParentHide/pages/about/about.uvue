@@ -1,0 +1,42 @@
+<template>
+  <view>
+    <button @click="openDialogPage1ToHomePage">openDialogPage1ToHomePage</button>
+    <button @click="back">back</button>
+  </view>
+</template>
+
+<script>
+  export default {
+    data() {
+      return {
+        
+      }
+    },
+    methods: {
+      openDialogPage1ToHomePage() {
+        const pages = getCurrentPages()
+        console.log('pages',pages)
+        uni.openDialogPage({
+          parentPage: pages[0],
+          url: '/pages/index/dialog',
+          success(res) {
+            console.log('openDialogPage1ToHomePage success', res)
+          },
+          fail(err) {
+            console.log('openDialogPage1ToHomePage fail', err)
+          },
+          complete(res) {
+            console.log('openDialogPage1ToHomePage complete', res)
+          }
+        })
+      },
+      back(){
+        uni.navigateBack()
+      }
+    }
+  }
+</script>
+
+<style>
+
+</style>

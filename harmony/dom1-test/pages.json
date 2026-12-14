@@ -1,0 +1,101 @@
+{
+	"pages": [{
+			"path": "pages/index/index",
+			"style": {
+				"navigationBarTitleText": "index"
+				// "enablePullDownRefresh": true,
+				// "backgroundColor": "#ff0000",
+				// "navigationStyle": "custom",
+				// "hideBottomNavigationIndicator": true,
+				// "onReachBottomDistance": 100
+				// "enablePullDownRefresh": true
+				// "pageOrientation": "auto"
+			}
+		}
+		// {
+		// 	"path": "pages/index/about",
+		// 	"style": {
+		// 		"navigationBarTitleText": "about",
+		// 		"enablePullDownRefresh": false
+		// 	}
+		// }
+		// {
+		// 	"path": "uni_modules/uni-showLoading/pages/showLoading/showLoading"
+		// },
+		// {
+		// 	"path": "uni_modules/uni-actionSheet/pages/actionSheet/actionSheet"
+		// },
+		// {
+		// 	"path": "uni_modules/uni-modal/pages/uniModal/uniModal"
+		// }
+		// {
+		// 	"path": "pages/index/A",
+		// 	"style": {
+		// 		"navigationBarTitleText": "A"
+		// 	}
+		// },
+		// {
+		// 	"path": "pages/index/B",
+		// 	"style": {
+		// 		"navigationBarTitleText": "B"
+		// 	}
+		// },
+		// {
+		// 	"path": "pages/index/C",
+		// 	"style": {
+		// 		"navigationBarTitleText": "C"
+		// 	}
+		// },
+		// {
+		// 	"path": "pages/index/issue-23001",
+		// 	"style": {
+		// 		"navigationBarTitleText": "issue-23001"
+		// 	}
+		// },
+		// {
+		// 	"path": "pages/index/dialog1",
+		// 	"style": {
+		// 		"navigationBarTitleText": "dialog1"
+		// 	}
+		// }
+		// {
+		// 	"path": "pages/index/dialog2",
+		// 	"style": {
+		// 		"navigationBarTitleText": "dialog2"
+		// 	}
+		// }
+		//   {
+		// 	"path": "pages/index/setting",
+		// 	"style": {
+		// 		"navigationBarTitleText": "setting"
+		// 	}
+		// }
+	],
+	// "tabBar": {
+	//   "list": [
+	//     {
+	//       "iconPath": "/static/uni.png",
+	//       "pagePath": "pages/index/index",
+	//       "text": "index"
+	//     },
+	//     {
+	//       "iconPath": "/static/uni.png",
+	//       "pagePath": "pages/index/about",
+	//       "text": "about"
+	//     }
+	//   ]
+	// },
+	"globalStyle": {
+		// "onReachBottomDistance": 520
+		"pageOrientation": "auto"
+		// "hideBottomNavigationIndicator": true,
+		// "animationType": "slide-in-bottom"
+	// 	"navigationBarTitleText": "Hello uniapp x",
+	// 	"navigationBarTextStyle": "@navigationBarTextStyle",
+	// 	"navigationBarBackgroundColor": "@navigationBarBackgroundColor",
+	// 	"backgroundColorContent": "@backgroundColorContent",
+	// 	"backgroundColor": "@backgroundColor",
+	// 	"backgroundTextStyle": "@backgroundTextStyle"
+	},
+	"uniIdRouter": {}
+}

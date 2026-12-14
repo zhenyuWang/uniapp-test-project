@@ -1,0 +1,32 @@
+<template>
+  <text>title: {{title}}</text>
+  msg: {{msg}}
+  <input type="text" v-model="title" />
+  <button @click="emitChangeMsg">emitChangeMsg</button>
+</template>
+
+<script>
+  export default {
+    props: {
+      msg: {
+        type: String
+      }
+    },
+    data() {
+      return {
+        title: 'component Foo'
+      }
+    },
+    beforeUpdate() {
+      console.log('setting foo beforeUpdate')
+    },
+    updated() {
+      console.log('setting foo updated')
+    },
+    methods: {
+      emitChangeMsg() {
+        this.$emit('emitChangeMsg', 'new msg')
+      }
+    }
+  }
+</script>

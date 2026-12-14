@@ -1,0 +1,32 @@
+<template>
+	<view class="page">
+		<input type="text" placeholder="请输入" />
+		<input type="text" placeholder="请输入" value="测试文本颜色" />
+		<button @click="test">test</button>
+		<textarea type="text" placeholder="请输入" />
+		<textarea type="text" placeholder="请输入" value="测试文本颜色" />
+	</view>
+</template>
+
+<script setup lang="uts">
+		const theme = ref('light')
+		const test = () => {
+			uni.setAppTheme({theme: theme.value == 'light' ? 'dark' : 'light'})
+		}
+		onReady(() => {
+			uni.onOsThemeChange((res: OsThemeChangeResult)=> {
+				console.log("onOsThemeChange", res.osTheme)
+			})
+			uni.onAppThemeChange((res: OsThemeChangeResult)=> {
+				console.log("onAppThemeChange", res.osTheme)
+			})
+		})
+</script>
+
+<style>
+	.page {
+		display: flex;
+		flex-direction: column;
+		padding: 16px;
+	}
+</style>

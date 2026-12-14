@@ -1,0 +1,71 @@
+<template>
+  <view>
+    <view :class="class"></view>
+    <button @click="start">start</button>
+    <button @click="reset">reset</button>
+  </view>
+</template>
+
+<script>
+  export default {
+    data() {
+      return {
+        class: 'box'
+      }
+    },
+    methods: {
+      start() {
+        this.class = 'box ani'
+      },
+      reset() {
+        this.class = 'box'
+      }
+    }
+  }
+</script>
+
+<style>
+  .box {
+    width: 100px;
+    height: 100px;
+    background-color: black;
+  }
+  /* css 帧动画 x 还不支持, 目前支持通过 element.animate API 支持 帧动画 */
+  /* animation 属性是
+    animation-name，animation-duration, animation-timing-function，
+    animation-delay，animation-iteration-count，animation-direction，
+    animation-fill-mode 和 animation-play-state
+  属性的一个简写属性形式 */
+  .ani {
+    animation-name: test;
+    animation-duration: 5s;
+  }
+
+/*  @keyframes test {
+    from {
+      background-color: antiquewhite;
+    }
+
+    to {
+      background-color: red;
+    }
+  } */
+  
+  @keyframes test {
+    0% {
+      background-color: antiquewhite;
+    }
+    10% {
+      background-color: green;
+    }
+    50% {
+      background-color: blue;
+    }
+    60% {
+      background-color: red;
+    }
+    100% {
+      background-color: yellow;
+    }
+  }
+</style>

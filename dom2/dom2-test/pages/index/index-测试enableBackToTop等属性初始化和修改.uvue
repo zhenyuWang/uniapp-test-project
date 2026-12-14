@@ -1,0 +1,452 @@
+<template>
+	<view class="page">
+		<view class="header-card">
+			<text class="title">PageStyle 测试</text>
+			<text class="subtitle">getPageStyle / setPageStyle</text>
+		</view>
+
+		<view class="section">
+			<text class="section-title">当前 PageStyle</text>
+			<view v-for="row in pageStyleRows" :key="row.name" class="page-style-row">
+				<text class="page-style-name">{{ row.name }}</text>
+				<text class="page-style-value">{{ row.value }}</text>
+			</view>
+		</view>
+
+		<button class="action-button" @click="toggleBackgroundTextStyle">toggle backgroundTextStyle {{currentBackgroundTextStyle}}</button>
+		<view class="section">
+			<text class="section-title">状态</text>
+			<view class="status-row">
+				<text class="status-label">enableBackToTop</text>
+				<text class="status-value">{{ styleState.enableBackToTop }}</text>
+			</view>
+			<view class="status-row">
+				<text class="status-label">bounces</text>
+				<text class="status-value">{{ styleState.bounces }}</text>
+			</view>
+			<view class="status-row">
+				<text class="status-label">androidOverscroll</text>
+				<text class="status-value">{{ styleState.androidOverscroll }}</text>
+			</view>
+			<view class="status-row">
+				<text class="status-label">androidRefresherColor</text>
+				<text class="status-value">{{ androidRefresherColorText }}</text>
+			</view>
+			<view class="status-row">
+				<text class="status-label">backgroundTextStyle</text>
+				<text class="status-value">{{ backgroundTextStyleText }}</text>
+			</view>
+			<view class="status-row">
+				<text class="status-label">backgroundColor</text>
+				<text class="status-value">{{ styleState.backgroundColor }}</text>
+			</view>
+			<view class="status-row">
+				<text class="status-label">scrollTop</text>
+				<text class="status-value">{{ lastScrollTop }}</text>
+			</view>
+			<view class="status-row">
+				<text class="status-label">pullDownRefresh</text>
+				<text class="status-value">{{ pullDownRefreshCount }}</text>
+			</view>
+		</view>
+
+		<view class="section">
+			<text class="section-title">操作</text>
+			<button class="action-button" @click="refreshPageStyle">刷新 getPageStyle</button>
+			<button class="action-button" @click="toggleEnableBackToTop">切换 enableBackToTop</button>
+			<button class="action-button" @click="toggleBackgroundTextStyle2">切换 backgroundTextStyle：{{ backgroundTextStyleText }}</button>
+			<button class="action-button" @click="toggleBounces">切换 bounces</button>
+			<button class="action-button" @click="toggleAndroidOverscroll">切换 androidOverscroll</button>
+			<button class="action-button" @click="setNextAndroidRefresherColor">切换 androidRefresherColor</button>
+			<button class="action-button" @click="setNextBackgroundColor">切换 backgroundColor</button>
+			<button class="action-button" @click="setRefresherBackgroundRed">设置 refresher-background 红色</button>
+			<button class="action-button" @click="triggerPullDownRefresh">触发下拉刷新</button>
+			<button class="action-button" @click="scrollToBottom">滚动到底部</button>
+			<button class="action-button" @click="resetPageStyle">恢复默认配置</button>
+		</view>
+
+		<view class="section">
+			<text class="section-title">页面滚动内容</text>
+			<view v-for="item in scrollItems" :key="item" class="scroll-item">
+				<text class="scroll-index">{{ item }}</text>
+				<text class="scroll-text">用于验证页面滚动、状态栏返回顶部、回弹和刷新背景。</text>
+			</view>
+		</view>
+	</view>
+</template>
+
+<script setup lang="uts">
+	const currentBackgroundTextStyle = ref('dark')
+	
+	const toggleBackgroundTextStyle = () => {
+		const pages = getCurrentPages()
+		const currentPage = pages[pages.length - 1]
+		const rootEl = currentPage.querySelector('page')
+		console.log('rootEl', rootEl, rootEl.nativeElement, typeof rootEl.nativeElement.setAnyAttribute)
+		const currentandroidRefresherColor = rootEl?.getAttribute('android-refresher-color')
+		console.log('currentandroidRefresherColor', currentandroidRefresherColor);
+		currentBackgroundTextStyle.value = currentBackgroundTextStyle.value == 'light' ? 'dark' : 'light'
+		rootEl?.nativeElement.setAnyAttribute('refresher-default-style', currentBackgroundTextStyle.value == 'light' ? 'white' : 'black')
+	}
+	
+	type PageStyleState = {
+		enablePullDownRefresh : boolean,
+		enableBackToTop : boolean,
+		bounces : boolean,
+		androidOverscroll : boolean,
+		androidRefresherColor : string,
+		backgroundTextStyle : string,
+		backgroundColor : string
+	}
+
+	type PageStyleRow = {
+		name : string,
+		value : string
+	}
+
+	const styleState = reactive<PageStyleState>({
+		enablePullDownRefresh: true,
+		enableBackToTop: false,
+		bounces: false,
+		androidOverscroll: false,
+		androidRefresherColor: '',
+		backgroundTextStyle: 'dark',
+		backgroundColor: 'transparent'
+	})
+
+	const currentPageStyle = ref({} as UTSJSONObject)
+	const lastScrollTop = ref(0)
+	const pullDownRefreshCount = ref(0)
+	const androidRefresherColorIndex = ref(0)
+	const backgroundColorIndex = ref(0)
+	const androidRefresherColors = ['#007AFF', '#FF3B30', '#34C759', '']
+	const backgroundColors = ['#F4F7FB', '#FFE9D6', '#DCFCE7', 'transparent']
+	const scrollItems = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+
+	const pageStyleRows = computed(() : PageStyleRow[] => {
+		return [
+			{ name: 'navigationBarTitleText', value: getPageStyleString('navigationBarTitleText') },
+			{ name: 'hideBottomNavigationIndicator', value: getPageStyleString('hideBottomNavigationIndicator') },
+			{ name: 'enablePullDownRefresh', value: getPageStyleString('enablePullDownRefresh') },
+			{ name: 'enableBackToTop', value: getPageStyleString('enableBackToTop') },
+			{ name: 'bounces', value: getPageStyleString('bounces') },
+			{ name: 'androidOverscroll', value: getPageStyleString('androidOverscroll') },
+			{ name: 'androidRefresherColor', value: getPageStyleString('androidRefresherColor') },
+			{ name: 'backgroundTextStyle', value: getPageStyleString('backgroundTextStyle') },
+			{ name: 'backgroundColor', value: getPageStyleString('backgroundColor') }
+		]
+	})
+
+	const androidRefresherColorText = computed(() : string => {
+		return styleState.androidRefresherColor.length > 0 ? styleState.androidRefresherColor : '空字符串'
+	})
+
+	const backgroundTextStyleText = computed(() : string => {
+		return styleState.backgroundTextStyle.length > 0 ? styleState.backgroundTextStyle : '未返回'
+	})
+
+	function refreshPageStyle() {
+		const pages = getCurrentPages()
+		const currentPage = pages[pages.length - 1]
+		currentPageStyle.value = currentPage.getPageStyle()
+		console.log('wzf currentPageStyle.value', currentPageStyle.value)
+		syncStyleState(currentPageStyle.value)
+	}
+
+	function setCurrentPageStyle(style : UTSJSONObject) {
+		const pages = getCurrentPages()
+		const currentPage = pages[pages.length - 1]
+		currentPage.setPageStyle(style)
+		refreshPageStyle()
+	}
+
+	function syncStyleState(style : UTSJSONObject) {
+		const enablePullDownRefresh = style['enablePullDownRefresh']
+		if (enablePullDownRefresh != null) {
+			styleState.enablePullDownRefresh = enablePullDownRefresh as boolean
+		}
+
+		const enableBackToTop = style['enableBackToTop']
+		if (enableBackToTop != null) {
+			styleState.enableBackToTop = enableBackToTop as boolean
+		}
+
+		const bounces = style['bounces']
+		if (bounces != null) {
+			styleState.bounces = bounces as boolean
+		}
+
+		const androidOverscroll = style['androidOverscroll']
+		if (androidOverscroll != null) {
+			styleState.androidOverscroll = androidOverscroll as boolean
+		}
+
+		const androidRefresherColor = style['androidRefresherColor']
+		if (androidRefresherColor != null) {
+			styleState.androidRefresherColor = androidRefresherColor as string
+		}
+
+		const backgroundTextStyle = style['backgroundTextStyle']
+		if (backgroundTextStyle != null) {
+			styleState.backgroundTextStyle = backgroundTextStyle as string
+		}
+
+		const backgroundColor = style['backgroundColor']
+		if (backgroundColor != null) {
+			styleState.backgroundColor = backgroundColor as string
+		}
+	}
+
+	function getPageStyleString(key : string) : string {
+		const value = currentPageStyle.value[key]
+		if (value == null) {
+			return '未返回'
+		}
+		if (typeof value == 'string') {
+			const valueString = value as string
+			return valueString.length > 0 ? valueString : '空字符串'
+		}
+		return JSON.stringify(value)
+	}
+
+	function toggleEnableBackToTop() {
+		setCurrentPageStyle({
+			enableBackToTop: !styleState.enableBackToTop
+		})
+	}
+	
+	function toggleBackgroundTextStyle2() {
+		const nextBackgroundTextStyle = styleState.backgroundTextStyle == 'light' ? 'dark' : 'light'
+		styleState.backgroundTextStyle = nextBackgroundTextStyle
+		setCurrentPageStyle({
+			backgroundTextStyle: nextBackgroundTextStyle
+		})
+	}
+
+	function toggleBounces() {
+		setCurrentPageStyle({
+			bounces: !styleState.bounces
+		})
+	}
+
+	function toggleAndroidOverscroll() {
+		setCurrentPageStyle({
+			androidOverscroll: !styleState.androidOverscroll
+		})
+	}
+
+	function setNextAndroidRefresherColor() {
+		const nextColor = androidRefresherColors[androidRefresherColorIndex.value]
+		androidRefresherColorIndex.value = (androidRefresherColorIndex.value + 1) % androidRefresherColors.length
+		setCurrentPageStyle({
+			androidRefresherColor: nextColor
+		})
+	}
+
+	function setNextBackgroundColor() {
+		const nextColor = backgroundColors[backgroundColorIndex.value]
+		backgroundColorIndex.value = (backgroundColorIndex.value + 1) % backgroundColors.length
+		setCurrentPageStyle({
+			backgroundColor: nextColor
+		})
+	}
+
+	function setRefresherBackgroundRed() {
+		const pages = getCurrentPages()
+		const currentPage = pages[pages.length - 1]
+		const rootEl = currentPage.querySelector('page')
+		console.log('rootEl', rootEl)
+		// rootEl?.setAnyAttribute('refresher-background', '#FF0000')
+		rootEl?.setAttribute('refresher-background', '#FF0000')
+	}
+
+	function triggerPullDownRefresh() {
+		uni.startPullDownRefresh()
+	}
+
+	function scrollToBottom() {
+		uni.pageScrollTo({
+			scrollTop: 2000
+		})
+	}
+
+	function resetPageStyle() {
+		setCurrentPageStyle({
+			enableBackToTop: false,
+			bounces: false,
+			androidOverscroll: false,
+			androidRefresherColor: '',
+			backgroundTextStyle: 'dark',
+			backgroundColor: 'transparent'
+		})
+	}
+
+	function applyPageStyleOnLoad() {
+		const pages = getCurrentPages()
+		const currentPage = pages[pages.length - 1]
+		currentPage.setPageStyle({
+			enablePullDownRefresh: true,
+			enableBackToTop: true,
+			bounces: true,
+			androidOverscroll: true,
+			androidRefresherColor: '#34C759',
+			backgroundTextStyle: 'light',
+			backgroundColor: '#0000ff'
+		})
+		refreshPageStyle()
+	}
+
+	onLoad(() => {
+		refreshPageStyle()
+		// applyPageStyleOnLoad()
+	})
+
+	onPullDownRefresh(() => {
+		pullDownRefreshCount.value++
+		setTimeout(() => {
+			uni.stopPullDownRefresh()
+			refreshPageStyle()
+		}, 800)
+	})
+
+	onPageScroll((event : OnPageScrollOptions) => {
+		lastScrollTop.value = event.scrollTop
+	})
+
+	defineExpose({
+		styleState,
+		refreshPageStyle,
+		toggleEnableBackToTop,
+		toggleBackgroundTextStyle2,
+		toggleBounces,
+		toggleAndroidOverscroll,
+		setNextAndroidRefresherColor,
+		setNextBackgroundColor,
+		setRefresherBackgroundRed,
+		applyPageStyleOnLoad,
+		triggerPullDownRefresh,
+		scrollToBottom,
+		resetPageStyle
+	})
+</script>
+
+<style>
+	.page {
+		display: flex;
+		flex-direction: column;
+		padding: 16px;
+		background-color: #f5f7fb;
+	}
+
+	.header-card {
+		display: flex;
+		flex-direction: column;
+		padding: 18px;
+		border-radius: 8px;
+		background-color: #1f2937;
+	}
+
+	.title {
+		font-size: 22px;
+		font-weight: 700;
+		color: #ffffff;
+	}
+
+	.subtitle {
+		margin-top: 6px;
+		font-size: 13px;
+		color: #cbd5e1;
+	}
+
+	.section {
+		display: flex;
+		flex-direction: column;
+		margin-top: 14px;
+		padding: 14px;
+		border-radius: 8px;
+		background-color: #ffffff;
+	}
+
+	.section-title {
+		font-size: 16px;
+		font-weight: 700;
+		color: #111827;
+	}
+
+	.page-style-row {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		margin-top: 10px;
+		padding: 10px;
+		border-radius: 6px;
+		background-color: #eef2f7;
+	}
+
+	.page-style-name {
+		font-size: 12px;
+		color: #475569;
+	}
+
+	.page-style-value {
+		font-size: 12px;
+		font-weight: 700;
+		color: #0f172a;
+	}
+
+	.status-row {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+		margin-top: 10px;
+	}
+
+	.status-label {
+		font-size: 13px;
+		color: #475569;
+	}
+
+	.status-value {
+		font-size: 13px;
+		font-weight: 700;
+		color: #0f172a;
+	}
+
+	.action-button {
+		margin-top: 10px;
+		font-size: 14px;
+		color: #111827;
+		background-color: #e8eef7;
+	}
+
+	.scroll-item {
+		display: flex;
+		flex-direction: row;
+		align-items: center;
+		margin-top: 10px;
+		padding: 14px;
+		border-radius: 8px;
+		background-color: #f8fafc;
+	}
+
+	.scroll-index {
+		width: 34px;
+		height: 34px;
+		line-height: 34px;
+		border-radius: 17px;
+		font-size: 14px;
+		font-weight: 700;
+		text-align: center;
+		color: #ffffff;
+		background-color: #2563eb;
+	}
+
+	.scroll-text {
+		margin-left: 12px;
+		font-size: 13px;
+		line-height: 18px;
+		color: #334155;
+	}
+</style>

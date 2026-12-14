@@ -1,0 +1,15 @@
+<template>
+  <view>
+    <text>title: {{ title }}</text>
+  </view>
+</template>
+
+<script lang="uts">
+export default {
+  data() {
+    return {
+      title: 'this is setting page',
+    }
+  }
+}
+</script>

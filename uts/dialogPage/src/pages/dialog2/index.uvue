@@ -4,7 +4,7 @@
       <text>title: {{ title }}</text>
       <button @click="goAbout">goAbout</button>
       <button @click="goSetting">goSetting</button>
-      <button @click="close">close</button>
+      <button @click="close">close no animation</button>
       <button @click="back">back</button>
       <button @click="openDialogPage">openDialogPage</button>
     </view>
@@ -18,20 +18,20 @@ export default {
       title: 'this is dialog2 page'
     }
   },
-  onLoad(options: OnLoadOptions){
-    console.log('wzf--------dialog2 onLoad', options)
-  },
+  // onLoad(options: OnLoadOptions){
+  //   console.log('wzf--------dialog2 onLoad', options)
+  // },
   onShow(){
     console.log('wzf--------dialog2 onShow')
-    const dialogPages = this.$page.getParentPage()!.getDialogPages()
-    console.log('wzf----- dialogPages.length', dialogPages!.length)
+    // const dialogPages = this.$page.getParentPage()!.getDialogPages()
+    // console.log('wzf----- dialogPages.length', dialogPages!.length)
   },
-  onReady(){
-  const currentPages = getCurrentPages()
-    console.log('wzf--------dialog2 onReady currentPages.length', currentPages.length)
-    const parentPage = this.getParentPage()
-    console.log('wzf--------dialog2 onReady parentPage', parentPage)
-  },
+  // onReady(){
+  // const currentPages = getCurrentPages()
+  //   console.log('wzf--------dialog2 onReady currentPages.length', currentPages.length)
+  //   const parentPage = this.getParentPage()
+  //   console.log('wzf--------dialog2 onReady parentPage', parentPage)
+  // },
   onHide(){
     console.log('wzf--------dialog2 onHide')
   },
@@ -48,6 +48,7 @@ export default {
     close(){
       // uni.closeDialogPage(null)
       uni.closeDialogPage({dialogPage: this.$page})
+      // uni.closeDialogPage({dialogPage: this.$page, animationType: 'zoom-fade-in'})
     },
     back(){
       uni.navigateBack()

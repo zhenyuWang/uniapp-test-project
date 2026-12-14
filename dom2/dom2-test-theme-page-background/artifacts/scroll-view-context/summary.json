@@ -1,0 +1,244 @@
+{
+  "generatedAt": "2026-10-21T11:21:02.765Z",
+  "platforms": [
+    {
+      "platform": "android",
+      "passed": 225,
+      "failed": 0,
+      "blocked": 0,
+      "suites": [
+        {
+          "container": "scroll-view",
+          "kind": "focused",
+          "passed": 12,
+          "failed": 0,
+          "blocked": 0
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "passed": 58,
+          "failed": 0,
+          "blocked": 0
+        },
+        {
+          "container": "scroll-view",
+          "kind": "gestures",
+          "passed": 7,
+          "failed": 0,
+          "blocked": 0
+        },
+        {
+          "container": "list-view",
+          "kind": "focused",
+          "passed": 12,
+          "failed": 0,
+          "blocked": 0
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "passed": 55,
+          "failed": 0,
+          "blocked": 0
+        },
+        {
+          "container": "list-view",
+          "kind": "gestures",
+          "passed": 7,
+          "failed": 0,
+          "blocked": 0
+        },
+        {
+          "container": "waterflow",
+          "kind": "focused",
+          "passed": 12,
+          "failed": 0,
+          "blocked": 0
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "passed": 55,
+          "failed": 0,
+          "blocked": 0
+        },
+        {
+          "container": "waterflow",
+          "kind": "gestures",
+          "passed": 7,
+          "failed": 0,
+          "blocked": 0
+        }
+      ],
+      "failures": [],
+      "jest": {
+        "passed": 13,
+        "failed": 0,
+        "total": 13,
+        "success": true
+      }
+    },
+    {
+      "platform": "ios",
+      "passed": 225,
+      "failed": 0,
+      "blocked": 0,
+      "suites": [
+        {
+          "container": "scroll-view",
+          "kind": "focused",
+          "passed": 12,
+          "failed": 0,
+          "blocked": 0
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "passed": 58,
+          "failed": 0,
+          "blocked": 0
+        },
+        {
+          "container": "scroll-view",
+          "kind": "gestures",
+          "passed": 7,
+          "failed": 0,
+          "blocked": 0
+        },
+        {
+          "container": "list-view",
+          "kind": "focused",
+          "passed": 12,
+          "failed": 0,
+          "blocked": 0
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "passed": 55,
+          "failed": 0,
+          "blocked": 0
+        },
+        {
+          "container": "list-view",
+          "kind": "gestures",
+          "passed": 7,
+          "failed": 0,
+          "blocked": 0
+        },
+        {
+          "container": "waterflow",
+          "kind": "focused",
+          "passed": 12,
+          "failed": 0,
+          "blocked": 0
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "passed": 55,
+          "failed": 0,
+          "blocked": 0
+        },
+        {
+          "container": "waterflow",
+          "kind": "gestures",
+          "passed": 7,
+          "failed": 0,
+          "blocked": 0
+        }
+      ],
+      "failures": [],
+      "jest": {
+        "passed": 13,
+        "failed": 0,
+        "total": 13,
+        "success": true
+      }
+    },
+    {
+      "platform": "harmony",
+      "passed": 225,
+      "failed": 0,
+      "blocked": 0,
+      "suites": [
+        {
+          "container": "scroll-view",
+          "kind": "focused",
+          "passed": 12,
+          "failed": 0,
+          "blocked": 0
+        },
+        {
+          "container": "scroll-view",
+          "kind": "api",
+          "passed": 58,
+          "failed": 0,
+          "blocked": 0
+        },
+        {
+          "container": "scroll-view",
+          "kind": "gestures",
+          "passed": 7,
+          "failed": 0,
+          "blocked": 0
+        },
+        {
+          "container": "list-view",
+          "kind": "focused",
+          "passed": 12,
+          "failed": 0,
+          "blocked": 0
+        },
+        {
+          "container": "list-view",
+          "kind": "api",
+          "passed": 55,
+          "failed": 0,
+          "blocked": 0
+        },
+        {
+          "container": "list-view",
+          "kind": "gestures",
+          "passed": 7,
+          "failed": 0,
+          "blocked": 0
+        },
+        {
+          "container": "waterflow",
+          "kind": "focused",
+          "passed": 12,
+          "failed": 0,
+          "blocked": 0
+        },
+        {
+          "container": "waterflow",
+          "kind": "api",
+          "passed": 55,
+          "failed": 0,
+          "blocked": 0
+        },
+        {
+          "container": "waterflow",
+          "kind": "gestures",
+          "passed": 7,
+          "failed": 0,
+          "blocked": 0
+        }
+      ],
+      "failures": [],
+      "jest": {
+        "passed": 13,
+        "failed": 0,
+        "total": 13,
+        "success": true
+      }
+    }
+  ],
+  "missing": [],
+  "jestFailures": [],
+  "passed": 675,
+  "failed": 0,
+  "blocked": 0
+}

@@ -1,0 +1,101 @@
+<template>
+  <view>
+    <button @click="getSystemDialogPages">getSystemDialogPages</button>
+    <button @click="show">show</button>
+    <button @click="test">test</button>
+  </view>
+</template>
+
+<script>
+  export default {
+    data() {
+      return {
+        title: 'Hello'
+      }
+    },
+    onLoad() {
+
+    },
+    methods: {
+      getSystemDialogPages(){
+        
+      },
+      show() {
+        let showRet = uni.showModal({
+          title: '111',
+          content: '222',
+          editable: true,
+          success: function (res) {
+            console.log('showRet  success', res);
+          },
+          fail: function (res) {
+            console.log("showRet  fail", res);
+          },
+          complete: function (res) {
+            console.log("showRet  complete", res);
+          }
+
+        });
+
+
+        // setTimeout(() => {
+          let showRet2 = uni.showModal({
+            title: '333',
+            content: '444',
+            editable: true,
+            success: function (res) {
+              console.log('showRet2  success', res);
+            },
+            fail: function (res) {
+              console.log("showRet2  fail", res);
+            },
+            complete: function (res) {
+              console.log("showRet2  complete", res);
+            }
+          });
+        // }, 0)
+        
+        setTimeout(() => {
+          console.log('this.$page.vm.$pageLayoutInstance?.$systemDialogPages.value 1', this.$page.vm.$pageLayoutInstance?.$systemDialogPages.value)
+        }, 1000)
+
+          const self = this
+        setTimeout(function () {
+          // console.log("setTimeout");
+          console.log('self.$page.vm.$pageLayoutInstance?.$systemDialogPages.value 2', self.$page.vm.$pageLayoutInstance?.$systemDialogPages.value)
+          // uni.hideModal({
+          //   modalPage: null,
+          //   success: function (res : UniHideModalResult) {
+          //     console.log("hideModal  success", res);
+          //   },
+          //   complete: function (res : any) {
+          //     console.log("hideModal  complete", res);
+          //   },
+          //   fail: function (res) {
+          //     console.log("hideModal  fail", res);
+          //   }
+          // })
+        }, 6000)
+      },
+      test(){
+        console.log('test-------------------')
+        const self = this
+        console.log('self.$page.vm.$pageLayoutInstance?.$systemDialogPages.value 2', self.$page.vm.$pageLayoutInstance?.$systemDialogPages.value)
+      }
+    }
+  }
+</script>
+
+<style>
+  .logo {
+    height: 100px;
+    width: 100px;
+    margin: 100px auto 25px auto;
+  }
+
+  .title {
+    font-size: 18px;
+    color: #8f8f94;
+    text-align: center;
+  }
+</style>

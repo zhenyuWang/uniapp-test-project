@@ -1,0 +1,26 @@
+<template>
+  <view>{{ result }}</view>
+</template>
+
+<script setup lang="uts">
+const result = ref<string>('default result')
+
+const instance =  getCurrentInstance()!.proxy!
+
+
+onPageShow(() => {
+	console.log('onPageShow in Foo')
+})
+onResize(() => {
+	console.log('onResize in Foo')
+})
+
+const foo1 = () => {
+	console.log('foo1 --------------')
+  result.value = 'foo1'
+}
+
+defineExpose({
+  foo1
+})
+</script>

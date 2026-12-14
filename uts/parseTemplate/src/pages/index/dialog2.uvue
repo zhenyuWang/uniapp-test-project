@@ -1,0 +1,54 @@
+<template>
+  <view class="dialog-container">
+    <view class="dialog-content">
+    <text>{{ title}}</text>
+    <button @click="close">close</button>
+    </view>
+  </view>
+</template>
+
+<script lang="uts">
+export default {
+  data() {
+    return {
+      title: 'dialog 2'
+    }
+  },
+  onLoad(){
+    console.log('wzf--------dialog2 onLoad')
+  },
+  onShow(){
+    console.log('wzf--------dialog2 onShow')
+  },
+  onHide(){
+    console.log('wzf--------dialog2 onHide')
+  },
+  onUnload(){
+    console.log('wzf--------dialog2 onUnload')
+  },
+  methods: {
+   close(){
+    uni.closeDialogPage({
+      dialogPage: this.$page,
+    })
+   }
+  }
+}
+</script>
+
+<style>
+.dialog-container {
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.dialog-content {
+  width: 80%;
+  height: 200px;
+  background-color: #fff;
+  border-radius: 6px;
+}
+</style>

@@ -1,0 +1,28 @@
+<template>
+  <view>
+    <input class="input" value="default value" />
+    <textarea class="textarea" value="defaul value"></textarea>
+  </view>
+</template>
+
+<script>
+  export default {
+    data() {
+      return {
+        imgSrc: ''
+      }
+    },
+    methods: {
+    }
+  }
+</script>
+
+<style>
+  .input {
+    color: red;
+  }
+
+  .textarea {
+    color: blue;
+  }
+</style>

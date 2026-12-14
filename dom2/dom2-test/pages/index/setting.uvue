@@ -1,0 +1,69 @@
+<template>
+	<view class="page-container">
+		<text>setting page</text>
+		<button id="btn" @click="test">test</button>
+	</view>
+</template>
+
+<script setup lang="uts">
+	
+	const test = () => {
+		// const btn = uni.getElementById('btn')!
+		// const page = btn.getPage()
+		// console.log('page', page)
+		uni.navigateBack({delta: -2})
+		// const pages = getCurrentPages()
+		// parentPage: pages[0],
+		// uni.openDialogPage({
+		// 	url: '/pages/index/dialog1'
+		// })
+		// uni.showModal({
+		// 	title: '确认返回',
+		// 	success: res => {
+		// 		uni.navigateBack()
+		// 	}
+		// })
+		// uni.showLoading()
+		// uni.openDialogPage({
+		// 	url: '/pages/index/dialog1'
+		// })
+		// setTimeout(() => {
+		// 	uni.navigateBack()
+		// }, 1500)
+		// uni.navigateTo({
+		// 	url: '/pages/index/child'
+		// })
+	}
+
+	// const navigateTo = () => {
+	// 	// uni.showLoading()
+	// 	uni.openDialogPage({
+	// 		url: '/pages/index/dialog1'
+	// 	})
+	// 	setTimeout(() => {
+	// 		uni.navigateTo({
+	// 			url: '/pages/index/child'
+	// 		})
+	// 	}, 1500)
+	// }
+	// const redirectTo = () => {
+	// 	// uni.showLoading()
+	// 	setTimeout(() => {
+	// 		uni.redirectTo({
+	// 			url: '/pages/index/index'
+	// 		})
+	// 	}, 1500)
+	// }
+	// const reLaunch = () => {
+	// 	// uni.showLoading()
+	// 	setTimeout(() => {
+	// 		uni.reLaunch({
+	// 			url: '/pages/index/index'
+	// 		})
+	// 	}, 1500)
+	// }
+</script>
+
+<style>
+
+</style>

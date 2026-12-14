@@ -1,0 +1,441 @@
+<template>
+	<!-- The overlay is kept in the component so callers only control visibility and events. -->
+	<view v-if="rendered" class="modal-layer" :class="[props.animated ? (isActive ? 'modal-layer-visible' : 'modal-layer-hidden') : 'modal-layer-visible', isDark ? 'modal-layer-dark' : 'modal-layer-light']">
+		<view class="dim-layer" :class="isDark ? 'dim-layer-dark' : 'dim-layer-light'"></view>
+		<view
+			class="alert-panel-shadow"
+			:class="isDark ? 'alert-panel-shadow-dark' : 'alert-panel-shadow-light'"></view>
+		<glass-effect-view
+			class="alert-panel"
+			:class="[props.animated ? (isActive ? 'alert-panel-visible' : 'alert-panel-hidden') : 'alert-panel-visible', isDark ? 'alert-panel-dark' : 'alert-panel-light']"
+			glass-style="regular"
+			:interactive="true"
+			:tint-color="isDark ? darkGlassTint : lightGlassTint"
+			:style="{ backgroundColor: isDark ? darkPanelBackground : lightPanelBackground }">
+			<view class="alert-sheen" :class="isDark ? 'alert-sheen-dark' : 'alert-sheen-light'"></view>
+			<view class="alert-content">
+				<text class="alert-title" :class="isDark ? 'alert-title-dark' : 'alert-title-light'">{{ props.title }}</text>
+				<text class="alert-message" :class="isDark ? 'alert-message-dark' : 'alert-message-light'">{{ props.content }}</text>
+				<view
+					ref="actionRowRef"
+					class="action-row"
+					:class="isDark ? 'action-row-dark' : 'action-row-light'"
+					@touchstart="onActionsTouchStart"
+					@touchmove="onActionsTouchMove"
+					@touchend="onActionsTouchEnd"
+					@touchcancel="onActionsTouchCancel">
+					<view
+						v-for="(item, index) in props.items"
+						:key="index"
+						class="action-item"
+						:class="[index < props.items.length - 1 ? 'action-item-spaced' : '', isDark ? 'action-item-dark' : 'action-item-light']"
+						:style="{ backgroundColor: actionBackgroundColor(index) }"
+						@click="selectAction(index)">
+						<text class="action-text" :class="isDark ? 'action-text-dark' : 'action-text-light'">{{ item }}</text>
+					</view>
+				</view>
+			</view>
+		</glass-effect-view>
+	</view>
+</template>
+
+<script setup lang="uts">
+	import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+
+	type Props = {
+		visible?: boolean
+		animated?: boolean
+		title?: string
+		content?: string
+		items?: string[]
+	}
+
+	const props = withDefaults(defineProps<Props>(), {
+		visible: false,
+		animated: true,
+		title: 'glass-effect-view alert',
+		content: '使用 glass-effect-view 模拟液体玻璃弹窗效果。',
+		items: ['取消', '确认'] as string[]
+	})
+	const emit = defineEmits(['select', 'close'])
+
+	const animationDuration = 220
+	const rendered = ref(props.visible)
+	const isActive = ref(false)
+	const selectedIndex = ref(-1)
+	const systemInfo = uni.getSystemInfoSync()
+	let currentAppTheme = systemInfo.appTheme ?? 'auto'
+	let currentOsTheme = systemInfo.osTheme ?? 'light'
+	const isDark = ref(currentAppTheme == 'dark' || (currentAppTheme == 'auto' && currentOsTheme == 'dark'))
+	const lightGlassTint = 'rgba(255, 255, 255, 0.38)'
+	const darkGlassTint = 'rgba(255, 255, 255, 0.08)'
+	const lightPanelBackground = 'rgba(248, 250, 255, 0.68)'
+	const darkPanelBackground = 'rgba(28, 29, 31, 0.6)'
+	const lightActionColor = 'rgba(76, 90, 115, 0.12)'
+	const lightSelectedActionColor = 'rgba(0, 122, 255, 0.18)'
+	const darkActionColor = 'rgba(255, 255, 255, 0.10)'
+	const darkSelectedActionColor = 'rgba(255, 255, 255, 0.06)'
+	const actionRowRef = ref<UniElement | null>(null)
+	let trackingActions = false
+	let hideTimer : number | null = null
+	let appThemeChangeId = 0
+	let osThemeChangeId = 0
+
+	function updateTheme() {
+		isDark.value = currentAppTheme == 'dark' || (currentAppTheme == 'auto' && currentOsTheme == 'dark')
+	}
+
+	function clearHideTimer() {
+		if (hideTimer != null) {
+			clearTimeout(hideTimer)
+			hideTimer = null
+		}
+	}
+
+	function showModal() {
+		clearHideTimer()
+		rendered.value = true
+		if (!props.animated) {
+			isActive.value = true
+			return
+		}
+		nextTick(() => {
+			if (props.visible) {
+				isActive.value = true
+			}
+		})
+	}
+
+	function hideModal() {
+		isActive.value = false
+		clearHideTimer()
+		if (!props.animated) {
+			rendered.value = false
+			return
+		}
+		hideTimer = setTimeout(() => {
+			if (!props.visible) {
+				rendered.value = false
+			}
+			hideTimer = null
+		}, animationDuration)
+	}
+
+	watch(() => props.visible, (visible : boolean) => {
+		if (visible) {
+			selectedIndex.value = -1
+			showModal()
+		} else {
+			trackingActions = false
+			selectedIndex.value = -1
+			hideModal()
+		}
+	})
+
+	onMounted(() => {
+		uni.getSystemInfo({
+			success: (res : GetSystemInfoResult) => {
+				const asyncAppTheme = res.appTheme ?? 'auto'
+				const asyncOsTheme = res.osTheme ?? 'light'
+				currentAppTheme = asyncAppTheme
+				currentOsTheme = asyncOsTheme
+				updateTheme()
+			}
+		})
+		appThemeChangeId = uni.onAppThemeChange((res : AppThemeChangeResult) => {
+			currentAppTheme = res.appTheme
+			updateTheme()
+		})
+		osThemeChangeId = uni.onOsThemeChange((res : OsThemeChangeResult) => {
+			currentOsTheme = res.osTheme
+			updateTheme()
+		})
+		if (props.visible) {
+			showModal()
+		}
+	})
+
+	onUnmounted(() => {
+		clearHideTimer()
+		uni.offAppThemeChange(appThemeChangeId)
+		uni.offOsThemeChange(osThemeChangeId)
+	})
+
+	function getActionIndex(event : TouchEvent) : number {
+		const touch = event.touches.length > 0 ? event.touches[0] : event.changedTouches[0]
+		if (touch == null) {
+			return -1
+		}
+		const rect = actionRowRef.value?.getBoundingClientRect()
+		if (rect == null || rect.width <= 0 || touch.clientX < rect.left || touch.clientX > rect.right) {
+			return -1
+		}
+		const itemCount = props.items.length
+		if (itemCount == 0) {
+			return -1
+		}
+		const index = Math.floor((touch.clientX - rect.left) / (rect.width / itemCount))
+		return Math.max(0, Math.min(itemCount - 1, index))
+	}
+
+	function updateAction(event : TouchEvent) {
+		const index = getActionIndex(event)
+		selectedIndex.value = index
+	}
+
+	function actionBackgroundColor(index : number) : string {
+		if (selectedIndex.value == index) {
+			return isDark.value ? darkSelectedActionColor : lightSelectedActionColor
+		}
+		return isDark.value ? darkActionColor : lightActionColor
+	}
+
+	function selectAction(index : number) {
+		selectedIndex.value = index
+		trackingActions = false
+		emit('select', index)
+		emit('close')
+	}
+
+	function onActionsTouchStart(event : TouchEvent) {
+		trackingActions = true
+		updateAction(event)
+	}
+
+	function onActionsTouchMove(event : TouchEvent) {
+		if (!trackingActions) {
+			return
+		}
+		event.preventDefault()
+		updateAction(event)
+	}
+
+	function onActionsTouchEnd(event : TouchEvent) {
+		if (trackingActions) {
+			updateAction(event)
+			if (selectedIndex.value >= 0) {
+				emit('select', selectedIndex.value)
+				emit('close')
+			}
+		}
+		trackingActions = false
+	}
+
+	function onActionsTouchCancel() {
+		trackingActions = false
+		selectedIndex.value = -1
+	}
+</script>
+
+<style>
+	.modal-layer {
+		position: absolute;
+		left: 0;
+		right: 0;
+		top: 0;
+		width: 100%;
+		height: 100%;
+		z-index: 10;
+		opacity: 0;
+		transition-property: opacity;
+		transition-duration: 220ms;
+		transition-timing-function: ease;
+	}
+
+	.modal-layer-light {
+		color: #1c1c1e;
+	}
+
+	.modal-layer-dark {
+		color: #f5f5f7;
+	}
+
+	.dim-layer {
+		position: absolute;
+		left: 0;
+		right: 0;
+		top: 0;
+		bottom: 0;
+	}
+
+	.dim-layer-light {
+		background-color: rgba(0, 0, 0, 0.20);
+	}
+
+	.dim-layer-dark {
+		background-color: rgba(0, 0, 0, 0.48);
+	}
+
+	.alert-panel-shadow {
+		position: absolute;
+		left: 48px;
+		right: 48px;
+		top: 50%;
+		height: 174px;
+		border-radius: 25px;
+		overflow: visible;
+		transform: translateY(-50%);
+		z-index: 0;
+	}
+
+	.alert-panel-shadow-light {
+		background-color: rgba(248, 250, 255, 0.82);
+		box-shadow: 0 16px 36px rgba(31, 41, 55, 0.22);
+	}
+
+	.alert-panel-shadow-dark {
+		background-color: rgba(28, 29, 31, 0.78);
+		box-shadow: 0 16px 36px rgba(0, 0, 0, 0.34);
+	}
+
+	.modal-layer-visible {
+		opacity: 1;
+	}
+
+	.modal-layer-hidden {
+		opacity: 0;
+	}
+
+	.alert-panel-visible {
+		opacity: 1;
+		transform: translateY(-50%);
+	}
+
+	.alert-panel-hidden {
+		opacity: 0;
+		transform: translateY(-50%);
+	}
+
+	.alert-panel {
+		position: absolute;
+		left: 48px;
+		right: 48px;
+		top: 50%;
+		height: 174px;
+		flex-direction: column;
+		border-radius: 25px;
+		overflow: hidden;
+		opacity: 0;
+		transform: translateY(-50%);
+		transition-property: opacity;
+		transition-duration: 220ms;
+		transition-timing-function: ease;
+		z-index: 1;
+	}
+
+	.alert-panel-light {
+		border-width: 1px;
+		border-style: solid;
+		border-color: rgba(255, 255, 255, 0.92);
+	}
+
+	.alert-panel-dark {
+		border-width: 1px;
+		border-style: solid;
+		border-color: rgba(255, 255, 255, 0.18);
+	}
+
+	.alert-sheen {
+		position: absolute;
+		left: 18px;
+		right: 18px;
+		top: 1px;
+		height: 1px;
+		border-radius: 1px;
+		z-index: 1;
+	}
+
+	.alert-sheen-light {
+		background-color: rgba(255, 255, 255, 0.86);
+	}
+
+	.alert-sheen-dark {
+		background-color: rgba(255, 255, 255, 0.22);
+	}
+
+	.alert-content {
+		flex: 1;
+		flex-direction: column;
+		padding: 22px 28px 14px;
+	}
+
+	.alert-title {
+		font-size: 20px;
+		font-weight: 600;
+	}
+
+	.alert-title-light {
+		color: #1c1c1e;
+	}
+
+	.alert-title-dark {
+		color: #f5f5f7;
+	}
+
+	.alert-message {
+		margin-top: 6px;
+		font-size: 16px;
+		line-height: 21px;
+	}
+
+	.alert-message-light {
+		color: #636366;
+	}
+
+	.alert-message-dark {
+		color: #aeb0b7;
+	}
+
+	.action-row {
+		height: 48px;
+		margin-top: 14px;
+		flex-direction: row;
+		padding: 0;
+		border-radius: 24px;
+	}
+
+	.action-row-light {
+		border-width: 1px;
+		border-style: solid;
+		border-color: rgba(76, 90, 115, 0.16);
+	}
+
+	.action-row-dark {
+		border-width: 1px;
+		border-style: solid;
+		border-color: rgba(255, 255, 255, 0.12);
+	}
+
+	.action-item {
+		flex: 1;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+		border-radius: 24px;
+	}
+
+	.action-item-light {
+		background-color: transparent;
+	}
+
+	.action-item-dark {
+		background-color: transparent;
+	}
+
+	.action-item-spaced {
+		margin-right: 8px;
+	}
+
+	.action-text {
+		font-size: 17px;
+		font-weight: 600;
+	}
+
+	.action-text-light {
+		color: #1c1c1e;
+	}
+
+	.action-text-dark {
+		color: #f5f5f7;
+	}
+</style>

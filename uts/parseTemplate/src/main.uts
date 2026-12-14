@@ -6,3 +6,4 @@ export function createApp() {
     app,
   };
 }
+// registerSystemRoute("uni:showLoading", uts.sdk.modules.DCloudUniShowLoading.UniShowLoadingClass)

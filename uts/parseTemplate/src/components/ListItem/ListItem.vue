@@ -7,7 +7,8 @@ export default {
   props: {
     string: {
       type: String,
-      default: 'default string',
+      required: true,
+      // default: 'default string',
     },
   },
 }

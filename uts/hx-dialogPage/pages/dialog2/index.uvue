@@ -21,34 +21,36 @@
         title: 'this is dialog2'
       }
     },
-    onLoad(options : OnLoadOptions) {
-      console.log('wzf--------dialog2 onLoad', options)
-    },
+    // onLoad(options : OnLoadOptions) {
+    //   console.log('wzf--------dialog2 onLoad', options)
+    // },
     onShow() {
       console.log('wzf--------dialog2 onShow')
     },
-    onReady() {
-      const currentPages = getCurrentPages()
-      console.log('wzf--------dialog2 onReady currentPages.length', currentPages.length)
-      const parentPage = this.$page.getParentPage()!
-      console.log('wzf--------dialog2 onReady parentPage', parentPage)
-      const grandParentPage = parentPage.getParentPage()
-      console.log('wzf--------dialog2 onReady grandParentPage', grandParentPage)
-      const parentDialogPages = parentPage.getDialogPages()
-      console.log('wzf--------dialog2 onReady parentDialogPages', parentDialogPages)
-      const dialogPages = parentPage.getDialogPages()
-      console.log('wzf--------dialog2 onReady dialogPages', dialogPages)
-    },
+    // onReady() {
+    //   const currentPages = getCurrentPages()
+    //   console.log('wzf--------dialog2 onReady currentPages.length', currentPages.length)
+    //   const parentPage = this.$page.getParentPage()!
+    //   console.log('wzf--------dialog2 onReady parentPage', parentPage)
+    //   const grandParentPage = parentPage.getParentPage()
+    //   console.log('wzf--------dialog2 onReady grandParentPage', grandParentPage)
+    //   const parentDialogPages = parentPage.getDialogPages()
+    //   console.log('wzf--------dialog2 onReady parentDialogPages', parentDialogPages)
+    //   const dialogPages = parentPage.getDialogPages()
+    //   console.log('wzf--------dialog2 onReady dialogPages', dialogPages)
+    // },
     onHide() {
       console.log('wzf--------dialog2 onHide')
     },
     onUnload() {
-      console.log('wzf--------dialog2 onUnload')
+      const parentPage = this.$page.getParentPage()!
+      const dialogPages = parentPage.getDialogPages()
+      console.log('wzf--------dialog2 onUnload', dialogPages.length)
     },
-    onBackPress(options : OnBackPressOptions) : boolean | null {
-      console.log('onBackPress', options)
-      return null
-    },
+    // onBackPress(options : OnBackPressOptions) : boolean | null {
+    //   console.log('onBackPress', options)
+    //   return null
+    // },
     methods: {
       goAbout() {
         uni.switchTab({ url: '/pages/about/index' })

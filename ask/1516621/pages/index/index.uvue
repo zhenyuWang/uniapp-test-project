@@ -1,0 +1,54 @@
+<template>
+	<view style="flex: 1;background-color: #d1d1d1;">
+		<!-- 这样可以 -->
+		<!-- <view style="align-self: flex-start; flex-direction: row;">
+			<text ref="swipertab" style="padding-right: 20px;height: 30px;" @click="currentItemId = 'a'">
+				a
+			</text>
+			<text ref="swipertab" style="padding-right: 20px;height: 30px;" @click="currentItemId = 'b'">
+				b
+			</text>
+			<text ref="swipertab" style="padding-right: 20px;height: 30px;" @click="currentItemId = 'c'">
+				c
+			</text>
+		</view>
+		<swiper :current-item-id="currentItemId">
+			<swiper-item item-id="a">
+				<view v-for="index in 10" :key="index">
+					<text style="height: 80px;">{{index}}</text>
+				</view>
+			</swiper-item>
+			<swiper-item item-id="b">
+				<view v-for="index in 10" :key="index">
+					<text style="height: 80px;">{{index}}</text>
+				</view>
+			</swiper-item>
+			<swiper-item item-id="c">
+				<view v-for="index in 10" :key="index">
+					<text style="height: 80px;">{{index}}</text>
+				</view>
+			</swiper-item>
+		</swiper> -->
+		<list-view style="flex: 1;">
+			<list-item style="height: 200px;;">
+				<text>向上滑动页面，体验sticky-header吸顶效果。 </text>
+			</list-item>
+			<sticky-item></sticky-item>
+		</list-view>
+	</view>
+</template>
+
+<script>
+	import stickyItem from './sticky-item'
+	
+	export default {
+		components: {
+			stickyItem
+		},
+		data(){
+			return {
+				currentItemId: 'a'
+			}
+		}
+	}
+</script>

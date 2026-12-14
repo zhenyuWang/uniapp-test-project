@@ -1,0 +1,12 @@
+<template>
+	<button @click="test">test</button>
+</template>
+
+<script setup>
+	const test = () => {
+		uni.reLaunch({
+			url: '/pages/index/index',
+			fail: (err) => { console.log(err) }
+		})
+	}
+</script>

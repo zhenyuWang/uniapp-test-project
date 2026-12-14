@@ -1,0 +1,217 @@
+
+{
+	"bid" : "io.dcloud.hellouniappx",
+	"bver" : "511",
+	"changed" : 
+	[
+		"Frameworks/libswiftCoreImage.dylib",
+		"Frameworks/libswiftObjectiveC.dylib",
+		"Frameworks/libswiftCore.dylib",
+		"Frameworks/libswiftCoreGraphics.dylib",
+		"Frameworks/libswift_Concurrency.dylib",
+		"Frameworks/libswiftUIKit.dylib",
+		"Frameworks/libswiftMetal.dylib",
+		"Frameworks/libswiftDispatch.dylib",
+		"Frameworks/libswiftos.dylib",
+		"Frameworks/libswiftCoreFoundation.dylib",
+		"Frameworks/libswiftDarwin.dylib",
+		"Frameworks/libswiftQuartzCore.dylib",
+		"Frameworks/libswiftCoreAudio.dylib",
+		"Frameworks/libswiftAVFoundation.dylib",
+		"Frameworks/libswiftModelIO.dylib",
+		"Frameworks/libswiftNetwork.dylib",
+		"Frameworks/libswiftFoundation.dylib",
+		"Frameworks/libswiftCoreMedia.dylib",
+		"Frameworks/libswiftCoreLocation.dylib",
+		"Frameworks/libswiftGLKit.dylib",
+		"Frameworks/libswiftsimd.dylib",
+		"Frameworks/GDTMobSDK.framework/_CodeSignature/CodeResources",
+		"Frameworks/GDTMobSDK.framework/GDTMobSDK",
+		"Frameworks/DCloudUniappRuntime.framework/_CodeSignature/CodeResources",
+		"Frameworks/DCloudUniappRuntime.framework/DCloudUniappRuntime",
+		"Frameworks/DCloudUTSExtAPI.framework/_CodeSignature/CodeResources",
+		"Frameworks/DCloudUTSExtAPI.framework/DCloudUTSExtAPI",
+		"Frameworks/DCloudUniCanvas.framework/_CodeSignature/CodeResources",
+		"Frameworks/DCloudUniCanvas.framework/DCloudUniCanvas",
+		"Frameworks/CocoaAsyncSocket.framework/_CodeSignature/CodeResources",
+		"Frameworks/CocoaAsyncSocket.framework/CocoaAsyncSocket",
+		"Frameworks/qplayer2_core.framework/_CodeSignature/CodeResources",
+		"Frameworks/qplayer2_core.framework/qplayer2_core",
+		"Frameworks/KTVHTTPCache.framework/_CodeSignature/CodeResources",
+		"Frameworks/KTVHTTPCache.framework/KTVHTTPCache",
+		"Frameworks/SDWebImage.framework/_CodeSignature/CodeResources",
+		"Frameworks/SDWebImage.framework/SDWebImage",
+		"Frameworks/HappyDNS.framework/_CodeSignature/CodeResources",
+		"Frameworks/HappyDNS.framework/HappyDNS",
+		"Frameworks/DCUniAdFoundation.framework/_CodeSignature/CodeResources",
+		"Frameworks/DCUniAdFoundation.framework/DCUniAdFoundation",
+		"Frameworks/KSCrash.framework/_CodeSignature/CodeResources",
+		"Frameworks/KSCrash.framework/KSCrash",
+		"Frameworks/DCloudUTSFoundation.framework/_CodeSignature/CodeResources",
+		"Frameworks/DCloudUTSFoundation.framework/DCloudUTSFoundation",
+		"Frameworks/PLMediaStreamingKit.framework/_CodeSignature/CodeResources",
+		"Frameworks/PLMediaStreamingKit.framework/PLMediaStreamingKit",
+		"Frameworks/Tquic.framework/_CodeSignature/CodeResources",
+		"Frameworks/Tquic.framework/Tquic",
+		"embedded.mobileprovision"
+	],
+	"exec" : "UniAppX",
+	"files" : 
+	[
+		"Frameworks/libswiftCoreImage.dylib",
+		"Frameworks/libswiftObjectiveC.dylib",
+		"Frameworks/libswiftCore.dylib",
+		"Frameworks/libswiftCoreGraphics.dylib",
+		"Frameworks/libswift_Concurrency.dylib",
+		"Frameworks/libswiftUIKit.dylib",
+		"Frameworks/libswiftMetal.dylib",
+		"Frameworks/libswiftDispatch.dylib",
+		"Frameworks/libswiftos.dylib",
+		"Frameworks/libswiftCoreFoundation.dylib",
+		"Frameworks/libswiftDarwin.dylib",
+		"Frameworks/libswiftQuartzCore.dylib",
+		"Frameworks/libswiftCoreAudio.dylib",
+		"Frameworks/libswiftAVFoundation.dylib",
+		"Frameworks/libswiftModelIO.dylib",
+		"Frameworks/libswiftNetwork.dylib",
+		"Frameworks/libswiftFoundation.dylib",
+		"Frameworks/libswiftCoreMedia.dylib",
+		"Frameworks/libswiftCoreLocation.dylib",
+		"Frameworks/libswiftGLKit.dylib",
+		"Frameworks/libswiftsimd.dylib"
+	],
+	"folders" : 
+	[
+		
+		{
+			"bid" : "com.qq.gdt.GDTMobSDK",
+			"bver" : "1",
+			"exec" : "GDTMobSDK",
+			"path" : "Frameworks/GDTMobSDK.framework",
+			"sha1" : "Z6eSFXbd1aQYNCdcpbeJZawHRBs=",
+			"sha2" : "Gm/zYWkrZLWvUAL/mKFdqnRS/D4JaJO07X2NCoWDfZA="
+		},
+		
+		{
+			"bid" : "io.dcloud.DCloudUniappRuntime",
+			"bver" : "1",
+			"exec" : "DCloudUniappRuntime",
+			"path" : "Frameworks/DCloudUniappRuntime.framework",
+			"sha1" : "QshhvZJNCfdqbhlUUxJ1xiz/YA0=",
+			"sha2" : "5eeicmaYfi0GZZWhQ1tTylFZ/Dm8JcMizxGwEym+VEc="
+		},
+		
+		{
+			"bid" : "io.dcloud.uts.DCloudUTSExtAPI",
+			"bver" : "1",
+			"exec" : "DCloudUTSExtAPI",
+			"path" : "Frameworks/DCloudUTSExtAPI.framework",
+			"sha1" : "S85PUSKpGPJezww1uq2kHeiEoLw=",
+			"sha2" : "FyKnIkrDTc36l/eTEQrqgVALw6PWTqt8bB6aenaSLd8="
+		},
+		
+		{
+			"bid" : "io.dcloud.UniCanvas.DCloudUniCanvas",
+			"bver" : "1",
+			"exec" : "DCloudUniCanvas",
+			"path" : "Frameworks/DCloudUniCanvas.framework",
+			"sha1" : "ydyZwrVSMExFEOEKkmkQe+BIimY=",
+			"sha2" : "pL7HoHDsmeqkYdZNBwSYQMwwd+ReQgzzdeEhWlJ2IQg="
+		},
+		
+		{
+			"bid" : "org.cocoapods.CocoaAsyncSocket",
+			"bver" : "1",
+			"exec" : "CocoaAsyncSocket",
+			"path" : "Frameworks/CocoaAsyncSocket.framework",
+			"sha1" : "C8/RKVbW8cTA4w2xLNGtnkEVAGg=",
+			"sha2" : "BUmHEHPmLc0bnAglFVeBOk73GBO9m8Ja/Jya4s6Ohu4="
+		},
+		
+		{
+			"bid" : "AstaTus.qplayer2-core",
+			"bver" : "1",
+			"exec" : "qplayer2_core",
+			"path" : "Frameworks/qplayer2_core.framework",
+			"sha1" : "TGrm8p4kxGpSW7b+pKO48GBjvDg=",
+			"sha2" : "1bIVcEF7omW9mFsJdvf3zuVHzA7WtCAIVtXzYoefcpM="
+		},
+		
+		{
+			"bid" : "com.libobjc.KTVHTTPCache",
+			"bver" : "1",
+			"exec" : "KTVHTTPCache",
+			"path" : "Frameworks/KTVHTTPCache.framework",
+			"sha1" : "mnNp31ZR/qin/1xISyP9W5yNta4=",
+			"sha2" : "W881AyNn6y57ib58/qQ2icY0uWVFnCq2XPcwIyZQK9A="
+		},
+		
+		{
+			"bid" : "com.uni..SDWebImage",
+			"bver" : "1",
+			"exec" : "SDWebImage",
+			"path" : "Frameworks/SDWebImage.framework",
+			"sha1" : "lquqSoda26Kg4GwktXdEFnq1S6E=",
+			"sha2" : "L0zkZTFEygrBPYXEsEk2LrbOqh8c5T65SUJcAUDxzuk="
+		},
+		
+		{
+			"bid" : "com.qiniu.HappyDNS",
+			"bver" : "1",
+			"exec" : "HappyDNS",
+			"path" : "Frameworks/HappyDNS.framework",
+			"sha1" : "GTBQjhWA5A36uQBBZqn+zO9TV54=",
+			"sha2" : "iCKNy3u6dJ0rLpSFrV6R6209vrIgiG/ig1cI/f0S0F0="
+		},
+		
+		{
+			"bid" : "io.dcloud.HBuilder.DCUniAdFoundation",
+			"bver" : "1",
+			"exec" : "DCUniAdFoundation",
+			"path" : "Frameworks/DCUniAdFoundation.framework",
+			"sha1" : "XfbIXfkj4rJQZ4H+3Orb4Ugo4rY=",
+			"sha2" : "j2WgCVry0voj0SjNFOC+7jRuHpkWg0aVzWR75Q28OSA="
+		},
+		
+		{
+			"bid" : "org.cocoapods.KSCrash",
+			"bver" : "1",
+			"exec" : "KSCrash",
+			"path" : "Frameworks/KSCrash.framework",
+			"sha1" : "qzXUIySdwRwgtkP0+qHg6SJTysY=",
+			"sha2" : "+iQugLlX7W4kXK0wrw/EwVqax79hc6fRV2a3HjbFPvU="
+		},
+		
+		{
+			"bid" : "com.uni.utsFoundation.DCloudUTSFoundation",
+			"bver" : "1",
+			"exec" : "DCloudUTSFoundation",
+			"path" : "Frameworks/DCloudUTSFoundation.framework",
+			"sha1" : "DpfwNQSMxPzhIIqE6iSfozAoHN0=",
+			"sha2" : "lhssmeyaBDM21vIOQ9IbOIgWJ+FGI/0xqTe98KISQZE="
+		},
+		
+		{
+			"bid" : "com.qbox.PLMediaStreamingKit-dynamic",
+			"bver" : "1",
+			"exec" : "PLMediaStreamingKit",
+			"path" : "Frameworks/PLMediaStreamingKit.framework",
+			"sha1" : "7+PV1kYVF3HLNhiOYFPZahW3ByE=",
+			"sha2" : "PS2qZKvNI7ff3aDFtEeoi8TmKeJbmC+7zptWL5IAiz8="
+		},
+		
+		{
+			"bid" : "org.tencent.net.Tquic",
+			"bver" : "95.0.4624.0",
+			"exec" : "Tquic",
+			"path" : "Frameworks/Tquic.framework",
+			"sha1" : "avhauuw3saOMZSSE4yYo+sw1Sw8=",
+			"sha2" : "uBvmwxTYlJkybAe6rA/1ZtRZhjm3zJEcxMVOL5Q27mU="
+		}
+	],
+	"name" : "uni-app x",
+	"path" : "/",
+	"root" : "/tmp/HBuilderXStandaloneSignature/Payload/UniAppX.app",
+	"sha1" : "IQ6r5DlWmQXN42DY8PTpSJeobSw=",
+	"sha2" : "zkiZ+KfaSf94e14hlOs/Ta5uuylYK628HgZXPJO8aqQ="
+}

@@ -1,0 +1,881 @@
+<template>
+  <!-- #ifdef WEB -->
+  <view id="textarea-test-page" class="page">
+    <text class="page-title">Web 单节点 textarea 测试</text>
+    <text class="description">覆盖原生节点、属性、占位样式、双向绑定、焦点、选区、确认键、自动高度和事件。手机软键盘及真实中文输入法请手动验证。</text>
+    <view class="card">
+      <view class="actions">
+        <button id="run-checks" size="mini" type="primary" :disabled="running" @click="runChecks">{{ running ? '检查中…' : '运行自动检查' }}</button>
+        <button size="mini" :disabled="running" @click="clearResults">清空检查结果</button>
+        <button id="open-auto-focus" size="mini" :disabled="running" @click="openAutoFocusPage">auto-focus 独立测试</button>
+        <button id="open-batch" size="mini" :disabled="running" @click="openBatchPage">批量与滚动测试</button>
+      </view>
+      <text id="check-summary" :data-status="checkStatus" class="summary">{{ summary }}</text>
+      <text class="hint">自动检查使用下方专用 textarea；合成键盘事件用于检查事件处理，实际 Enter 换行还需真实键盘操作。</text>
+      <view v-for="item in results" :key="item.name" class="check-result" :class="item.passed ? 'passed' : 'failed'">
+        <text>{{ item.passed ? '通过' : '失败' }} · {{ item.name }}</text><text v-if="item.message != ''" class="hint">{{ item.message }}</text>
+      </view>
+    </view>
+    <view class="card">
+      <text class="section-title">1. v-model 与 value 更新</text>
+      <textarea id="model-textarea" class="test-textarea" v-model="modelValue" placeholder="输入、粘贴多行文字，检查下方同步值" @input="recordEvent('input', $event)" />
+      <text class="value">v-model：{{ modelValue }}</text>
+      <view class="actions"><button size="mini" @click="modelValue = '程序设置：中文 abc\n第二行 123'">程序赋值</button><button size="mini" @click="modelValue = ''">清空</button></view>
+      <textarea id="value-textarea" class="test-textarea" :value="controlledValue" placeholder="通过 value 属性更新" @input="controlledValue = $event.detail.value" />
+      <view class="actions"><button size="mini" @click="controlledValue = 'value 更新成功\n第二行'">更新 value</button><button size="mini" @click="controlledValue = ''">清空 value</button></view>
+    </view>
+    <view class="card">
+      <text class="section-title">2. auto-height 与 linechange</text>
+      <textarea id="height-textarea" class="test-textarea" v-model="heightValue" :auto-height="heightEnabled" :style="{ lineHeight: heightLineHeight }" placeholder="输入多行内容观察高度" @linechange="recordLinechange" />
+      <text class="value">auto-height={{ heightEnabled }}；line-height={{ heightLineHeight }}；{{ heightDetail }}</text>
+      <view class="actions">
+        <button size="mini" @click="heightEnabled = !heightEnabled">切换自动高度</button>
+        <button size="mini" @click="heightValue = '第一行\n第二行\n第三行\n第四行\n第五行'">五行文字</button>
+        <button size="mini" @click="heightValue = 'abc\n😀\nabc'; heightLineHeight = 'normal'">normal 行高与 emoji</button>
+        <button size="mini" @click="heightLineHeight = '20px'">固定 20px 行高</button>
+        <button size="mini" @click="heightValue = ''">清空</button>
+      </view>
+      <textarea id="min-height-textarea" class="test-textarea" auto-height style="min-height:100px" value="auto-height + min-height" />
+      <textarea id="max-height-textarea" class="test-textarea" auto-height style="max-height:100px" :value="Array(10).fill('max-height 示例').join('\n')" />
+    </view>
+    <view class="card">
+      <text class="section-title">3. disabled 与 maxlength</text>
+      <textarea id="disabled-textarea" class="test-textarea" v-model="disabledValue" :disabled="disabled" placeholder="禁用时不能输入或获得焦点" @focus="recordEvent('disabled-focus', $event)" />
+      <button size="mini" @click="disabled = !disabled">{{ disabled ? '启用输入框' : '禁用输入框' }}</button>
+      <textarea id="maxlength-textarea" class="test-textarea" v-model="lengthValue" :maxlength="maxLength" placeholder="键入、粘贴文字与换行，检查长度限制" />
+      <text class="value">maxlength={{ maxLength }}，当前长度={{ lengthValue.length }}</text>
+      <view class="actions"><button size="mini" @click="maxLength = 5">限制 5 个字符</button><button size="mini" @click="maxLength = 0">限制为 0</button><button size="mini" @click="maxLength = -1">取消限制</button></view>
+    </view>
+    <view class="card">
+      <text class="section-title">4. placeholder 样式与动态切换</text>
+      <textarea id="placeholder-textarea" class="test-textarea" v-model="placeholderValue" :style="{ fontSize: editorFontSize, backgroundColor: '#dbeafe' }" :placeholder-class="placeholderClass" :placeholder-style="placeholderStyle" placeholder="第一行占位文字&#10;第二行占位文字" />
+      <text class="value">组件={{ editorFontSize }}；class={{ placeholderClass || '空' }}；style={{ placeholderStyle || '空' }}</text>
+      <view class="actions">
+        <button size="mini" @click="placeholderClass = 'ph-large'">class 30px</button><button size="mini" @click="placeholderClass = 'ph-small'">class 22.5px</button><button size="mini" @click="placeholderClass = 'ph-color'">class 仅蓝色</button><button size="mini" @click="placeholderClass = ''">移除 class</button>
+        <button size="mini" @click="placeholderStyle = 'font-size:40px;color:#dc2626;'">style 40px 红色</button><button size="mini" @click="placeholderStyle = 'background-color:#fecaca;line-height:40px'">占位背景与行高</button><button size="mini" @click="placeholderStyle = ''">移除 style</button><button size="mini" @click="editorFontSize = editorFontSize == '15px' ? '24px' : '15px'">切换组件字号</button><button size="mini" @click="placeholderValue = ''">清空内容</button>
+      </view>
+      <text class="hint">占位背景按原生语义覆盖占位文本行；整框背景始终由 textarea 自身样式控制。</text>
+    </view>
+    <view class="card">
+      <text class="section-title">5. 焦点、光标与文字选区</text>
+      <textarea id="selection-textarea" class="test-textarea caret-blue" v-model="selectionValue" :focus="selectionFocus" :cursor="cursor" :selection-start="selectionStart" :selection-end="selectionEnd" :cursor-color="cursorColor" :selection-class="selectionClass" @focus="selectionFocused = true" @blur="selectionFocused = false" />
+      <text class="value">焦点={{ selectionFocused }}；{{ selectionDescription }}</text>
+      <view class="actions"><button size="mini" @click="focusSelection">聚焦</button><button size="mini" @click="blurSelection">失焦</button><button size="mini" @click="moveCursor">光标移到 5</button><button size="mini" @click="selectRange">选中 [2, 6)</button><button size="mini" @click="cursorColor = cursorColor == '' ? '#dc2626' : ''">切换 cursor-color</button><button size="mini" @click="selectionClass = selectionClass == '' ? 'selection-red' : ''">切换 selection-class</button><button size="mini" @click="inspectSelection">读取实际选区</button></view>
+    </view>
+    <view class="card">
+      <text class="section-title">6. 事件、确认键与中文输入</text>
+      <textarea id="event-textarea" class="test-textarea" v-model="eventValue" :confirm-hold="confirmHold" :ignore-composition-event="ignoreComposition" :confirm-type="confirmType" inputmode="text" placeholder="输入中文、粘贴、删除并按 Enter" @input="recordEvent('input', $event)" @change="recordEvent('change', $event)" @focus="recordEvent('focus', $event)" @blur="recordEvent('blur', $event)" @confirm="recordEvent('confirm', $event)" @linechange="recordLinechange" @compositionstart="recordEvent('compositionstart', $event)" @compositionupdate="recordEvent('compositionupdate', $event)" @compositionend="recordEvent('compositionend', $event)" />
+      <text class="value">当前值：{{ eventValue }}；confirm-type={{ confirmType }}</text>
+      <view class="actions"><button size="mini" @click="confirmHold = !confirmHold">confirm-hold={{ confirmHold }}</button><button size="mini" @click="ignoreComposition = !ignoreComposition">ignore-composition-event={{ ignoreComposition }}</button><button size="mini" @click="eventLogs = []">清空日志</button></view>
+      <view class="actions"><button v-for="item in confirmTypes" :id="'confirm-type-' + item" :key="item" size="mini" @click="confirmType = item">{{ item }}</button></view>
+      <text class="hint">return 应换行；done 等确认键按 confirm-hold 保留或移除焦点。中文候选确认不能误触 confirm。</text>
+      <text v-for="item in eventLogs" :key="item.id" class="event-log">{{ item.text }}</text>
+    </view>
+    <view class="card">
+      <text class="section-title">7. name 属性与表单提交</text>
+      <form id="name-form" @submit="onNameSubmit">
+        <text class="label">静态 name="staticField"</text>
+        <textarea id="name-static-textarea" class="test-textarea" name="staticField" v-model="formStaticValue" placeholder="静态 name 字段" />
+        <text class="label">动态 name={{ formFieldName || '空（不参与提交）' }}</text>
+        <textarea id="name-dynamic-textarea" class="test-textarea" :name="formFieldName" v-model="formFieldValue" placeholder="动态 name 字段" />
+        <view class="actions"><button size="mini" @click="formFieldName = 'displayName'">改为 displayName</button><button size="mini" @click="formFieldName = ''">清空 name</button><button size="mini" @click="formFieldName = 'nickname'">恢复 nickname</button><button id="name-submit" size="mini" type="primary" form-type="submit">提交表单</button></view>
+      </form>
+      <text id="name-form-result" class="value">{{ formSubmitResult }}</text>
+    </view>
+    <view class="card">
+      <text class="section-title">8. 自动检查专用 textarea</text>
+      <form id="auto-name-form" :style="{ '--textarea-line-height': auto.inheritedLineHeight }" @submit="onAutoNameSubmit">
+        <textarea id="auto-static-name-textarea" class="test-textarea" name="staticField" v-model="auto.staticValue" />
+        <textarea id="auto-textarea" class="test-textarea caret-blue" v-model="auto.value" :name="auto.name" :inputmode="auto.inputMode" :disabled="auto.disabled" :maxlength="auto.maxLength" :auto-height="auto.autoHeight" :focus="auto.focus" :cursor="auto.cursor" :selection-start="auto.selectionStart" :selection-end="auto.selectionEnd" :placeholder="auto.placeholder" :placeholder-class="auto.placeholderClass" :placeholder-style="auto.placeholderStyle" :selection-class="auto.selectionClass" :cursor-color="auto.cursorColor" :confirm-type="auto.confirmType" :confirm-hold="auto.confirmHold" :ignore-composition-event="auto.ignoreComposition" :style="{ fontSize: auto.fontSize, fontFamily: auto.fontFamily, '--test-ph-size': auto.variableFontSize, lineHeight: auto.lineHeight, height: auto.height, minHeight: auto.minHeight, maxHeight: auto.maxHeight, width: auto.width, padding: auto.padding, borderWidth: auto.borderWidth, boxSizing: auto.boxSizing, backgroundColor: '#dbeafe' }" @input="onAutoInput" @change="onAutoChange" @focus="onAutoFocus" @blur="onAutoBlur" @confirm="onAutoConfirm" @linechange="onAutoLinechange" @compositionstart="autoEvents.compositionStart++" @compositionupdate="autoEvents.compositionUpdate++" @compositionend="onAutoCompositionEnd" />
+        <button id="auto-name-submit" size="mini" form-type="submit">提交自动检查表单</button>
+      </form>
+      <text class="hint">支持 URL 参数 auto=1 自动运行，检查结果可由浏览器脚本读取。</text>
+    </view>
+  </view>
+  <!-- #endif -->
+  <!-- #ifndef WEB -->
+  <view><text>本页面用于 Web 单节点 textarea 测试，请运行到浏览器。</text></view>
+  <!-- #endif -->
+</template>
+
+<script setup lang="ts">
+  // #ifdef WEB
+  import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
+
+  type ValueEvent = { detail: { value: string, cursor?: number | null } }
+  type FormValueEvent = { detail: { value: Record<string, string> } }
+  type CheckResult = { name: string, passed: boolean, message: string }
+
+  const modelValue = ref('')
+  const controlledValue = ref('初始 value')
+  const disabledValue = ref('禁用内容')
+  const disabled = ref(true)
+  const maxLength = ref(5)
+  const lengthValue = ref('')
+  const placeholderValue = ref('')
+  const placeholderClass = ref('ph-large')
+  const placeholderStyle = ref('')
+  const editorFontSize = ref('15px')
+  const selectionValue = ref('0123456789')
+  const selectionFocus = ref(false)
+  const selectionFocused = ref(false)
+  const selectionStart = ref(-1)
+  const selectionEnd = ref(-1)
+  const cursor = ref(-1)
+  const cursorColor = ref('')
+  const selectionClass = ref('')
+  const selectionDescription = ref('点击按钮读取 DOM 的 selectionStart / selectionEnd')
+  const eventValue = ref('')
+  const confirmHold = ref(false)
+  const confirmType = ref('return')
+  const confirmTypes = ['return', 'send', 'search', 'next', 'go', 'done']
+  const ignoreComposition = ref(false)
+  const formStaticValue = ref('静态字段值')
+  const formFieldName = ref('nickname')
+  const formFieldValue = ref('张三')
+  const formSubmitResult = ref('尚未提交表单')
+  const eventLogs = ref<{ id: number, text: string }[]>([])
+  let eventId = 0
+
+  function recordEvent(name: string, event: { detail: unknown }) {
+    eventLogs.value = [{ id: ++eventId, text: name + ' ' + JSON.stringify(event.detail) }, ...eventLogs.value].slice(0, 30)
+  }
+
+  function onNameSubmit(event: FormValueEvent) {
+    formSubmitResult.value = JSON.stringify(event.detail.value)
+  }
+
+  async function settle() {
+    await nextTick()
+    // Web 字段的 value/input 同步有 100ms 节流，等待其提交再读取结果。
+    await new Promise<void>(resolve => setTimeout(resolve, 180))
+    await nextTick()
+  }
+
+  function nativeTextarea(id: string): HTMLTextAreaElement {
+    const node = document.getElementById(id)
+    if (!(node instanceof HTMLTextAreaElement)) {
+      throw new Error('#' + id + ' 应直接渲染为原生 TEXTAREA，实际为 ' + (node?.tagName || '未找到'))
+    }
+    return node
+  }
+
+  function inspectSelection() {
+    const node = nativeTextarea('selection-textarea')
+    selectionDescription.value = '实际选区 [' + node.selectionStart + ', ' + node.selectionEnd + ')'
+  }
+
+  async function focusSelection() {
+    selectionFocus.value = false
+    await nextTick()
+    selectionFocus.value = true
+    await settle()
+    inspectSelection()
+  }
+
+  function blurSelection() {
+    selectionFocus.value = false
+    nativeTextarea('selection-textarea').blur()
+  }
+
+  async function moveCursor() {
+    selectionStart.value = selectionEnd.value = -1
+    cursor.value = 5
+    await focusSelection()
+  }
+
+  async function selectRange() {
+    cursor.value = -1
+    selectionStart.value = 2
+    selectionEnd.value = 6
+    await focusSelection()
+  }
+
+
+  type LineDetail = { height: number, heightRpx: number, lineCount: number }
+  const heightValue = ref('第一行\n第二行')
+  const heightEnabled = ref(true)
+  const heightLineHeight = ref('20px')
+  const heightDetail = ref('等待 linechange')
+  const autoLines = ref<LineDetail[]>([])
+  let active = true
+
+  function recordLinechange(event: { detail: LineDetail }) {
+    heightDetail.value = JSON.stringify(event.detail)
+    recordEvent('linechange', event)
+  }
+  function onAutoLinechange(event: { detail: LineDetail }) { autoLines.value.push({ ...event.detail }) }
+  function lastLine(): LineDetail {
+    const value = autoLines.value[autoLines.value.length - 1]
+    if (!value) throw new Error('未收到 linechange')
+    return value
+  }
+  function close(actual: number, expected: number, tolerance = 1) {
+    if (Math.abs(actual - expected) > tolerance) throw new Error('预期约 ' + expected + '，实际 ' + actual)
+  }
+  function enter(node: HTMLTextAreaElement, phase: 'keydown' | 'keyup', isComposing = false): boolean {
+    return node.dispatchEvent(new KeyboardEvent(phase, { key: 'Enter', bubbles: true, cancelable: true, isComposing }))
+  }
+  function openBatchPage() { uni.navigateTo({ url: '/pages/batch/batch' }) }
+
+  function initialAutoState() {
+    return {
+      value: '', disabled: false, maxLength: -1,
+      name: 'dynamicField', staticValue: '静态字段值',
+      confirmType: 'return', confirmHold: false, inputMode: undefined as string | undefined,
+      focus: false, cursor: -1, selectionStart: -1, selectionEnd: -1,
+      placeholder: '自动检查占位符', placeholderClass: '', placeholderStyle: '',
+      selectionClass: '', cursorColor: '', ignoreComposition: true,
+      fontSize: '15px', variableFontSize: '', autoHeight: false,
+      height: '120px', minHeight: '0px', maxHeight: 'none', width: '280px',
+      lineHeight: '20px', fontFamily: 'monospace', padding: '8px', borderWidth: '2px',
+      boxSizing: 'border-box', inheritedLineHeight: ''
+    }
+  }
+
+  const auto = reactive(initialAutoState())
+  const autoFormValue = ref<Record<string, string> | null>(null)
+  function initialAutoEvents() {
+    return {
+      input: 0, change: 0, focus: 0, blur: 0, confirm: 0,
+      inputValue: '', changeValue: '', confirmValue: '', focusValue: '', blurValue: '',
+      inputCursor: null as number | null, blurCursor: null as number | null,
+      compositionStart: 0, compositionUpdate: 0, compositionEnd: 0, compositionValue: ''
+    }
+  }
+  const autoEvents = reactive(initialAutoEvents())
+  const running = ref(false)
+  const results = ref<CheckResult[]>([])
+  const checkStatus = computed(() => running.value ? 'running' : results.value.length == 0 ? 'idle' : results.value.some(item => !item.passed) ? 'failed' : 'passed')
+  const summary = computed(() => {
+    const passed = results.value.filter(item => item.passed).length
+    return running.value ? '检查中，已完成 ' + results.value.length + ' 项' : results.value.length == 0 ? '尚未运行自动检查' : '共 ' + results.value.length + ' 项：通过 ' + passed + '，失败 ' + (results.value.length - passed)
+  })
+
+  function onAutoInput(event: ValueEvent) {
+    autoEvents.input++
+    autoEvents.inputValue = event.detail.value
+    autoEvents.inputCursor = event.detail.cursor ?? null
+  }
+  function onAutoFocus(event: ValueEvent) { autoEvents.focus++; autoEvents.focusValue = event.detail.value }
+  function onAutoBlur(event: ValueEvent) {
+    autoEvents.blur++
+    autoEvents.blurValue = event.detail.value
+    autoEvents.blurCursor = event.detail.cursor ?? null
+  }
+  function onAutoCompositionEnd(event: ValueEvent) { autoEvents.compositionEnd++; autoEvents.compositionValue = event.detail.value }
+  function onAutoChange(event: ValueEvent) { autoEvents.change++; autoEvents.changeValue = event.detail.value }
+  function onAutoConfirm(event: ValueEvent) { autoEvents.confirm++; autoEvents.confirmValue = event.detail.value }
+  function onAutoNameSubmit(event: FormValueEvent) { autoFormValue.value = event.detail.value }
+  function clearResults() { if (!running.value) results.value = [] }
+
+  function openAutoFocusPage() {
+    uni.navigateTo({ url: '/pages/auto-focus/auto-focus' })
+  }
+
+  async function submitAutoForm(): Promise<Record<string, string>> {
+    autoFormValue.value = null
+    const button = document.getElementById('auto-name-submit')
+    if (button == null) throw new Error('未找到自动检查表单的提交按钮')
+    button.click()
+    await settle()
+    if (autoFormValue.value == null) throw new Error('未收到 form 的 submit 事件')
+    return autoFormValue.value
+  }
+
+  function equal(actual: unknown, expected: unknown) {
+    if (actual !== expected) throw new Error('预期 ' + JSON.stringify(expected) + '，实际 ' + JSON.stringify(actual))
+  }
+
+  function pseudo(name: string, property: string) {
+    return getComputedStyle(nativeTextarea('auto-textarea'), name).getPropertyValue(property).trim()
+  }
+
+  async function check(name: string, run: () => void | Promise<void>) {
+    if (!active) return
+    try {
+      document.getElementById('auto-textarea')?.blur()
+      Object.assign(auto, initialAutoState())
+      await settle()
+      Object.assign(autoEvents, initialAutoEvents())
+      autoLines.value = []
+      if (!active) return
+      await run()
+      if (active) results.value.push({ name, passed: true, message: '' })
+    } catch (error) {
+      if (active) results.value.push({ name, passed: false, message: error instanceof Error ? error.message : String(error) })
+    }
+  }
+
+  function sendInput(value: string, isComposing = false, cursor?: number) {
+    const node = nativeTextarea('auto-textarea')
+    node.value = value
+    if (cursor != null) node.setSelectionRange(cursor, cursor)
+    node.dispatchEvent(new InputEvent('input', { bubbles: true, data: value, inputType: 'insertText', isComposing }))
+  }
+
+  async function runChecks() {
+    if (running.value) return
+    const scrollPosition = { left: window.scrollX, top: window.scrollY }
+    running.value = true
+    results.value = []
+    try {
+      await check('所有 textarea 均为单个原生节点，无包装、计算或占位节点', () => {
+        const page = document.getElementById('textarea-test-page')!
+        const nodes = page.querySelectorAll('[uni-textarea]')
+        equal(nodes.length, 14)
+        nodes.forEach(node => { equal(node.tagName, 'TEXTAREA'); equal(node.childElementCount, 0) })
+        equal(page.querySelectorAll('uni-textarea, .uni-textarea-wrapper, .uni-textarea-compute, .uni-textarea-placeholder, .uni-field-selection-probe').length, 0)
+        nativeTextarea('auto-textarea')
+      })
+      await check('静态 name 正确映射到原生 textarea 属性', () => {
+        const node = nativeTextarea('auto-static-name-textarea')
+        equal(node.name, 'staticField')
+        equal(node.getAttribute('name'), 'staticField')
+      })
+      await check('动态 name 修改、清空和恢复时保留内容与节点', async () => {
+        auto.value = '保留输入内容'
+        await settle()
+        const node = nativeTextarea('auto-textarea')
+        equal(node.name, 'dynamicField')
+        auto.name = 'renamedField'
+        await settle()
+        equal(node.name, 'renamedField')
+        equal(node.getAttribute('name'), 'renamedField')
+        auto.name = ''
+        await settle()
+        equal(node.name, '')
+        equal(node.getAttribute('name') || '', '')
+        auto.name = 'dynamicField'
+        await settle()
+        equal(node.name, 'dynamicField')
+        equal(node.value, '保留输入内容')
+        equal(nativeTextarea('auto-textarea'), node)
+      })
+      await check('form 按静态和动态 name 收集最新输入值', async () => {
+        auto.staticValue = '更新后的静态值'
+        await settle()
+        sendInput('用户输入的动态值')
+        await settle()
+        const value = await submitAutoForm()
+        equal(Object.keys(value).length, 2)
+        equal(value.staticField, '更新后的静态值')
+        equal(value.dynamicField, '用户输入的动态值')
+      })
+      await check('form 在 name 改名、清空和恢复后同步字段注册', async () => {
+        auto.value = '动态字段值'
+        await settle()
+        // 先提交一次，确保后续检查能发现旧字段残留。
+        const initial = await submitAutoForm()
+        equal(initial.dynamicField, '动态字段值')
+        auto.name = 'renamedField'
+        await settle()
+        const renamed = await submitAutoForm()
+        equal(Object.keys(renamed).length, 2)
+        equal(renamed.staticField, '静态字段值')
+        equal(renamed.renamedField, '动态字段值')
+        equal(Object.prototype.hasOwnProperty.call(renamed, 'dynamicField'), false)
+        auto.name = ''
+        await settle()
+        const cleared = await submitAutoForm()
+        equal(Object.keys(cleared).length, 1)
+        equal(cleared.staticField, '静态字段值')
+        equal(Object.prototype.hasOwnProperty.call(cleared, ''), false)
+        auto.name = 'dynamicField'
+        await settle()
+        const restored = await submitAutoForm()
+        equal(Object.keys(restored).length, 2)
+        equal(restored.dynamicField, '动态字段值')
+        equal(restored.staticField, '静态字段值')
+        equal(Object.prototype.hasOwnProperty.call(restored, 'renamedField'), false)
+      })
+      await check('v-model 程序赋值和清空同步到 DOM', async () => {
+        auto.value = '中文 abc 123'
+        await settle()
+        equal(nativeTextarea('auto-textarea').value, auto.value)
+        auto.value = ''
+        await settle()
+        equal(nativeTextarea('auto-textarea').value, '')
+      })
+      await check('原生 textarea 事件更新 v-model 和 detail.value', async () => {
+        sendInput('输入 abc')
+        await settle()
+        equal(auto.value, '输入 abc')
+        equal(autoEvents.inputValue, '输入 abc')
+        equal(autoEvents.input, 1)
+      })
+      await check('input 的 detail.cursor 对应编辑后的光标位置', async () => {
+        auto.focus = true
+        await settle()
+        sendInput('abXcd', false, 3)
+        await settle()
+        equal(autoEvents.inputValue, 'abXcd')
+        equal(autoEvents.inputCursor, 3)
+        equal(autoEvents.input, 1)
+      })
+      await check('disabled 阻止聚焦，恢复后可以聚焦', async () => {
+        auto.disabled = true
+        await settle()
+        const node = nativeTextarea('auto-textarea')
+        equal(node.disabled || node.readOnly, true)
+        node.focus()
+        await settle()
+        equal(document.activeElement === node, false)
+        auto.disabled = false
+        await settle()
+        node.focus()
+        await settle()
+        equal(document.activeElement, node)
+      })
+      await check('maxlength 动态缩短现有内容，-1 移除限制', async () => {
+        auto.value = '123456789'
+        await settle()
+        auto.maxLength = 5
+        await settle()
+        equal(nativeTextarea('auto-textarea').value, '12345')
+        equal(nativeTextarea('auto-textarea').maxLength, 5)
+        auto.maxLength = -1
+        await settle()
+        equal(nativeTextarea('auto-textarea').hasAttribute('maxlength'), false)
+      })
+      await check('maxlength=0 截断内容，恢复 -1 后允许较长内容', async () => {
+        auto.maxLength = 0
+        auto.value = 'abc123'
+        await settle()
+        equal(nativeTextarea('auto-textarea').maxLength, 0)
+        equal(nativeTextarea('auto-textarea').value, '')
+        auto.maxLength = -1
+        auto.value = '123456789012345'
+        await settle()
+        equal(nativeTextarea('auto-textarea').value, '123456789012345')
+      })
+      await check('focus 属性聚焦、失焦并发送对应事件', async () => {
+        const node = nativeTextarea('auto-textarea')
+        auto.focus = true
+        await settle()
+        equal(document.activeElement, node)
+        equal(autoEvents.focus, 1)
+        auto.focus = false
+        await settle()
+        equal(document.activeElement === node, false)
+        equal(autoEvents.blur, 1)
+      })
+      await check('focus/blur 的 detail.value 和 blur 的 detail.cursor 正确', async () => {
+        auto.value = 'abcdef'
+        await settle()
+        auto.focus = true
+        await settle()
+        equal(autoEvents.focusValue, 'abcdef')
+        nativeTextarea('auto-textarea').setSelectionRange(2, 2)
+        auto.focus = false
+        await settle()
+        equal(autoEvents.blurValue, 'abcdef')
+        equal(autoEvents.blurCursor, 2)
+        equal(autoEvents.focus, 1)
+        equal(autoEvents.blur, 1)
+      })
+      await check('selection-start/end 与 cursor 更新原生选区', async () => {
+        auto.value = '0123456789'
+        await settle()
+        auto.selectionStart = 2
+        auto.selectionEnd = 6
+        auto.focus = true
+        await settle()
+        const node = nativeTextarea('auto-textarea')
+        equal(node.selectionStart, 2)
+        equal(node.selectionEnd, 6)
+        auto.selectionStart = auto.selectionEnd = -1
+        auto.cursor = 5
+        await settle()
+        equal(node.selectionStart, 5)
+        equal(node.selectionEnd, 5)
+      })
+      await check('选区支持全选、独立调整终点及 cursor 边界', async () => {
+        auto.value = '0123456789'
+        await settle()
+        auto.selectionStart = 0
+        auto.selectionEnd = 10
+        auto.focus = true
+        await settle()
+        const node = nativeTextarea('auto-textarea')
+        equal(node.selectionStart, 0)
+        equal(node.selectionEnd, 10)
+        auto.selectionStart = 3
+        auto.selectionEnd = 7
+        await settle()
+        equal(node.selectionStart, 3)
+        equal(node.selectionEnd, 7)
+        auto.selectionEnd = 3
+        await settle()
+        equal(node.selectionStart, 3)
+        equal(node.selectionEnd, 3)
+        auto.selectionStart = auto.selectionEnd = -1
+        auto.cursor = 0
+        await settle()
+        equal(node.selectionStart, 0)
+        equal(node.selectionEnd, 0)
+        auto.cursor = 99
+        await settle()
+        equal(node.selectionStart, 10)
+        equal(node.selectionEnd, 10)
+      })
+      await check('同批更新 value、focus 和选区后保留 [2, 6)', async () => {
+        auto.value = '0123456789'
+        auto.selectionStart = 2
+        auto.selectionEnd = 6
+        auto.focus = true
+        await settle()
+        const node = nativeTextarea('auto-textarea')
+        equal(node.value, '0123456789')
+        equal(node.selectionStart, 2)
+        equal(node.selectionEnd, 6)
+      })
+      await check('placeholder 文字动态更新，输入及清空后切换显示', async () => {
+        const node = nativeTextarea('auto-textarea')
+        equal(node.matches(':placeholder-shown'), true)
+        auto.placeholder = '新的占位文字'
+        await settle()
+        equal(node.placeholder, '新的占位文字')
+        auto.value = '已输入内容'
+        await settle()
+        equal(node.matches(':placeholder-shown'), false)
+        auto.value = ''
+        await settle()
+        equal(node.matches(':placeholder-shown'), true)
+        auto.placeholder = ''
+        await settle()
+        equal(node.placeholder, '')
+      })
+      await check('placeholder 默认字号跟随 textarea，支持动态更新', async () => {
+        equal(pseudo('::placeholder', 'font-size'), '15px')
+        auto.fontSize = '24px'
+        await settle()
+        equal(pseudo('::placeholder', 'font-size'), '24px')
+      })
+      await check('placeholder-class 覆盖 textarea 字号并支持切换、移除', async () => {
+        auto.placeholderClass = 'ph-large'
+        await settle()
+        equal(pseudo('::placeholder', 'font-size'), '30px')
+        auto.placeholderClass = 'ph-small'
+        await settle()
+        equal(pseudo('::placeholder', 'font-size'), '22.5px')
+        auto.placeholderClass = ''
+        await settle()
+        equal(pseudo('::placeholder', 'font-size'), '15px')
+      })
+      await check('仅颜色 class 和多个 class 保留正确字号', async () => {
+        auto.placeholderClass = 'ph-color'
+        await settle()
+        equal(pseudo('::placeholder', 'font-size'), '15px')
+        equal(pseudo('::placeholder', 'color'), 'rgb(37, 99, 235)')
+        auto.placeholderClass = 'ph-large ph-color'
+        await settle()
+        equal(pseudo('::placeholder', 'font-size'), '30px')
+        equal(pseudo('::placeholder', 'color'), 'rgb(37, 99, 235)')
+      })
+      await check('placeholder-style 优先，移除后恢复 class 样式', async () => {
+        auto.placeholderClass = 'ph-large'
+        auto.placeholderStyle = 'font-size:40px;color:#dc2626;'
+        await settle()
+        equal(pseudo('::placeholder', 'font-size'), '40px')
+        equal(pseudo('::placeholder', 'color'), 'rgb(220, 38, 38)')
+        auto.placeholderStyle = ''
+        await settle()
+        equal(pseudo('::placeholder', 'font-size'), '30px')
+      })
+      await check('placeholder 的 CSS 变量更新及移除后的 fallback', async () => {
+        auto.placeholderClass = 'ph-variable'
+        auto.variableFontSize = '26px'
+        await settle()
+        equal(pseudo('::placeholder', 'font-size'), '26px')
+        auto.variableFontSize = '28px'
+        await settle()
+        equal(pseudo('::placeholder', 'font-size'), '28px')
+        auto.variableFontSize = ''
+        await settle()
+        equal(pseudo('::placeholder', 'font-size'), '30px')
+      })
+      await check('cursor-color 覆盖 CSS caret-color，移除后恢复', async () => {
+        const node = nativeTextarea('auto-textarea')
+        equal(getComputedStyle(node).caretColor, 'rgb(0, 85, 255)')
+        auto.cursorColor = '#dc2626'
+        await settle()
+        equal(getComputedStyle(node).caretColor, 'rgb(220, 38, 38)')
+        auto.cursorColor = ''
+        await settle()
+        equal(getComputedStyle(node).caretColor, 'rgb(0, 85, 255)')
+      })
+      await check('selection-class 更新伪元素且不新增探针节点', async () => {
+        auto.selectionClass = 'selection-red'
+        await settle()
+        equal(pseudo('::selection', 'background-color'), 'rgba(220, 38, 38, 0.2)')
+        equal(nativeTextarea('auto-textarea').childElementCount, 0)
+        equal(document.querySelectorAll('#textarea-test-page .uni-field-selection-probe').length, 0)
+        auto.selectionClass = ''
+        await settle()
+        equal(pseudo('::selection', 'background-color') === 'rgba(220, 38, 38, 0.2)', false)
+      })
+      await check('合成 composition 期间不提交 input 或 confirm，结束后提交中文', async () => {
+        auto.confirmType = 'done'
+        await settle()
+        const node = nativeTextarea('auto-textarea')
+        node.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true, data: '' }))
+        sendInput('zhong', true)
+        node.dispatchEvent(new KeyboardEvent('keyup', { key: 'Enter', bubbles: true, isComposing: true }))
+        await settle()
+        equal(autoEvents.input, 0)
+        equal(autoEvents.confirm, 0)
+        equal(autoEvents.compositionStart, 0)
+        node.value = '中'
+        node.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true, data: '中' }))
+        await settle()
+        equal(auto.value, '中')
+        equal(autoEvents.inputValue, '中')
+        equal(autoEvents.compositionEnd, 0)
+      })
+      await check('ignore-composition-event=false 发送组合事件和中间输入', async () => {
+        auto.ignoreComposition = false
+        await settle()
+        const node = nativeTextarea('auto-textarea')
+        node.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true, data: '' }))
+        sendInput('zhong', true)
+        node.dispatchEvent(new CompositionEvent('compositionupdate', { bubbles: true, data: 'zhong' }))
+        await settle()
+        equal(autoEvents.compositionStart, 1)
+        equal(autoEvents.compositionUpdate, 1)
+        equal(autoEvents.inputValue, 'zhong')
+        equal(autoEvents.input, 1)
+        node.value = '中'
+        node.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true, data: '中' }))
+        await settle()
+        equal(autoEvents.compositionEnd, 1)
+        equal(autoEvents.compositionValue, '中')
+        equal(autoEvents.inputValue, '中')
+        equal(autoEvents.input, 2)
+      })
+      await check('inputmode 显式设置、切换与清空', async () => {
+        const node = nativeTextarea('auto-textarea')
+        for (const mode of ['decimal', 'none', 'text']) {
+          auto.inputMode = mode
+          await settle()
+          equal(node.inputMode, mode)
+        }
+        auto.inputMode = undefined
+        await settle()
+        equal(node.inputMode, '')
+      })
+      await check('原生 value、focus、blur 和选区方法可用', async () => {
+        const node = nativeTextarea('auto-textarea')
+        node.value = '直接设置\n第二行'
+        equal(node.value, '直接设置\n第二行')
+        node.focus()
+        node.setSelectionRange(1, 4)
+        equal(node.selectionStart, 1)
+        equal(node.selectionEnd, 4)
+        node.blur()
+        equal(document.activeElement === node, false)
+        node.value = auto.value
+      })
+      await check('return 允许换行；其他 confirm-type 阻止 Enter 默认行为', async () => {
+        const node = nativeTextarea('auto-textarea')
+        equal(node.enterKeyHint, 'enter')
+        equal(enter(node, 'keydown'), true)
+        enter(node, 'keyup')
+        equal(autoEvents.confirm, 0)
+        for (const type of confirmTypes.filter(type => type != 'return')) {
+          auto.confirmType = type
+          await settle()
+          equal(node.enterKeyHint, type)
+          equal(enter(node, 'keydown'), false)
+        }
+        equal(nativeTextarea('auto-textarea'), node)
+        equal(document.getElementById('auto-name-form')!.querySelectorAll('form').length, 0)
+      })
+      await check('confirm-hold 与 change/confirm 的 value 正确', async () => {
+        auto.confirmType = 'done'
+        auto.confirmHold = true
+        auto.value = '确认内容\n第二行'
+        auto.focus = true
+        await settle()
+        const node = nativeTextarea('auto-textarea')
+        node.dispatchEvent(new Event('change', { bubbles: true }))
+        enter(node, 'keydown'); enter(node, 'keyup')
+        await settle()
+        equal(autoEvents.changeValue, auto.value)
+        equal(autoEvents.confirmValue, auto.value)
+        equal(autoEvents.confirm, 1)
+        equal(document.activeElement, node)
+        auto.confirmHold = false
+        await settle()
+        enter(node, 'keydown'); enter(node, 'keyup')
+        await settle()
+        equal(document.activeElement === node, false)
+        equal(autoEvents.confirm, 2)
+      })
+      await check('输入法 Process -> compositionend -> Enter keyup 不误发 confirm', async () => {
+        auto.confirmType = 'done'
+        await settle()
+        const node = nativeTextarea('auto-textarea')
+        node.dispatchEvent(new CompositionEvent('compositionstart', { bubbles: true }))
+        node.dispatchEvent(new KeyboardEvent('keydown', { key: 'Process', bubbles: true, isComposing: true }))
+        node.value = '中'
+        node.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true, data: '中' }))
+        enter(node, 'keyup')
+        await settle()
+        equal(autoEvents.confirm, 0)
+        equal(auto.value, '中')
+      })
+      await check('auto-height 随内容增高、缩小，切回固定高度后恢复 style.height', async () => {
+        auto.autoHeight = true
+        auto.value = 'a\nb\nc'
+        await settle()
+        const node = nativeTextarea('auto-textarea')
+        close(node.getBoundingClientRect().height, 80)
+        equal(lastLine().lineCount, 3)
+        close(lastLine().height, 60)
+        auto.height = '240px'
+        await settle()
+        close(node.getBoundingClientRect().height, 80)
+        auto.value = 'a'
+        await settle()
+        close(node.getBoundingClientRect().height, 40)
+        auto.autoHeight = false
+        await settle()
+        close(node.getBoundingClientRect().height, 240)
+        equal(nativeTextarea('auto-textarea'), node)
+      })
+      await check('尾随换行计入行数；空内容不把多行 placeholder 算入自动高度', async () => {
+        auto.autoHeight = true
+        auto.value = 'a\n'
+        await settle()
+        equal(lastLine().lineCount, 2)
+        close(nativeTextarea('auto-textarea').getBoundingClientRect().height, 60)
+        auto.value = ''
+        auto.placeholder = '第一行\n第二行\n第三行'
+        await settle()
+        equal(lastLine().lineCount, 1)
+        close(nativeTextarea('auto-textarea').getBoundingClientRect().height, 40)
+      })
+      await check('宽度变化触发重新换行并更新 linechange', async () => {
+        auto.autoHeight = true
+        auto.width = '120px'
+        auto.value = 'abcdefghijklmnopqrstuvwxyz'.repeat(4)
+        await settle()
+        const narrow = nativeTextarea('auto-textarea').getBoundingClientRect().height
+        if (lastLine().lineCount < 2) throw new Error('窄 textarea 应产生多行')
+        auto.width = '480px'
+        await settle()
+        if (nativeTextarea('auto-textarea').getBoundingClientRect().height >= narrow) throw new Error('加宽后高度未缩小')
+      })
+      await check('padding、border 与 content-box/border-box 下自动高度正确', async () => {
+        auto.autoHeight = true
+        auto.value = 'a\nb\nc'
+        await settle()
+        close(nativeTextarea('auto-textarea').getBoundingClientRect().height, 80)
+        auto.boxSizing = 'content-box'
+        await settle()
+        close(nativeTextarea('auto-textarea').getBoundingClientRect().height, 80)
+        close(lastLine().height, 60)
+      })
+      await check('auto-height 遵守 min-height 和 max-height，事件保留内容高度', async () => {
+        auto.autoHeight = true
+        auto.minHeight = '100px'
+        auto.value = 'a'
+        await settle()
+        close(nativeTextarea('auto-textarea').getBoundingClientRect().height, 100)
+        auto.minHeight = '0px'
+        auto.maxHeight = '100px'
+        auto.value = Array(10).fill('a').join('\n')
+        await settle()
+        close(nativeTextarea('auto-textarea').getBoundingClientRect().height, 100)
+        close(lastLine().height, 200)
+        equal(lastLine().lineCount, 10)
+      })
+      await check('normal 行高的 emoji 和混合字体不会被自动高度裁剪', async () => {
+        auto.autoHeight = true
+        auto.lineHeight = 'normal'
+        auto.fontSize = '16px'
+        auto.fontFamily = 'Arial'
+        auto.padding = '0px'
+        auto.borderWidth = '0px'
+        auto.value = 'abc'
+        await settle()
+        const node = nativeTextarea('auto-textarea')
+        const height = node.clientHeight
+        auto.value = '😀'
+        await settle()
+        if (node.scrollHeight > node.clientHeight + 1) throw new Error('emoji 内容高于输入框，存在裁剪')
+        if (node.clientHeight != height) close(lastLine().height, node.clientHeight)
+        auto.value = 'abc\n😀\nabc'
+        await settle()
+        if (node.scrollHeight > node.clientHeight + 1) throw new Error('混合字体内容存在裁剪')
+        close(lastLine().height, node.clientHeight)
+      })
+      await check('祖先 CSS 变量改变行高时同步自动高度', async () => {
+        auto.autoHeight = true
+        auto.lineHeight = 'var(--textarea-line-height,20px)'
+        auto.value = 'a\nb\nc'
+        await settle()
+        auto.inheritedLineHeight = '30px'
+        await settle()
+        close(lastLine().height, 90)
+        close(nativeTextarea('auto-textarea').getBoundingClientRect().height, 110)
+      })
+      await check('占位背景只属于伪元素，输入和清空后不改变整框背景', async () => {
+        auto.placeholderStyle = 'background-color:rgb(255,0,0);line-height:40px'
+        await settle()
+        const node = nativeTextarea('auto-textarea')
+        equal(pseudo('::placeholder', 'background-color'), 'rgb(255, 0, 0)')
+        equal(pseudo('::placeholder', 'line-height'), '40px')
+        const background = getComputedStyle(node).backgroundColor
+        sendInput('内容')
+        await settle()
+        equal(getComputedStyle(node).backgroundColor, background)
+        auto.value = ''
+        await settle()
+        equal(getComputedStyle(node).backgroundColor, background)
+        equal(node.childElementCount, 0)
+      })
+    } finally {
+      auto.focus = false
+      document.getElementById('auto-textarea')?.blur()
+      running.value = false
+      await nextTick()
+      if (active) window.scrollTo({ ...scrollPosition, behavior: 'instant' })
+    }
+  }
+
+  onMounted(() => {
+    if (new URLSearchParams(window.location.search).get('auto') == '1') runChecks()
+  })
+
+  onBeforeUnmount(() => { active = false })
+  defineExpose({ runChecks, results, checkStatus })
+  // #endif
+</script>
+
+<style>
+  .page { padding: 16px; max-width: 960px; margin: 0 auto; background-color: #f5f7fa; box-sizing: border-box; }
+  .page-title { font-size: 24px; font-weight: bold; color: #172b4d; margin-bottom: 8px; }
+  .description { font-size: 14px; color: #526174; line-height: 22px; margin-bottom: 16px; }
+  .card { background-color: #fff; border: 1px solid #dce3ed; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+  .section-title { font-size: 17px; font-weight: bold; margin-bottom: 12px; color: #172b4d; }
+  .test-textarea { width: 100%; height: 96px; padding: 8px 12px; border: 1px solid #aab8ca; border-radius: 6px; box-sizing: border-box; font-size: 16px; color: #172b4d; background-color: #fff; margin-bottom: 10px; }
+  .actions { flex-direction: row; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+  .actions button { margin: 0; }
+  .label { font-size: 13px; color: #526174; margin-bottom: 4px; }
+  .type-case { margin-bottom: 4px; }
+  .value { font-size: 13px; color: #526174; margin: 4px 0 10px; overflow-wrap: anywhere; }
+  .hint { font-size: 12px; color: #64748b; line-height: 20px; }
+  .summary { font-size: 16px; font-weight: bold; margin: 8px 0; }
+  .check-result { padding: 8px 0; border-bottom: 1px solid #edf0f5; font-size: 13px; }
+  .passed { color: #15803d; }
+  .failed { color: #b91c1c; }
+  .event-log { padding: 4px 0; font-size: 12px; line-height: 18px; color: #334155; overflow-wrap: anywhere; }
+  .caret-blue { caret-color: #0055ff; }
+  .ph-large { font-size: 30px; }
+  .ph-small { font-size: 22.5px; }
+  .ph-color { color: #2563eb; }
+  .ph-variable { font-size: var(--test-ph-size, 30px); }
+  .selection-red { background-color: rgba(220, 38, 38, 0.2); }
+</style>

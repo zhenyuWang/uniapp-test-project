@@ -1,0 +1,81 @@
+<view class="page" style="padding-top: {{statusBarHeight}}px;">
+  <view class="navbar">
+    <navigator class="back-link" open-type="navigateBack">‹ 返回</navigator>
+    <text class="nav-title">微信原生下拉二级</text>
+  </view>
+
+  <view class="heading">
+    <text class="title">triggerTwoLevel / closeTwoLevel</text>
+    <text class="subtitle">点击按钮，或在列表顶部继续向下拖动进入二级。</text>
+  </view>
+
+  <view class="control-panel">
+    <view class="option-row">
+      <text class="option-label">动画时长</text>
+      <view class="duration-options">
+        <button wx:for="{{durationOptions}}" wx:key="*this"
+          class="duration-button {{duration === item ? 'selected' : ''}}"
+          data-duration="{{item}}" disabled="{{busy}}" bindtap="onDurationChange">{{item}} ms</button>
+      </view>
+    </view>
+    <view class="option-row auto-row">
+      <text class="option-label">开启下拉二级</text>
+      <switch color="#07c160" checked="{{twoLevelEnabled}}"
+        disabled="{{busy || twoLevelOpen}}" bindchange="onTwoLevelEnabledChange" />
+    </view>
+    <view class="actions">
+      <button id="trigger-two-level" class="action-button primary"
+        disabled="{{!contextReady || busy || twoLevelOpen || !twoLevelEnabled}}"
+        bindtap="onTriggerTwoLevel">打开二级</button>
+      <button id="close-two-level" class="action-button secondary"
+        disabled="{{!contextReady || busy || (!twoLevelOpen && !errorMessage)}}"
+        bindtap="onCloseTwoLevel">关闭二级</button>
+    </view>
+    <text class="call-preview">triggerTwoLevel({ duration: {{duration}} })</text>
+    <text class="call-preview">closeTwoLevel({ duration: {{duration}} })</text>
+  </view>
+
+  <view wx:if="{{errorMessage}}" class="error-panel">
+    <text class="error-message">{{errorMessage}}</text>
+    <button wx:if="{{!contextReady}}" class="retry-button" bindtap="initScrollViewContext">重新获取 Context</button>
+  </view>
+
+  <view class="status-row">
+    <view class="status-copy">
+      <view class="status-dot {{twoLevelOpen ? 'active' : ''}}"></view>
+      <text id="two-level-status" class="status-text">{{statusText}}</text>
+    </view>
+    <text class="count">已打开 {{openCount}} 次</text>
+  </view>
+  <text class="state-detail">原生状态：{{nativeStatus}} · {{nativeStatusName}}；二级已打开：{{twoLevelOpen}}</text>
+  <text class="list-hint">下拉不足二级阈值时是普通刷新，露出内容不代表二级已打开。</text>
+
+  <scroll-view id="two-level-scroll" class="two-level-scroll" type="list"
+    scroll-y="{{true}}" enhanced="{{true}}"
+    refresher-enabled="{{true}}" refresher-default-style="none"
+    refresher-threshold="45" refresher-two-level-enabled="{{twoLevelEnabled}}"
+    refresher-two-level-threshold="150" refresher-two-level-close-threshold="80"
+    refresher-two-level-scroll-enabled="{{true}}"
+    bindrefresherstatuschange="onRefresherStatusChange"
+    bindrefresherrefresh="onRefresherRefresh"
+    bindrefresherrestore="onRefresherRestore"
+    bindrefresherabort="onRefresherAbort">
+    <view wx:for="{{items}}" wx:key="id" class="list-item">
+      <view class="item-number">{{item.id}}</view>
+      <text class="item-title">条目 {{item.id}} · 回到顶部后可下拉</text>
+    </view>
+    <view slot="refresher" class="two-level-panel">
+      <text class="panel-title">{{panelText}}</text>
+      <text class="panel-hint">{{twoLevelStage ? '当前是二级面板' : '当前是普通刷新或下拉预备区域'}}</text>
+      <button wx:if="{{twoLevelOpen}}" class="panel-close" disabled="{{busy}}" bindtap="onCloseTwoLevel">调用 closeTwoLevel</button>
+    </view>
+  </scroll-view>
+
+  <view class="log-panel">
+    <view class="log-heading">
+      <text class="log-title">最近事件</text>
+      <text class="sdk-version">基础库 {{sdkVersion}}</text>
+    </view>
+    <text wx:for="{{logs}}" wx:key="id" class="log-line">{{item.time}}  {{item.message}}</text>
+  </view>
+</view>

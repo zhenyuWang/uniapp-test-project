@@ -1,0 +1,12 @@
+<template>
+  <view>component Foo</view>
+</template>
+
+<script setup lang="uts">
+onPageShow(() => {
+	console.log('onPageShow in Foo')
+})
+onResize(() => {
+	console.log('onResize in Foo')
+})
+</script>

@@ -3,6 +3,7 @@
     <view :class="myClass" style="padding: 20px 10px;">
       <button @click="toggleClass">toggle class</button>
     </view>
+    <navigator url="/pages/about/about">go about</navigator>
     <Foo />
     <Bar />
   </view>
@@ -18,6 +19,21 @@
       return {
         myClass: 'bg-red'
       }
+    },
+    onLoad() {
+      console.log('index page onLoad');
+    },
+    onShow() {
+      console.log('index page onShow');
+    },
+    onReady() {
+      console.log('index page onReady');
+    },
+    onHide() {
+      console.log('index page onHide');
+    },
+    onUnload() {
+      console.log('index page onUnload');
     },
     methods: {
       toggleClass() {

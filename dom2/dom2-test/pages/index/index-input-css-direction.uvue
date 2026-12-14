@@ -1,0 +1,53 @@
+<template>
+	<!-- <view class="uni-common-mt uni-padding-wrap" style="background-color: #888;"> -->
+	<view class="uni-common-mt uni-padding-wrap">
+		<input class="input" type="text" placeholder="请输入......" value="测试文本" />
+		<input class="input" type="text" placeholder="请输入......" />
+		<input class="input" style="direction: ltr;" type="text" placeholder="请输入......" value="测试文本" />
+		<input class="input" style="direction: ltr;" type="text" placeholder="请输入......" />
+		<input class="input" style="direction: rtl;" type="text" placeholder="请输入......" value="测试文本" />
+		<input class="input" style="direction: rtl;" type="text" placeholder="请输入......" />
+		<input class="input" :style="`direction: ${inputDirection};`" type="text" placeholder="请输入......" value="测试文本" />
+		<input class="input" :style="`direction: ${inputDirection};`" type="text" placeholder="请输入......" />
+		<input class="input" :class="inputDirection=='rtl' ? 'rtl' : ''" type="text" placeholder="请输入......" value="测试文本" />
+		<input class="input" :class="inputDirection=='rtl' ? 'rtl' : ''" type="text" placeholder="请输入......" />
+		<input class="input" :class="inputDirection=='rtl' ? '' : 'rtl'" type="text" placeholder="请输入......" value="测试文本" />
+		<input class="input" :class="inputDirection=='rtl' ? '' : 'rtl'" type="text" placeholder="请输入......" />
+		<button @click="toggleInputShow">toggleInputShow</button>
+		<text style="direction: rtl;">请输入......</text>
+		<text>------------------------------------------</text>
+		<text style="white-space: nowrap;direction: rtl;">请输入......</text>
+		<textarea class="input" placeholder="请输入......" value="测试文本" />
+		<textarea class="input" placeholder="请输入......" />
+		<textarea class="input" style="direction: ltr;" placeholder="请输入......" value="测试文本" />
+		<textarea class="input" style="direction: ltr;" placeholder="请输入......" />
+		<textarea class="input" style="direction: rtl;" placeholder="请输入......" value="测试文本" />
+		<textarea class="input" style="direction: rtl;" placeholder="请输入......" />
+		<textarea class="input" :style="`direction: ${inputDirection};`" placeholder="请输入......" value="测试文本" />
+		<textarea class="input" :style="`direction: ${inputDirection};`" placeholder="请输入......" />
+		<textarea class="input" :class="inputDirection=='rtl' ? 'rtl' : ''" placeholder="请输入......" value="测试文本" />
+		<textarea class="input" :class="inputDirection=='rtl' ? 'rtl' : ''" placeholder="请输入......" />
+		<textarea class="input" :class="inputDirection=='rtl' ? '' : 'rtl'" placeholder="请输入......" value="测试文本" />
+		<textarea class="input" :class="inputDirection=='rtl' ? '' : 'rtl'" placeholder="请输入......" />
+	</view>
+</template>
+
+<script setup>
+	const inputDirection = ref('ltr')
+
+	const toggleInputShow = () => {
+		inputDirection.value = inputDirection.value == 'ltr' ? 'rtl' : 'ltr'
+	}
+</script>
+
+<style>
+	.input {
+		height: 40px;
+		padding: 8px 13px;
+		border: 1px solid #ccc;
+	}
+
+	.rtl {
+		direction: rtl;
+	}
+</style>

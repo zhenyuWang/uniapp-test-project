@@ -1,0 +1,95 @@
+<template>
+	<view class="p-10">
+		<text class="text about-title">{{title}}</text>
+		<text class="text about-from">{{from}}</text>
+		<text class="text about-number">{{number}}</text>
+		<text class="text about-boolean">{{boolean}}</text>
+		<text class="text about-object">{{JSON.stringify(object)}}</text>
+		<text class="text about-array">{{JSON.stringify(array)}}</text>
+	</view>
+</template>
+
+<script>
+	type Props = any | null
+	export default {
+		props: {
+			from: {
+				type: String,
+				default: 'aaa'
+			},
+			number: {
+				type: Number,
+				default: 1,
+				validator(value: number, props: Props) {
+					console.log('about props in number', props)
+					return value > 0
+				}
+			},
+			boolean: {
+				type: Boolean,
+				required: true,
+			},
+			object: {
+				type: UTSJSONObject,
+				default: () => {
+					return {
+						a: 1,
+						b: 2
+					}
+				}
+			},
+			array: {
+				type: Array as PropType<number[]>,
+				default: () => {
+					return [1, 2, 3]
+				}
+			}
+		},
+		data() {
+			return {
+				title: 'about'
+			}
+		},
+		beforeCreate() {
+			console.log('about beforeCreate')
+		},
+		created() {
+			console.log('about created')
+		},
+		beforeMount(){
+			console.log('about beforeMount')
+		},
+		mounted(){
+			console.log('about mounted')
+		},
+		beforeUnmount(){
+			console.log('about beforeUnmount')
+		},
+		unmounted(){
+			console.log('about unmounted')
+		},
+		onLoad(options: OnLoadOptions) {
+			console.log('about onLoad options', options)
+		},
+		onShow() {
+			console.log('about onShow')
+		},
+		onReady() {
+			console.log('about onReady')
+		},
+		onHide() {
+			console.log('about onHide')
+		},
+		onUnload() {
+			console.log('about onUnload')
+		}
+	}
+</script>
+
+<style>
+	.text {
+		font-size: 18px;
+		color: #8f8f94;
+    text-align: center;
+	}
+</style>

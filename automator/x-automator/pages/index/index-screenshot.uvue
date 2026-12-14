@@ -1,0 +1,45 @@
+<template>
+	<view>
+		<!-- <input :password="true" value="123" />
+		<input :password="true" type="text" value="123" />
+		<input value="123" :password="true" /> -->
+		<text>index page</text>
+		<button @click="screenshot">screenshot</button>
+		<image v-if="imgSrc" class="img" :src="imgSrc" />
+		<!-- <textarea v-model="textareaValue" class="my-textarea" /> -->
+	</view>
+</template>
+
+<script>
+	export default {
+		data() {
+			return {
+				imgSrc: '',
+				textareaValue: '',
+			}
+		},
+		methods: {
+			screenshot() {
+				const page = this.$page
+				page.vm.$viewToTempFilePath({
+					wholeContent: true,
+					overwrite: true,
+					success: (res : any) => {
+						this.imgSrc = res.tempFilePath
+					},
+					fail: (err : any) => {
+						console.log('wzf viewToTempFilePath err', err)
+					},
+				})
+			}
+		},
+	}
+</script>
+
+<style>
+	.img {
+		width: 100%;
+		height: 500px;
+		border: 1px solid red;
+	}
+</style>

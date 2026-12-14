@@ -2,9 +2,11 @@
 	<view class="page">
 		<text>this is index</text>
 		<button @click="showActionSheet">showActionSheet</button>
+		<button @click="chooseLocation">chooseLocation</button>
 		<button @click="goAbout">goAbout</button>
 		<button @click="goSetting">goSetting</button>
-		<button @click="openDialogPage">openDialogPage</button>
+		<button @click="openDialogPage1">openDialogPage1</button>
+		<button @click="openDialogPage2">openDialogPage2</button>
 		<button @click="testGetApp">testGetApp</button>
 		<!-- <button @click="testShowModal2">testShowModal2</button> -->
 	</view>
@@ -26,6 +28,9 @@ export default {
   },
   onHide() {
     console.log('wzf--------index onHide')
+  },
+  onResize() {
+    console.log('wzf--------index onResize')
   },
   methods: {
     showActionSheet(){
@@ -89,21 +94,62 @@ export default {
     goSetting() {
       uni.navigateTo({ url: '/pages/setting/index' })
     },
-    openDialogPage() {
-      const dialogPage1InIndex = uni.openDialogPage({url: '/pages/dialog1/index?test=111'})!
-      console.log('dialogPage1InIndex', dialogPage1InIndex)
+    chooseLocation(){
+      // uni.chooseLocation({})
+      setTimeout(() => {
+        uni.openDialogPage({url: '/pages/dialog2/index?test=111', animationType: 'slide-in-bottom', triggerParentHide: true})!
+      }, 1000)
+      // const pages = getCurrentPages()
+      // const page = pages[pages.length-1]
+      // const iosView = page.getIOSView()
+      // console.log('wzf --- iosView', iosView)
+    },
+    openDialogPage1() {
+      const pages = getCurrentPages()
+      const page = pages[pages.length-1]
+      const dialog1 = uni.openDialogPage({
+        url: '/pages/dialog1/index?test=111',
+        animationType: 'slide-in-bottom',
+        success(res){
+          console.log('wzf openDialogPage1 success', res)
+        },
+      })!
+      console.log('wzf openDialogPage1 dialog1', dialog1)
+      //setTimeout(() => {
+      //  const dialog2 = uni.openDialogPage({url: '/pages/dialog2/index?test=111', animationType: 'zoom-fade-out', triggerParentHide: true})!
+      //  setTimeout(() => {
+      //    uni.closeDialogPage({dialogPage: dialog2})
+      //  }, 3000)
+      //}, 1000)
+      //setTimeout(() => {
+      //  const dialog3 = uni.openDialogPage({url: '/pages/dialog2/index?test=111', animationType: 'zoom-fade-out', triggerParentHide: true, parentPage: page})!
+      //}, 2000)
+      //setTimeout(() => {
+      //  uni.closeDialogPage({dialogPage: dialog1})
+      //}, 3000)
+      // const dialogPage1InIndex = uni.openDialogPage({url: '/pages/dialog2/index?test=111', animationType: 'zoom-fade-out', triggerParentHide: false})!
+      // const dialogPage1InIndex = uni.openDialogPage({url: '/pages/dialog2/index?test=111'})!
+      // console.log('dialogPage1InIndex', dialogPage1InIndex)
       // console.log('wzf------ dialogPage1', dialogPage1)
       // const parentPage = dialogPage1!.getParentPage()
       // console.log('wzf------ parentPage', parentPage)
       // const dialogPages = this.getDialogPages()
       // console.log('wzf------ dialogPages', dialogPages)
     },
+    openDialogPage2() {
+      uni.openDialogPage({
+        url: '/pages/dialog2/index',
+        success(res){
+          console.log('wzf openDialogPage2 success', res)
+        },
+      })
+    },
     testGetApp(){
       const app = getApp()
       console.log('wzf testGetApp', app)
-      setTimeout(() => {
-        throw new Error('hahahaha')
-      }, 1000)
+      // setTimeout(() => {
+      //   throw new Error('hahahaha')
+      // }, 1000)
     },
     // testShowModal2(){
     //   uni.showModal2({title: 'dialog modal'})

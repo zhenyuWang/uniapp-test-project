@@ -1,0 +1,80 @@
+<template>
+	<view>
+		<input class="input" type="text" />
+		<textarea class="input" id="my-textarea" @focus="handleTextareaFocus" @blur="handleTextareaBlur" @keyboardheightchange="onKeyboardHeightChange" />
+		<input class="input" type="text" id="my-input" @focus="handleInputFocus" @blur="handleInputBlur" />
+		<input class="input" type="text" @keyboardheightchange="onKeyboardHeightChange" />
+		<input class="input" type="text" />
+		<button @click="testInput">test input</button>
+		<button @click="testTextarea">test textarea</button>
+		<button @click="toggleFocus">toggleFocus</button>
+	</view>
+</template>
+
+<script>
+	export default {
+		data(){
+			return {
+				focus: false,
+			}
+		},
+		methods: {
+			handleInputFocus(e : UniInputFocusEvent) {
+				console.log('input focus', e)
+			},
+			handleTextareaFocus(e : UniTextareaFocusEvent) {
+				console.log('textarea focus', e)
+			},
+			handleInputBlur(){
+				console.log('input blur')
+			},
+			handleTextareaBlur(){
+				console.log('textarea blur')
+			},
+			toggleFocus(){
+				this.focus = !this.focus
+			},
+			test(){
+				// this.focus = false;
+				// uni.navigateTo({
+				// 	url: '/pages/index/about'
+				// })
+				// setTimeout(() => {
+				// 	uni.navigateBack()
+				// 	setTimeout(() => {
+				// 		this.focus = true
+				// 	}, 1000)
+				// }, 2000)
+			},
+			testInput(){
+				const input = uni.getElementById('my-input')!
+				setTimeout(() => {
+					input.focus()
+				}, 1000)
+				
+				setTimeout(() => {
+					input.blur()
+				}, 2000)
+			},
+			testTextarea(){
+				const textarea = uni.getElementById('my-textarea')!
+				textarea.focus()
+				
+				setTimeout(() => {
+					textarea.blur()
+				}, 2000)
+			},
+			onKeyboardHeightChange: function (event : UniInputKeyboardHeightChangeEvent) {
+				console.log("键盘高度发生变化", JSON.stringify(event.detail));
+			}
+		}
+	}
+</script>
+
+<style>
+	.input{
+		height: 50px;
+		margin-bottom: 10px;
+		border: 1px solid red;
+	}
+</style>

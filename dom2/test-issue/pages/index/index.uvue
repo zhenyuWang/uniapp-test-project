@@ -1,0 +1,37 @@
+<template>
+<list-view style="flex: 1;background-color: #f8f8f8;">
+<list-item v-for="(item, index) in list" :key="index" @longpress="onLongPress(index)">
+<view class="item">
+<text>{{index}}</text>
+</view>
+</list-item>
+</list-view>
+</template>
+
+<script setup>
+const list = ref([1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+
+const onLongPress = (index: number) => {
+	uni.showActionSheet({
+		itemList: ['置顶', '删除'],
+		success: (res) => {
+			if (res.tapIndex !== 1) return
+			uni.showModal({
+				title: '确定删除?',
+				success: m => {
+					if (m.confirm) {
+						list.value.splice(index, 1)
+					}
+				}
+			})
+		}
+	})
+}
+</script>
+<style>
+.item {
+margin-bottom: 10px;
+padding: 20px 5px;
+background-color: #fff;
+}
+</style>

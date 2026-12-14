@@ -1,0 +1,25 @@
+<template>
+	<view class="flex-1" @click="test">
+		<text>this is A page</text>
+	</view>
+</template>
+
+<script setup>
+	const test = () => {
+		const pages = getCurrentPages()
+		uni.openDialogPage({
+			url: '/pages/index/dialog1',
+			parentPage: pages[0],
+			fail(err){
+				console.log('wzf err', err)
+			}
+		})
+	}
+	
+</script>
+
+<style>
+	.flex-1{
+		flex: 1;
+	}
+</style>

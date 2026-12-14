@@ -1,0 +1,46 @@
+<template>
+	<scroll-view style="flex:1;" @touchstart.prevent="handleTouchStart" @touchmove.prevent="handleTouchMove" @touchend.prevent="handleTouchEnd" @click="handleClick" @scroll="handleScroll">
+		<view v-for="item in 1000">{{item}}</view>
+	</scroll-view>
+</template>
+
+<script>
+	export default {
+		data() {
+			return {
+				title: 'Hello'
+			}
+		},
+		methods: {
+      handleTouchStart(){
+        console.log('handleTouchStart')
+      },
+      handleTouchMove(){
+        console.log('handleTouchMove')
+      },
+      handleTouchEnd(){
+        console.log('handleTouchEnd')
+      },
+      handleClick(){
+        console.log('handleClick')
+      },
+      handleScroll(){
+        console.log('handleScroll')
+      }
+		}
+	}
+</script>
+
+<style>
+	.logo {
+		height: 100px;
+		width: 100px;
+		margin: 100px auto 25px auto;
+	}
+
+	.title {
+		font-size: 18px;
+		color: #8f8f94;
+    text-align: center;
+	}
+</style>

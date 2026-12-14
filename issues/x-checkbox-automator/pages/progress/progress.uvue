@@ -1,0 +1,32 @@
+<template>
+  <view>
+    <button @click="test">test</button>
+    <progress id="my-progress" :percent="20" :border-radius="borderRadius" :font-size="fontSize" />
+  </view>
+</template>
+
+<script>
+  export default {
+    data() {
+      return {
+        borderRadius: 0 as any | null,
+        fontSize: 16 as any | null,
+      }
+    },
+    methods: {
+      test() {
+        const objStr = '{"a": 4, "b": 18}'
+        const obj = JSON.parse<Map<string, any | null>>(objStr)!
+        this.borderRadius = obj['a']
+        this.fontSize = obj['b']
+        setTimeout(() => {
+          const progress = uni.getElementById('my-progress')!
+          const borderRadius = progress.getAttribute('border-radius')
+          console.log('wzf --- borderRadius 2', borderRadius)
+          const fontSize = progress.getAttribute('font-size')
+          console.log('wzf --- fontSize 2', fontSize)
+        }, 1000)
+      }
+    }
+  }
+</script>

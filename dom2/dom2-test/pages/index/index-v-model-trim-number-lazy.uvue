@@ -1,0 +1,44 @@
+<template>
+	<view class="page">
+		<button id="btn" @click="test">test in vdom</button>
+		<input class='input' v-model.trim="inputValueTrim"></input>
+		<input class='input' v-model.number="inputValueNumber"></input>
+		<input class='input' v-model="inputValueNotLazy" @input="handleInput" @change="handleChange"></input>
+		<input class='input' v-model.lazy="inputValueLazy" @input="handleInputLazy" @change="handleChangeLazy"></input>
+	</view>
+</template>
+
+<script setup lang="uts">
+	const inputValueTrim = ref('')
+	const inputValueNumber = ref('')
+	const inputValueNotLazy = ref('')
+	const inputValueLazy = ref('')
+	const test = () => {
+		console.log('inputValueTrim', inputValueTrim.value, inputValueTrim.value.length)
+		console.log('inputValueNumber', inputValueNumber.value, typeof inputValueNumber.value)
+		console.log('inputValueNotLazy', inputValueNotLazy.value);
+		console.log('inputValueLazy', inputValueLazy.value);
+	}
+	inputValueNotLazy
+	const handleInput = (e: UniInputEvent) => {
+		console.log('handleInput', e.detail.value,inputValueNotLazy.value)
+	}
+	const handleChange = (e: UniInputChangeEvent) => {
+		console.log('handleChange', e.detail.value,inputValueNotLazy.value)
+	}
+	const handleInputLazy = (e: UniInputEvent) => {
+		console.log('handleInputLazy', e.detail.value,inputValueLazy.value)
+	}
+	const handleChangeLazy = (e: UniInputChangeEvent) => {
+		console.log('handleChangeLazy', e.detail.value,inputValueLazy.value)
+	}
+</script>
+
+<style>
+	.page{
+		padding: 10px;
+	}
+	.input{
+		margin-top: 10px;border: 1px solid #ccc;
+	}
+</style>

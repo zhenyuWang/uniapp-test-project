@@ -7,7 +7,8 @@ describe('program API', () => {
   it('reLaunch', async () => {
     page = await program.reLaunch(`/${HOME_PATH}`)
     expect(page.path).toBe(HOME_PATH)
-    await page.waitFor('view')
+    // await page.waitFor('view')
+    await page.waitFor(1000)
   })
   // it('pageStack', async () => {
   //   const pageStack = await program.pageStack()
@@ -74,9 +75,10 @@ describe('program API', () => {
   //   expect(data).toBe(value)
   // });
   it('screenshot', async () => {
-    await program.switchTab(`/${HOME_PATH}`)
+    // await program.switchTab(`/${HOME_PATH}`)
     const image = await program.screenshot();
-    expect(image).toSaveImageSnapshot();
+    expect(image).toMatchImageSnapshot();
+    // expect(image).toSaveImageSnapshot();
   });
   // it('mockUniMethod', async () => {
   //   // TODO: 有问题

@@ -28,13 +28,18 @@
     {
       "path": "pages/dialog1/index",
       "style": {
-        "navigationBarTitleText": "dialog1"
+        "navigationBarTitleText": "dialog1",
+        "navigationBarBackgroundColor": "#09c",
+        "navigationBarTextStyle": "white",
+        "backgroundColorContent": "#007aff",
+        "navigationStyle": "default"
       }
     },
     {
       "path": "pages/dialog2/index",
       "style": {
-        "navigationBarTitleText": "dialog2"
+        "navigationBarTitleText": "dialog2",
+        "navigationBarTextStyle": "white"
       }
     }
   ],

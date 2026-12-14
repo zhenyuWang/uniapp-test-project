@@ -1,0 +1,47 @@
+<template>
+  <view>
+    <text>键盘高度={{ kb }}</text>
+    <view @click="onA1"><text>A1 第一次挂上再 focus=true</text></view>
+    <textarea
+      v-if="showA"
+      :focus="focusA"
+      placeholder="A1 不要手点"
+      @focus="log('A1 focus')"
+      @blur="log('A1 blur')"
+      @keyboardheightchange="onKb"
+    />
+    <textarea
+		style="border: 1px solid red;"
+      :focus="focusYi2"
+      placeholder="乙2 请手点"
+      @focus="onYi2Focus"
+      @blur="onYi2Blur"
+      @keyboardheightchange="onKb"
+    />
+  </view>
+</template>
+<script setup lang="ts">
+  const kb = ref(0)
+  const showA = ref(false)
+  const focusA = ref(false)
+  const focusYi2 = ref(false)
+  function onA1() {
+    showA.value = true
+    // focusA.value = false
+    nextTick(() => { focusA.value = true })
+		// setTimeout(() => {
+		// 	focusA.value = false
+		// },500)
+  }
+  function onYi2Focus() {
+		focusYi2.value = true
+	}
+  function onYi2Blur() { focusYi2.value = false }
+  function log(m: string) { console.log(m) }
+  function onKb(e: UniInputEvent) {
+    const d = e.detail
+    if (d == null) return
+    kb.value = d.height as number
+    console.log('kb=' + `${kb.value}`)
+  }
+</script>

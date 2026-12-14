@@ -60,25 +60,25 @@
       },
       testGetPage() {
         const goAboutBtn = uni.getElementById('go-about')
-        // const elPage = goAboutBtn.getPage()
-        // console.log('goAboutBtn elPage', elPage)
+        const elPage = goAboutBtn.getPage()
+        console.log('goAboutBtn elPage', elPage)
       },
       testPageStyle(){
         const pages = getCurrentPages()
         const currentPage = pages[pages.length - 1]
         console.log('currentPage', currentPage)
-        // let currentStyle = currentPage.$getPageStyle()
-        // console.log('wzf -------- currentStyle1', currentStyle)
-        // currentPage.$setPageStyle({
-        //   enablePullDownRefresh: true
-        // })
-        // currentStyle = currentPage.$getPageStyle()
-        // console.log('wzf -------- currentStyle2', currentStyle)
-        // currentPage.$setPageStyle({
-        //   enablePullDownRefresh: false
-        // })
-        // currentStyle = currentPage.$getPageStyle()
-        // console.log('wzf -------- currentStyle3', currentStyle)
+        let currentStyle = currentPage.$getPageStyle()
+        console.log('wzf -------- currentStyle1', currentStyle)
+        currentPage.$setPageStyle({
+          enablePullDownRefresh: true
+        })
+        currentStyle = currentPage.$getPageStyle()
+        console.log('wzf -------- currentStyle2', currentStyle)
+        currentPage.$setPageStyle({
+          enablePullDownRefresh: false
+        })
+        currentStyle = currentPage.$getPageStyle()
+        console.log('wzf -------- currentStyle3', currentStyle)
       }
     }
   }

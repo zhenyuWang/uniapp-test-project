@@ -49,6 +49,24 @@
       console.log('onBackPress', options)
       return false
     },
+    beforeCreate() {
+      console.log('wzf--------dialog-for-launch beforeCreate')
+    },
+    created() {
+      console.log('wzf--------dialog-for-launch created')
+    },
+    beforeMount() {
+      console.log('wzf--------dialog-for-launch beforeMount')
+    },
+    mounted() {
+      console.log('wzf--------dialog-for-launch mounted')
+    },
+    beforeUnmount() {
+      console.log('wzf--------dialog-for-launch beforeUnmount')
+    },
+    unmounted() {
+      console.log('wzf--------dialog-for-launch unmounted')
+    },
     methods: {
       goAbout() {
         uni.switchTab({ url: '/pages/about/index' })

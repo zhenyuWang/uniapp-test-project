@@ -1,0 +1,53 @@
+<template>
+  <view class="swiper-list">
+    <swiper ref="swiper" class="swiper-view">
+      <swiper-item class="swiper-item" v-for="item in 3" :key="item">
+        <text class="swiper-item-text">{{item}}</text>
+      </swiper-item>
+    </swiper>
+    <view class="box">
+      <text>text in box</text>
+    </view>
+  </view>
+</template>
+
+<script>
+  export default {
+    data() {
+      return {
+      }
+    },
+    methods: {
+    }
+  }
+</script>
+
+<style>
+  .swiper-list {
+    flex: 1;
+  }
+
+  .swiper-view {
+    height: 400px;
+  }
+
+  .swiper-item {
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid red;
+  }
+
+  .swiper-item-text {
+    font-size: 72px;
+    font-weight: bold;
+  }
+  .box{
+    width: 300px;
+    height: 300px;
+    background-color: #09c;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid green;
+  }
+</style>

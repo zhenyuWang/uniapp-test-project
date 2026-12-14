@@ -1,0 +1,62 @@
+{
+  "date": "2026-10-20",
+  "timezone": "Asia/Singapore",
+  "hbuilderx": "5.33.2026102003-dev",
+  "mode": "App Vapor",
+  "renderTarget": "bytecode",
+  "devices": {
+    "android": "emulator-5554",
+    "ios": "59344167-7A50-4235-9AED-BF35DB827461 / iPhone 15 Pro / iOS 17.0",
+    "harmony": "FMR0224122000546"
+  },
+  "files": [
+    {
+      "name": "androidBase",
+      "path": "/Applications/HBuilderX-Dev.app/Contents/HBuilderX/plugins/uniappx-vapor-launcher/base/android_base.apk",
+      "sha256": "68e7ca9a5ec7951122722e00b827635704fb00e88967bf46d04d810e7cc5b2aa",
+      "size": 73357674
+    },
+    {
+      "name": "iosFramework",
+      "path": "/Applications/HBuilderX-Dev.app/Contents/HBuilderX/plugins/launcher-x-vapor-ios-simulator/base/Pandora_simulator.app/Frameworks/DCloudUniappRuntime.framework/DCloudUniappRuntime.bundle/uni-app-x-framework-vapor-dev.js",
+      "sha256": "fedd2982077140178fdf27e4fb5152a9b7973a22d9c018a98563bb93a40a845b",
+      "size": 1578679
+    },
+    {
+      "name": "harmonySdk",
+      "path": "/Users/wangzhenyu/work/git/uniapp-test-project/dom2/dom2-test/unpackage/debug/app-harmony/libs/sdk.har",
+      "sha256": "a3ba4f6a24af58a2f83583c55b3740ac9b3a60b0c3b9c79e9fd817b5037454c8",
+      "size": 11409035
+    },
+    {
+      "name": "localHarmonySdk",
+      "path": "/Users/wangzhenyu/work/git/dom2-playground/harmony/sdk/build/default/outputs/default/sdk.har",
+      "sha256": "e382e4bb024decedee6bc82e4d5ea01372652d1028c77be51c2c56edf0d2f400",
+      "size": 14683119
+    },
+    {
+      "name": "acceptance.uts",
+      "path": "pages/scroll-view-context/acceptance.uts",
+      "sha256": "4d6c1791f881cac781fa54918248055e0eb46a6931665696c33a4f3b6bc32f2e",
+      "size": 18332
+    },
+    {
+      "name": "scroll-view-context.uvue",
+      "path": "pages/scroll-view-context/scroll-view-context.uvue",
+      "sha256": "3f2fce3a1f3dcd9350af5479c868c25b31f62b25864d3cbb24d589b4cdb14dc7",
+      "size": 27354
+    },
+    {
+      "name": "context-refresher.uvue",
+      "path": "pages/scroll-view-context/context-refresher.uvue",
+      "sha256": "69fbd13d5dffd6d8c7b473b4678dd18c8554be78a796824c71931bef8e8fc00d",
+      "size": 271
+    },
+    {
+      "name": "scroll-view-context.test.js",
+      "path": "pages/scroll-view-context/scroll-view-context.test.js",
+      "sha256": "3ac708ef141fa43bf04c231d87b146624dc0f0157636ca044c2e251fa3d89d74",
+      "size": 8311
+    }
+  ]
+}

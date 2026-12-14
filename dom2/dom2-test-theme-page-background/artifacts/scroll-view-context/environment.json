@@ -1,0 +1,135 @@
+{
+  "date": "2026-10-21",
+  "timezone": "Asia/Singapore",
+  "hbuilderx": "5.34.2026102108-dev",
+  "mode": "App Vapor",
+  "renderTarget": "bytecode",
+  "devices": {
+    "android": "emulator-5554",
+    "ios": "59344167-7A50-4235-9AED-BF35DB827461 / iPhone 15 Pro / iOS 17.0",
+    "harmony": "FMR0224122000546"
+  },
+  "files": [
+    {
+      "name": "androidBase",
+      "path": "/Applications/HBuilderX-Dev.app/Contents/HBuilderX/plugins/uniappx-vapor-launcher/base/android_base.apk",
+      "sha256": "668f167fdd4368b1a3f6da268e6087e8fd4a06ebf4801082c9d839173d371db4",
+      "size": 73364732
+    },
+    {
+      "name": "iosFramework",
+      "path": "/Applications/HBuilderX-Dev.app/Contents/HBuilderX/plugins/launcher-x-vapor-ios-simulator/base/Pandora_simulator.app/Frameworks/DCloudUniappRuntime.framework/DCloudUniappRuntime.bundle/uni-app-x-framework-vapor-dev.js",
+      "sha256": "2945d71103d16316561265e7854b9b6e147ef113d6ebdb94942a6220ed77ddaf",
+      "size": 1583476
+    },
+    {
+      "name": "harmonySdk",
+      "path": "unpackage/debug/app-harmony/libs/sdk.har",
+      "sha256": "bbc25e4dd5fc84fbdeff7bce7cf85368cd8535646ebdf4e47406670cc4e0edbe",
+      "size": 11426090
+    },
+    {
+      "name": "acceptance.uts",
+      "path": "pages/scroll-view-context/acceptance.uts",
+      "sha256": "4d6c1791f881cac781fa54918248055e0eb46a6931665696c33a4f3b6bc32f2e",
+      "size": 18332
+    },
+    {
+      "name": "focused-checks.uts",
+      "path": "pages/scroll-view-context/focused-checks.uts",
+      "sha256": "95e825044328b755f5ba5663a6785c4cb078847f4fdac80d3a4a71d822c7b2ec",
+      "size": 4048
+    },
+    {
+      "name": "context-lab.css",
+      "path": "pages/scroll-view-context/context-lab.css",
+      "sha256": "d25159dd4b54db5a4461d15af29eb397217a8bee9b7a3a4580c04c32a5b95eb6",
+      "size": 6309
+    },
+    {
+      "name": "context-refresher.uvue",
+      "path": "pages/scroll-view-context/context-refresher.uvue",
+      "sha256": "69fbd13d5dffd6d8c7b473b4678dd18c8554be78a796824c71931bef8e8fc00d",
+      "size": 271
+    },
+    {
+      "name": "scroll-view.uvue",
+      "path": "pages/scroll-view-context/scroll-view.uvue",
+      "sha256": "1690427efae5f69fe86f6deb0d65bbc7b9e7062a80faabeb40e6a7be61fb25a0",
+      "size": 36298
+    },
+    {
+      "name": "list-view.uvue",
+      "path": "pages/scroll-view-context/list-view.uvue",
+      "sha256": "d46ccf660dda4c84a8171c5f9dfb9b01024db73c8fdd99df047a487c4b932a0a",
+      "size": 35580
+    },
+    {
+      "name": "waterflow.uvue",
+      "path": "pages/scroll-view-context/waterflow.uvue",
+      "sha256": "3ca4a7c3bd93d2cb8e05441ccff91cc6c6cf9692905c04d3c8cb1a6aa4ec9f58",
+      "size": 35723
+    },
+    {
+      "name": "scroll-view-context.uvue",
+      "path": "pages/scroll-view-context/scroll-view-context.uvue",
+      "sha256": "b3fea4f6a8dc98f395079f4b683cd3cff7106b08be22d19804c5b13fc7818724",
+      "size": 405
+    },
+    {
+      "name": "scroll-view-context-suite.js",
+      "path": "pages/scroll-view-context/scroll-view-context-suite.js",
+      "sha256": "1063c62c01fc0c0a58ef1dccf10e56d6a78bd7b5388e35b933a43e6badda51c9",
+      "size": 10843
+    },
+    {
+      "name": "scroll-view.test.js",
+      "path": "pages/scroll-view-context/scroll-view.test.js",
+      "sha256": "eb393817fd50911ce1b30be6fb90e4500b2d6f7a93a485af9257aab9fd348737",
+      "size": 129
+    },
+    {
+      "name": "list-view.test.js",
+      "path": "pages/scroll-view-context/list-view.test.js",
+      "sha256": "31066717b8d6892a70f1a8afb593e16f14662f9573f659759534f8e55b709d95",
+      "size": 127
+    },
+    {
+      "name": "waterflow.test.js",
+      "path": "pages/scroll-view-context/waterflow.test.js",
+      "sha256": "81882f77d7268e45131d74b9fb1e7a6b87f2fa6086ee32ecb38c09dfd799464b",
+      "size": 127
+    },
+    {
+      "name": "summarize-scroll-view-context.cjs",
+      "path": "scripts/summarize-scroll-view-context.cjs",
+      "sha256": "43bc8d9bedc3ed1660c78e693fe40fdb8473ffe6ed67478e00d2afd101a048c7",
+      "size": 3208
+    },
+    {
+      "name": "index.uvue",
+      "path": "pages/index/index.uvue",
+      "sha256": "b5f8957fe420600f8541ca9810a5503256205c74714a4f2c3f3377c87f78bcbf",
+      "size": 3578
+    },
+    {
+      "name": "pages.json",
+      "path": "pages.json",
+      "sha256": "08ce9bc470f4212ba1c181a2dd086110fb454fe6ddd990df20e194eecfeefbaf",
+      "size": 2865
+    },
+    {
+      "name": "jest.config.js",
+      "path": "jest.config.js",
+      "sha256": "7fdaf401a27e9029c373681ada64ac27e886e3b8a728450cb3813cb322da9bb8",
+      "size": 383
+    }
+  ],
+  "resultRecordedAt": {
+    "android": "2026-10-21T11:10:31.926Z",
+    "ios": "2026-10-21T11:15:19.963Z",
+    "harmony": "2026-10-21T11:19:53.112Z"
+  },
+  "previousReport": "scroll-view-context-acceptance-20261020.md",
+  "previousEnvironment": "environment-20261020.json"
+}

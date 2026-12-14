@@ -1,0 +1,22 @@
+<template>
+	<view>
+		<text class="title">{{title}}</text>
+		<button @click="test">test</button>
+	</view>
+</template>
+
+<script setup>
+	const title = ref('setting')
+	
+	const test = () => {
+		uni.navigateBack({delta: 2})
+	}
+</script>
+
+<style>
+	.title {
+		font-size: 18px;
+		color: #8f8f94;
+		text-align: center;
+	}
+</style>

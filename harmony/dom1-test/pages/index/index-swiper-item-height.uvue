@@ -1,0 +1,28 @@
+<template>
+	<view style="flex: 1;">
+    <swiper>
+      <swiper-item style="flex: 1;">
+          <view style="height: 100px; border: dashed 10px black;"></view>
+          <view style="height: 1000px; border: dashed 10px black;"></view>
+      </swiper-item>
+      <swiper-item style="flex: 1;">
+          <view style="height: 1000px; border: dotted 10px aqua"></view>
+          <view style="height: 1000px; border: dotted 10px aqua"></view>
+      </swiper-item>
+    </swiper>
+	</view>
+</template>
+
+<script>
+	export default {
+		data() {
+			return {
+				title: 'Hello'
+			}
+		},
+		onLoad() {
+		},
+		methods: {
+		}
+	}
+</script>
