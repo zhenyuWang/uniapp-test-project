@@ -1,0 +1,66 @@
+<template>
+  <view class="page">
+    <button class="test-button" :disabled="isTesting" @click="openLoading">显示加载框（2 秒后关闭）</button>
+    <text>显示回调：{{ showResult }}</text>
+    <text>关闭回调：{{ hideResult }}</text>
+  </view>
+</template>
+
+<script setup lang="ts">
+  import { showLoadingFromUts, hideLoadingFromUts } from '@/uni_modules/uts-show-loading-test'
+
+  const showResult = ref('尚未调用')
+  const hideResult = ref('尚未调用')
+  const isTesting = ref(false)
+  let hideTimer: number | null = null
+
+  const closeLoading = () => {
+    hideTimer = null
+    hideResult.value = '等待关闭回调'
+    try {
+      hideLoadingFromUts((message: string) => {
+        hideResult.value = message
+        isTesting.value = false
+      })
+    } catch (error) {
+      hideResult.value = `调用异常：${String(error)}`
+      isTesting.value = false
+    }
+  }
+
+  const openLoading = () => {
+    isTesting.value = true
+    showResult.value = '等待显示回调'
+    hideResult.value = '尚未调用'
+    try {
+      showLoadingFromUts((success: boolean, message: string) => {
+        showResult.value = message
+        if (success) {
+          hideTimer = setTimeout(closeLoading, 2000)
+        } else {
+          isTesting.value = false
+        }
+      })
+    } catch (error) {
+      showResult.value = `调用异常：${String(error)}`
+      isTesting.value = false
+    }
+  }
+
+  onUnload(() => {
+    if (hideTimer !== null) {
+      clearTimeout(hideTimer)
+      closeLoading()
+    }
+  })
+</script>
+
+<style>
+  .page {
+    padding: 16px;
+  }
+
+  .test-button {
+    margin-bottom: 12px;
+  }
+</style>

@@ -1,0 +1,23 @@
+export function showLoadingFromUts(onResult: (success: boolean, message: string) => void): void {
+  uni.showLoading({
+    title: '加载中',
+    mask: false,
+    success: () => {
+      onResult(true, 'success: showLoading')
+    },
+    fail: (err) => {
+      onResult(false, `fail: ${err.errMsg}`)
+    }
+  })
+}
+
+export function hideLoadingFromUts(onResult: (message: string) => void): void {
+  uni.hideLoading({
+    success: () => {
+      onResult('success: hideLoading')
+    },
+    fail: (err) => {
+      onResult(`fail: ${err.errMsg}`)
+    }
+  })
+}

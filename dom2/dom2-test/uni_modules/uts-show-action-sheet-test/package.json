@@ -1,0 +1,9 @@
+{
+  "id": "uts-show-action-sheet-test",
+  "displayName": "UTS 插件 showActionSheet 测试",
+  "version": "1.0.0",
+  "description": "在 UTS 插件中调用 uni.showActionSheet 的测试插件",
+  "dcloudext": {
+    "type": "uts"
+  }
+}

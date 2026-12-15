@@ -1,0 +1,33 @@
+<template>
+  <view class="page">
+    <button class="test-button" @click="openActionSheet">打开操作菜单</button>
+    <text>回调结果：{{ result }}</text>
+  </view>
+</template>
+
+<script setup lang="ts">
+  import { showActionSheetFromUts } from '@/uni_modules/uts-show-action-sheet-test'
+
+  const result = ref('尚未调用')
+
+  const openActionSheet = () => {
+    result.value = '等待选择或取消'
+    try {
+      showActionSheetFromUts((message: string) => {
+        result.value = message
+      })
+    } catch (error) {
+      result.value = `调用异常：${String(error)}`
+    }
+  }
+</script>
+
+<style>
+  .page {
+    padding: 16px;
+  }
+
+  .test-button {
+    margin-bottom: 12px;
+  }
+</style>

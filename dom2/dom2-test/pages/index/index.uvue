@@ -31,23 +31,36 @@
 		<input type="text" value="一二" placeholder="请输入" class="input" :disabled="true" style="color: red;" /> -->
 		<!-- <textarea value="测试" class="input" :style="`caret-color:${isCarteColorRed ? 'red' : 'auto'}`" /> -->
 		<!-- <textarea value="" placeholder="请输入" class="input" id="my-textarea" style="border: 1px solid #ccc;" /> -->
+		<text>testValue:{{testValue}}</text>
+		<input type="text" placeholder="请输入" @input="handleInput" @change="handleChange" @blur="handleBlur" v-model="testValue"  />
+		<input type="text" placeholder="请输入" @input="handleInput" @change="handleChange" @blur="handleBlur" v-model.lazy="testValue"  />
+		<textarea value="" placeholder="请输入" @input="handleInput" @change="handleChange" @blur="handleBlur" v-model.lazy="testValue" />
 		<button class="btn" @click="test">test</button>
-		<text class="test-page-link" @click="openUtsShowModalTest">UTS 插件 uni.showModal 测试</text>
+		<!-- <text class="test-page-link" @click="openUtsShowModalTest">UTS 插件 uni.showModal 测试</text> -->
+		<text class="test-page-link" @click="openUtsTestPage('uts-show-action-sheet-test')">UTS 插件 uni.showActionSheet 测试</text>
+		<text class="test-page-link" @click="openUtsTestPage('uts-show-toast-test')">UTS 插件 uni.showToast 测试</text>
+		<text class="test-page-link" @click="openUtsTestPage('uts-show-loading-test')">UTS 插件 uni.showLoading 测试</text>
 	</view>
 </template>
 
 <script setup lang="ts">
-	const openUtsShowModalTest = () => {
-		uni.navigateTo({ url: '/pages/index/uts-show-modal-test' })
+	const openUtsTestPage = (pageName: string) => {
+		uni.navigateTo({ url: `/pages/index/${pageName}` })
 	}
+
+	// const openUtsShowModalTest = () => {
+	// 	uni.navigateTo({ url: '/pages/index/uts-show-modal-test' })
+	// }
 
 	// const isCarteColorRed = ref(true)
 	// const theme = ref('light')
 	// const placeholderStyle = ref('')
-	// const testValue = ref('')
+	const testValue = ref('')
 	// const testValue = ref('default value')
-	// const handleFocus = () => {console.log('focus')}
-	// const handleBlur = () => {console.log('blur')}
+	const handleInput = (e) => {console.log('handleInput', e)}
+	const handleChange = (e) => {console.log('handleChange', e)}
+	const handleFocus = () => {console.log('handleFocus')}
+	const handleBlur = () => {console.log('handleBlur')}
 	// const handleKeyboardHeightChange = (res) => {console.log('handleKeyboardHeightChange', res)}
 	// onLoad(() => {
 	// 	setTimeout(() => {
@@ -110,18 +123,18 @@
 		// uni.openDialogPage({
 		// 	url: '/pages/index/dialog1'
 		// })
-		uni.showActionSheet({
-			itemList: ['a', 'b', 'c'],
-			complete(res){
-				console.log('res',res)
-			}
-			// popover: {
-			// 	top: 100,
-			// 	left: 200,
-			// 	width: 10,
-			// 	height: 10
-			// }
-		})
+		// uni.showActionSheet({
+		// 	itemList: ['a', 'b', 'c'],
+		// 	complete(res){
+		// 		console.log('res',res)
+		// 	}
+		// 	// popover: {
+		// 	// 	top: 100,
+		// 	// 	left: 200,
+		// 	// 	width: 10,
+		// 	// 	height: 10
+		// 	// }
+		// })
 		// uni.showModal({
 		// 	title: 'test',
 		// 	content: 'test',

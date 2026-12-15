@@ -1,0 +1,9 @@
+{
+  "id": "uts-show-toast-test",
+  "displayName": "UTS 插件 showToast 测试",
+  "version": "1.0.0",
+  "description": "在 UTS 插件中调用 uni.showToast 的测试插件",
+  "dcloudext": {
+    "type": "uts"
+  }
+}

@@ -1,0 +1,34 @@
+<template>
+  <view class="page">
+    <button class="test-button" @click="openToast(true)">提示（成功图标）</button>
+    <button class="test-button" @click="openToast(false)">提示（纯文本）</button>
+    <text>回调结果：{{ result }}</text>
+  </view>
+</template>
+
+<script setup lang="ts">
+  import { showToastFromUts } from '@/uni_modules/uts-show-toast-test'
+
+  const result = ref('尚未调用')
+
+  const openToast = (showIcon: boolean) => {
+    result.value = '等待提示回调'
+    try {
+      showToastFromUts(showIcon, (message: string) => {
+        result.value = message
+      })
+    } catch (error) {
+      result.value = `调用异常：${String(error)}`
+    }
+  }
+</script>
+
+<style>
+  .page {
+    padding: 16px;
+  }
+
+  .test-button {
+    margin-bottom: 12px;
+  }
+</style>

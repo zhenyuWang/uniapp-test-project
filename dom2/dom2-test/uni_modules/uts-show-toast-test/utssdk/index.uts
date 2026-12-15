@@ -1,0 +1,13 @@
+export function showToastFromUts(showIcon: boolean, onResult: (message: string) => void): void {
+  uni.showToast({
+    title: 'UTS 提示',
+    icon: showIcon ? 'success' : 'none',
+    duration: 2000,
+    success: () => {
+      onResult('success: showToast')
+    },
+    fail: (err) => {
+      onResult(`fail: ${err.errMsg}`)
+    }
+  })
+}

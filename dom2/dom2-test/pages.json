@@ -31,6 +31,24 @@
 				"navigationBarTitleText": "UTS 插件 showModal 测试"
 			}
 		},
+		{
+			"path": "pages/index/uts-show-action-sheet-test",
+			"style": {
+				"navigationBarTitleText": "UTS 插件 showActionSheet 测试"
+			}
+		},
+		{
+			"path": "pages/index/uts-show-toast-test",
+			"style": {
+				"navigationBarTitleText": "UTS 插件 showToast 测试"
+			}
+		},
+		{
+			"path": "pages/index/uts-show-loading-test",
+			"style": {
+				"navigationBarTitleText": "UTS 插件 showLoading 测试"
+			}
+		},
 		// {
 		// 	"path": "pages/index/text-dot-error",
 		// 	"style": {

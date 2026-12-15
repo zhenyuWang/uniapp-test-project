@@ -1,0 +1,12 @@
+export function showActionSheetFromUts(onResult: (message: string) => void): void {
+  uni.showActionSheet({
+    title: 'UTS 插件操作菜单',
+    itemList: ['选项一', '选项二', '选项三'],
+    success: (res) => {
+      onResult(`success: tapIndex=${res.tapIndex}`)
+    },
+    fail: (err) => {
+      onResult(`fail: ${err.errMsg}`)
+    }
+  })
+}
